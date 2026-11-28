@@ -1,0 +1,61 @@
+11.28:15.58.03 DEBUG	ru.sfedu.corp.Client:11 - Client[0]: starting application.........
+11.28:15.58.03  INFO	ru.sfedu.corp.Client:15 - Launching the application...
+11.28:15.58.03  INFO	ru.sfedu.corp.Client:16 - Operating System: Mac OS X 26.7.3
+11.28:15.58.03  INFO	ru.sfedu.corp.Client:17 - JRE: 25.0.2
+11.28:15.58.03  INFO	ru.sfedu.corp.Client:18 - Java Launched From: /Users/artemdzuba/Library/Java/JavaVirtualMachines/openjdk-25.0.2/Contents/Home
+11.28:15.58.03  INFO	ru.sfedu.corp.Client:19 - Class Path: /Users/artemdzuba/Documents/АИС/corp-system/target/classes:/Users/artemdzuba/.m2/repository/org/apache/logging/log4j/log4j-api/2.20.0/log4j-api-2.20.0.jar:/Users/artemdzuba/.m2/repository/org/apache/logging/log4j/log4j-core/2.20.0/log4j-core-2.20.0.jar
+11.28:15.58.03  INFO	ru.sfedu.corp.Client:20 - Library Path: /Users/artemdzuba/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.
+11.28:15.58.03  INFO	ru.sfedu.corp.Client:21 - User Home Directory: /Users/artemdzuba
+11.28:15.58.03  INFO	ru.sfedu.corp.Client:22 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+11.28:15.58.03  INFO	ru.sfedu.corp.Client:23 - Test INFO logging.
+11.28:16.09.33 DEBUG	ru.sfedu.corp.Client:17 - Client[0]: starting application.........
+11.28:16.09.33  INFO	ru.sfedu.corp.Client:21 - Launching the application...
+11.28:16.09.33  INFO	ru.sfedu.corp.Client:22 - Operating System: Mac OS X 26.7.3
+11.28:16.09.33  INFO	ru.sfedu.corp.Client:23 - JRE: 25.0.2
+11.28:16.09.33  INFO	ru.sfedu.corp.Client:24 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+11.28:16.09.33  INFO	ru.sfedu.corp.Client:29 - === Начало тестирования DAO ===
+11.28:16.09.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: начинаем добавление пользователя с login=admin
+11.28:16.09.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: пользователь Иванов Иван Иванович успешно добавлен
+11.28:16.09.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:56 - AbstractUserDao.findUserByLogin: поиск пользователя login=admin
+11.28:16.09.33  INFO	ru.sfedu.corp.Client:43 - Найден пользователь: Иванов Иван Иванович
+11.28:16.09.33  INFO	ru.sfedu.corp.Client:45 - === Конец тестирования DAO ===
+11.28:16.35.31 DEBUG	ru.sfedu.corp.Client:17 - Client[0]: starting application.........
+11.28:16.35.31  INFO	ru.sfedu.corp.Client:49 - === Проверка переменных окружения (Лаба 3) ===
+11.28:16.35.31 DEBUG	ru.sfedu.corp.EnvConfig:22 - EnvConfig: путь к конфигу = config.properties
+11.28:16.35.31  INFO	ru.sfedu.corp.EnvConfig:30 - EnvConfig: конфигурация загружена, параметров = 3
+11.28:16.35.31  INFO	ru.sfedu.corp.Client:50 - app.name = CorpSystem
+11.28:16.35.31  INFO	ru.sfedu.corp.Client:51 - app.db.path = jdbc:postgresql://localhost:5432/corp
+11.28:16.35.31  INFO	ru.sfedu.corp.Client:52 - app.log.max_size = 500KB
+11.28:16.35.31  INFO	ru.sfedu.corp.Client:53 - === Конец проверки ===
+11.28:16.36.19 DEBUG	ru.sfedu.corp.Client:17 - Client[0]: starting application.........
+11.28:16.36.19  INFO	ru.sfedu.corp.Client:49 - === Проверка переменных окружения ===
+11.28:16.36.19 DEBUG	ru.sfedu.corp.EnvConfig:22 - EnvConfig: путь к конфигу = config.properties
+11.28:16.36.19  INFO	ru.sfedu.corp.EnvConfig:30 - EnvConfig: конфигурация загружена, параметров = 3
+11.28:16.36.19  INFO	ru.sfedu.corp.Client:50 - app.name = CorpSystem
+11.28:16.36.19  INFO	ru.sfedu.corp.Client:51 - app.db.path = jdbc:postgresql://localhost:5432/corp
+11.28:16.36.19  INFO	ru.sfedu.corp.Client:52 - app.log.max_size = 500KB
+11.28:16.36.19  INFO	ru.sfedu.corp.Client:53 - === Конец проверки ===
+11.28:16.46.58 DEBUG	ru.sfedu.corp.Client:20 - Client[0]: starting application.........
+11.28:16.46.58  INFO	ru.sfedu.corp.Client:60 - === Проверка истории изменений (Лаба 4) ===
+11.28:16.46.59  INFO	ru.sfedu.corp.Client:70 - JSON объекта: {"login":"test_user","passwordHash":null,"fullName":"Петров Петр Петрович","email":null,"phone":null,"birthDate":null,"avatarUrl":null,"about":null,"position":null,"role":null,"status":null,"createdAt":null,"updatedAt":null}
+11.28:16.46.59  INFO	ru.sfedu.corp.dao.HistoryRepository:21 - HistoryRepository: подключение к MongoDB успешно
+11.28:16.46.59 DEBUG	ru.sfedu.corp.dao.HistoryRepository:30 - HistoryRepository: сохранение истории для класса User
+11.28:16.46.59  INFO	ru.sfedu.corp.dao.HistoryRepository:41 - HistoryRepository: запись успешно сохранена в MongoDB
+11.28:16.46.59  INFO	ru.sfedu.corp.Client:85 - Объект успешно сохранён в историю!
+11.28:16.46.59  INFO	ru.sfedu.corp.Client:91 - === Конец проверки ===
+11.28:16.50.34 DEBUG	ru.sfedu.corp.Client:20 - Client[0]: starting application.........
+11.28:16.50.34  INFO	ru.sfedu.corp.Client:60 - === Проверка истории изменений (Лаба 4) ===
+11.28:16.50.34  INFO	ru.sfedu.corp.Client:70 - JSON объекта: {"login":"test_user","passwordHash":null,"fullName":"Петров Петр Петрович","email":null,"phone":null,"birthDate":null,"avatarUrl":null,"about":null,"position":null,"role":null,"status":null,"createdAt":null,"updatedAt":null}
+11.28:16.50.34  INFO	ru.sfedu.corp.dao.HistoryRepository:21 - HistoryRepository: подключение к MongoDB успешно
+11.28:16.50.34 DEBUG	ru.sfedu.corp.dao.HistoryRepository:30 - HistoryRepository: сохранение истории для класса User
+11.28:16.50.34  INFO	ru.sfedu.corp.dao.HistoryRepository:41 - HistoryRepository: запись успешно сохранена в MongoDB
+11.28:16.50.34  INFO	ru.sfedu.corp.Client:85 - Объект успешно сохранён в историю!
+11.28:16.50.34  INFO	ru.sfedu.corp.Client:91 - === Конец проверки ===
+11.28:16.50.50 DEBUG	ru.sfedu.corp.Client:20 - Client[0]: starting application.........
+11.28:16.50.50  INFO	ru.sfedu.corp.Client:60 - === Проверка истории изменений (Лаба 4) ===
+11.28:16.50.50  INFO	ru.sfedu.corp.Client:70 - JSON объекта: {"login":"test_user","passwordHash":null,"fullName":"Петров Петр Петрович","email":null,"phone":null,"birthDate":null,"avatarUrl":null,"about":null,"position":null,"role":null,"status":null,"createdAt":null,"updatedAt":null}
+11.28:16.50.50  INFO	ru.sfedu.corp.dao.HistoryRepository:21 - HistoryRepository: подключение к MongoDB успешно
+11.28:16.50.50 DEBUG	ru.sfedu.corp.dao.HistoryRepository:30 - HistoryRepository: сохранение истории для класса User
+11.28:16.50.50  INFO	ru.sfedu.corp.dao.HistoryRepository:41 - HistoryRepository: запись успешно сохранена в MongoDB
+11.28:16.50.50  INFO	ru.sfedu.corp.Client:85 - Объект успешно сохранён в историю!
+11.28:16.50.50  INFO	ru.sfedu.corp.Client:91 - === Конец проверки ===
