@@ -3,17 +3,17 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class EquipmentRequest {
-    private Long id;
+    private Integer id;
     private EquipmentRequestKind kind;
     private String description;
     private EquipmentRequestStatus status;
     private LocalDateTime createdAt;
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

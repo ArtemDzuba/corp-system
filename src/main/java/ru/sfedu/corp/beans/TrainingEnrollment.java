@@ -2,16 +2,16 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class TrainingEnrollment {
-    private Long id;
+    private Integer id;
     private EnrollmentStatus status;
     private LocalDateTime enrolledAt;
     private LocalDateTime completedAt;
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

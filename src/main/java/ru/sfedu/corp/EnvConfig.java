@@ -40,4 +40,9 @@ public class EnvConfig {
         load();
         return properties.getProperty(key);
     }
+
+    public static String getString(String key, String defaultValue) {
+        load();
+        return properties.getProperty(key, defaultValue);
+    }
 }

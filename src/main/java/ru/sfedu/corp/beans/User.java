@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 
 public class User {
     // авторизация
+    private Integer id;
     private String login;
     private String passwordHash;
 
@@ -24,6 +25,14 @@ public class User {
     // аудит
     private java.time.LocalDateTime createdAt;
     private java.time.LocalDateTime updatedAt;
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
     public String getLogin() {
         return login;

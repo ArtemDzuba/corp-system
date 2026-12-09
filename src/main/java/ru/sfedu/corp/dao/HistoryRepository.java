@@ -7,7 +7,10 @@ import com.mongodb.client.MongoDatabase;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.bson.Document;
+import ru.sfedu.corp.Constants;
+import ru.sfedu.corp.EnvConfig;
 import ru.sfedu.corp.beans.HistoryContent;
+import ru.sfedu.corp.exception.AppException;
 
 public class HistoryRepository {
     private static final Logger log = LogManager.getLogger(HistoryRepository.class);
@@ -15,7 +18,8 @@ public class HistoryRepository {
 
     public HistoryRepository() {
         try {
-            MongoClient mongoClient = MongoClients.create("mongodb://localhost:27017");
+            String mongoUri = EnvConfig.getString(Constants.MONGO_URI, "mongodb://localhost:27017");
+            MongoClient mongoClient = MongoClients.create(mongoUri);
             MongoDatabase database = mongoClient.getDatabase("corp_history_db");
             this.collection = database.getCollection("history_logs");
             log.info("HistoryRepository: подключение к MongoDB успешно");
@@ -25,7 +29,7 @@ public class HistoryRepository {
         }
     }
 
-    public void saveHistory(HistoryContent history) {
+    public void saveHistory(HistoryContent history) throws AppException {
         try {
             log.debug("HistoryRepository: сохранение истории для класса " + history.getClassName());
 
@@ -42,6 +46,7 @@ public class HistoryRepository {
 
         } catch (Exception e) {
             log.error("HistoryRepository: ошибка сохранения - " + e.getMessage());
+            throw new AppException("Ошибка сохранения истории в MongoDB", e);
         }
     }
 }

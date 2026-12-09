@@ -2,7 +2,7 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class Document {
-    private Long id;
+    private Integer id;
     private String title;
     private String type;
     private DocumentStatus status;
@@ -10,11 +10,11 @@ public class Document {
     private Boolean archived;
     private String fileUrl;
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

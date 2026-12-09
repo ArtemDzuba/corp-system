@@ -1,7 +1,7 @@
 package ru.sfedu.corp.beans;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
+import org.bson.types.ObjectId;
 
 public class HistoryContent {
     private String id;
@@ -13,7 +13,7 @@ public class HistoryContent {
     private HistoryStatus status;
 
     public HistoryContent(String className, String actor, String methodName, String object, HistoryStatus status) {
-        this.id = UUID.randomUUID().toString();
+        this.id = ObjectId.get().toHexString();
         this.className = className;
         this.createdDate = LocalDateTime.now();
         this.actor = actor;

@@ -2,17 +2,17 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class DocumentApproval {
-    private Long id;
+    private Integer id;
     private Integer orderIndex;
     private ApprovalStatus status;
     private String comment;
     private LocalDateTime decidedAt;
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

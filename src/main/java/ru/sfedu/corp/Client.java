@@ -8,7 +8,10 @@ import ru.sfedu.corp.beans.UserStatus;
 import ru.sfedu.corp.beans.HistoryContent;
 import ru.sfedu.corp.beans.HistoryStatus;
 import ru.sfedu.corp.dao.HistoryRepository;
+import ru.sfedu.corp.exception.AppException;
 import ru.sfedu.corp.util.JsonConverter;
+import ru.sfedu.corp.dao.AbstractUserDao;
+import ru.sfedu.corp.service.UserService;
 
 import java.time.LocalDateTime;
 
@@ -27,12 +30,11 @@ public class Client {
         log.info("User Working Directory: " + System.getProperty("user.dir"));
     }
 
-    // НОВЫЙ МЕТОД ДЛЯ ПРОВЕРКИ DAO
-    private void testDaos() {
+    private void testDaos() throws AppException {
         log.info("=== Начало тестирования DAO ===");
 
-        // Создаём анонимный класс на основе абстрактного (т.к. он abstract, мы не можем сделать new AbstractUserDao())
-        var userDao = new ru.sfedu.corp.dao.AbstractUserDao() {};
+        var userDao = new ru.sfedu.corp.dao.AbstractUserDao() {
+        };
 
         User user = new User();
         user.setLogin("admin");
@@ -65,7 +67,6 @@ public class Client {
             user.setLogin("test_user");
             user.setFullName("Петров Петр Петрович");
 
-            // Конвертируем в JSON
             String userJson = JsonConverter.objectToJson(user);
             log.info("JSON объекта: " + userJson);
 
@@ -91,11 +92,34 @@ public class Client {
         log.info("=== Конец проверки ===");
     }
 
-    public static void main(String[] args) {
+    private void runBusinessLogic() throws AppException {
+        AbstractUserDao userDao = new AbstractUserDao() {
+        };
+        HistoryRepository historyRepo = new HistoryRepository();
+        // Создаем сервис
+        UserService userService = new UserService(userDao, historyRepo);
+
+        // Создаем пользователя
+        User newUser = new User();
+        newUser.setLogin("ivanov_ii");
+        newUser.setFullName("Иванов Иван Иванович");
+        newUser.setRole(UserRole.EMPLOYEE);
+        newUser.setStatus(UserStatus.ACTIVE);
+        newUser.setCreatedAt(LocalDateTime.now());
+
+        userService.registerUser(newUser);
+
+        User found = userService.findUser("ivanov_ii");
+        log.info("Найден пользователь: " + (found != null ? found.getFullName() : "не найден"));
+
+    }
+
+    public static void main(String[] args) throws AppException {
         Client client = new Client();
 //        client.logBasicSystemInfo();
 //        client.testDaos();
 //        client.testEnvConfig();
-        client.testMongoHistory();
+//        client.testMongoHistory();
+        client.runBusinessLogic();
     }
 }

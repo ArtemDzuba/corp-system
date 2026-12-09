@@ -3,7 +3,7 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class Equipment {
-    private Long id;
+    private Integer id;
     private String inventoryNumber;
     private String name;
     private String type;
@@ -11,11 +11,11 @@ public class Equipment {
     private LocalDateTime assignedAt;
     private LocalDateTime confirmedAt;
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 

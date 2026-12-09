@@ -59,3 +59,82 @@
 11.28:16.50.50  INFO	ru.sfedu.corp.dao.HistoryRepository:41 - HistoryRepository: запись успешно сохранена в MongoDB
 11.28:16.50.50  INFO	ru.sfedu.corp.Client:85 - Объект успешно сохранён в историю!
 11.28:16.50.50  INFO	ru.sfedu.corp.Client:91 - === Конец проверки ===
+12.09:18.46.08 DEBUG	ru.sfedu.corp.Client:22 - Client[0]: starting application.........
+12.09:18.46.08 DEBUG	ru.sfedu.corp.EnvConfig:22 - EnvConfig: путь к конфигу = config.properties
+12.09:18.46.08  INFO	ru.sfedu.corp.EnvConfig:30 - EnvConfig: конфигурация загружена, параметров = 4
+12.09:18.46.08  INFO	ru.sfedu.corp.dao.HistoryRepository:25 - HistoryRepository: подключение к MongoDB успешно
+12.09:18.46.08  INFO	ru.sfedu.corp.service.UserService:25 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.09:18.46.08 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: начинаем добавление пользователя с login=ivanov_ii
+12.09:18.46.08  INFO	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: пользователь Иванов Иван Иванович успешно добавлен
+12.09:18.46.08 ERROR	ru.sfedu.corp.util.JsonConverter:15 - JsonConverter: ошибка конвертации в JSON - Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: ru.sfedu.corp.beans.User["createdAt"])
+12.09:18.46.08 DEBUG	ru.sfedu.corp.dao.HistoryRepository:34 - HistoryRepository: сохранение истории для класса User
+12.09:18.46.08  INFO	ru.sfedu.corp.dao.HistoryRepository:45 - HistoryRepository: запись успешно сохранена в MongoDB
+12.09:18.46.08  INFO	ru.sfedu.corp.service.UserService:39 - UserService: Пользователь зарегистрирован и записан в историю
+12.09:18.46.08  INFO	ru.sfedu.corp.service.UserService:47 - UserService: Поиск пользователя по логину ivanov_ii
+12.09:18.46.08 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:56 - AbstractUserDao.findUserByLogin: поиск пользователя login=ivanov_ii
+12.09:18.46.08  INFO	ru.sfedu.corp.Client:112 - Найден пользователь: Иванов Иван Иванович
+12.09:19.18.48 DEBUG	ru.sfedu.corp.Client:23 - Client[0]: starting application.........
+12.09:19.18.48 DEBUG	ru.sfedu.corp.EnvConfig:22 - EnvConfig: путь к конфигу = config.properties
+12.09:19.18.48  INFO	ru.sfedu.corp.EnvConfig:30 - EnvConfig: конфигурация загружена, параметров = 4
+12.09:19.18.48  INFO	ru.sfedu.corp.dao.HistoryRepository:25 - HistoryRepository: подключение к MongoDB успешно
+12.09:19.18.48  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.09:19.18.48 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.09:19.18.48  INFO	ru.sfedu.corp.dao.AbstractUserDao:27 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.09:19.18.48 ERROR	ru.sfedu.corp.util.JsonConverter:16 - JsonConverter: ошибка конвертации в JSON - Java 8 date/time type `java.time.LocalDateTime` not supported by default: add Module "com.fasterxml.jackson.datatype:jackson-datatype-jsr310" to enable handling (through reference chain: ru.sfedu.corp.beans.User["createdAt"])
+12.09:19.18.48 ERROR	ru.sfedu.corp.service.UserService:43 - UserService: Ошибка при регистрации - Не удалось конвертировать объект в JSON
+12.09:19.18.48  INFO	ru.sfedu.corp.service.UserService:48 - UserService: Поиск пользователя по логину ivanov_ii
+12.09:19.18.48 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:84 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.09:19.18.48  INFO	ru.sfedu.corp.Client:113 - Найден пользователь: Иванов Иван Иванович
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: добавление пользователя login=test_user
+12.09:19.23.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:27 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: добавление пользователя login=user1
+12.09:19.23.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:27 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: добавление пользователя login=user2
+12.09:19.23.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:27 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:51 - AbstractUserDao.getAllUsers: получение всех пользователей
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: добавление пользователя login=test_user_3
+12.09:19.23.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:27 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:61 - AbstractUserDao.updateUser: обновление пользователя ID=1
+12.09:19.23.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:73 - AbstractUserDao.updateUser: пользователь обновлен
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:36 - AbstractUserDao.getUserById: поиск по ID=1
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: добавление пользователя login=test_user_4
+12.09:19.23.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:27 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:111 - AbstractUserDao.deleteUser: удаление пользователя ID=1
+12.09:19.23.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:116 - AbstractUserDao.deleteUser: пользователь удален
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:36 - AbstractUserDao.getUserById: поиск по ID=1
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: добавление пользователя login=test_user_2
+12.09:19.23.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:27 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:36 - AbstractUserDao.getUserById: поиск по ID=1
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:22 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.09:19.23.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:27 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:84 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.09:19.23.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:36 - AbstractUserDao.getUserById: поиск по ID=999
+12.09:19.24.06 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:19 - AbstractDepartmentDao.addDepartment: добавление отдела Отдел для удаления
+12.09:19.24.06  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:24 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.09:19.24.06 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:96 - AbstractDepartmentDao.deleteDepartment: удаление отдела ID=1
+12.09:19.24.06  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:101 - AbstractDepartmentDao.deleteDepartment: отдел удален
+12.09:19.24.06 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:33 - AbstractDepartmentDao.getDepartmentById: поиск по ID=1
+12.09:19.24.06 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:19 - AbstractDepartmentDao.addDepartment: добавление отдела IT Отдел
+12.09:19.24.06  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:24 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.09:19.24.06 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:19 - AbstractDepartmentDao.addDepartment: добавление отдела HR Отдел
+12.09:19.24.06  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:24 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.09:19.24.06 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:33 - AbstractDepartmentDao.getDepartmentById: поиск по ID=1
+12.09:19.24.23 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 1
+12.09:19.24.23  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.09:19.24.23 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 2
+12.09:19.24.23  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=2
+12.09:19.24.23 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:58 - AbstractDocumentDao.findDocumentsByStatus: поиск по статусу DRAFT
+12.09:19.24.23 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Тестовый документ
+12.09:19.24.23  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.09:19.24.38 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:20 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.09:19.24.38  INFO	ru.sfedu.corp.dao.AbstractRequestDao:25 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.09:19.24.38 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:20 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.09:19.24.38  INFO	ru.sfedu.corp.dao.AbstractRequestDao:25 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.09:19.24.38 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:20 - AbstractRequestDao.addRequest: создание запроса типа SICK_LEAVE
+12.09:19.24.38  INFO	ru.sfedu.corp.dao.AbstractRequestDao:25 - AbstractRequestDao.addRequest: запрос создан с ID=2
+12.09:19.24.38 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:59 - AbstractRequestDao.findRequestsByType: поиск запросов типа VACATION
+12.09:19.24.51 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-002
+12.09:19.24.51  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.09:19.24.51 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:57 - AbstractEquipmentDao.findEquipmentByInventoryNumber: поиск по инв. номеру INV-002
+12.09:19.24.51 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-001
+12.09:19.24.51  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
