@@ -89,6 +89,18 @@ public abstract class AbstractRequestDao {
         }
     }
 
+    public List<Request> findRequestsByAuthor(Integer authorId) throws AppException {
+        try {
+            log.debug("AbstractRequestDao.findRequestsByAuthor: поиск заявок автора ID=" + authorId);
+            return requests.stream()
+                    .filter(r -> r.getAuthorId() != null && r.getAuthorId().equals(authorId))
+                    .toList();
+        } catch (Exception e) {
+            log.error("AbstractRequestDao.findRequestsByAuthor: ошибка - " + e.getMessage());
+            throw new AppException("Ошибка поиска заявок по автору", e);
+        }
+    }
+
     public void deleteRequest(Integer id) throws AppException {
         try {
             log.debug("AbstractRequestDao.deleteRequest: удаление запроса ID=" + id);

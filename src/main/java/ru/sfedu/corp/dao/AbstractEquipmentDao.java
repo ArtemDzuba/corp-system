@@ -67,6 +67,18 @@ public abstract class AbstractEquipmentDao {
         }
     }
 
+    public List<Equipment> findEquipmentByAssignee(Integer assignedToId) throws AppException {
+        try {
+            log.debug("AbstractEquipmentDao.findEquipmentByAssignee: поиск оборудования пользователя ID=" + assignedToId);
+            return equipmentList.stream()
+                    .filter(e -> e.getAssignedToId() != null && e.getAssignedToId().equals(assignedToId))
+                    .toList();
+        } catch (Exception e) {
+            log.error("AbstractEquipmentDao.findEquipmentByAssignee: ошибка - " + e.getMessage());
+            throw new AppException("Ошибка поиска оборудования по пользователю", e);
+        }
+    }
+
     public void updateEquipment(Equipment eq) throws AppException {
         try {
             log.debug("AbstractEquipmentDao.updateEquipment: обновление оборудования ID=" + eq.getId());

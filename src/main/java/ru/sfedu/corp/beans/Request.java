@@ -3,6 +3,8 @@ package ru.sfedu.corp.beans;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Request {
     private Integer id;
@@ -18,6 +20,15 @@ public class Request {
     private String medicalDocumentUrl;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private Integer authorId;
+
+    public Integer getAuthorId() {
+        return authorId;
+    }
+
+    public void setAuthorId(Integer authorId) {
+        this.authorId = authorId;
+    }
 
     public Integer getId() {
         return id;

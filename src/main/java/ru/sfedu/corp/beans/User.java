@@ -2,6 +2,8 @@ package ru.sfedu.corp.beans;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class User {
     // авторизация
@@ -25,6 +27,16 @@ public class User {
     // аудит
     private java.time.LocalDateTime createdAt;
     private java.time.LocalDateTime updatedAt;
+
+    private Integer departmentId;
+
+    public Integer getDepartmentId() {
+        return departmentId;
+    }
+
+    public void setDepartmentId(Integer departmentId) {
+        this.departmentId = departmentId;
+    }
 
     public Integer getId() {
         return id;

@@ -10,6 +10,15 @@ public class Equipment {
     private EquipmentStatus status;
     private LocalDateTime assignedAt;
     private LocalDateTime confirmedAt;
+    private Integer assignedToId;
+
+    public Integer getAssignedToId() {
+        return assignedToId;
+    }
+
+    public void setAssignedToId(Integer assignedToId) {
+        this.assignedToId = assignedToId;
+    }
 
     public Integer getId() {
         return id;

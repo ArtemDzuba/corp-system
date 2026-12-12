@@ -8,6 +8,25 @@ public class DocumentApproval {
     private String comment;
     private LocalDateTime decidedAt;
 
+    public Integer getDocumentId() {
+        return documentId;
+    }
+
+    public Integer getApproverId() {
+        return approverId;
+    }
+
+    public void setApproverId(Integer approverId) {
+        this.approverId = approverId;
+    }
+
+    public void setDocumentId(Integer documentId) {
+        this.documentId = documentId;
+    }
+
+    private Integer documentId;
+    private Integer approverId;
+
     public Integer getId() {
         return id;
     }

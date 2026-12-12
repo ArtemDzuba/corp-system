@@ -6,6 +6,24 @@ public class RequestComment {
     private Integer id;
     private String text;
     private LocalDateTime createdAt;
+    private Integer requestId;
+    private Integer authorId;
+
+    public Integer getAuthorId() {
+        return authorId;
+    }
+
+    public void setAuthorId(Integer authorId) {
+        this.authorId = authorId;
+    }
+
+    public Integer getRequestId() {
+        return requestId;
+    }
+
+    public void setRequestId(Integer requestId) {
+        this.requestId = requestId;
+    }
 
     public Integer getId() {
         return id;

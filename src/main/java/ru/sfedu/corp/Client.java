@@ -16,7 +16,6 @@ import ru.sfedu.corp.service.UserService;
 import java.time.LocalDateTime;
 
 public class Client {
-
     private static final Logger log = LogManager.getLogger(Client.class);
 
     public Client() {
@@ -30,96 +29,52 @@ public class Client {
         log.info("User Working Directory: " + System.getProperty("user.dir"));
     }
 
-    private void testDaos() throws AppException {
-        log.info("=== Начало тестирования DAO ===");
-
-        var userDao = new ru.sfedu.corp.dao.AbstractUserDao() {
-        };
-
-        User user = new User();
-        user.setLogin("admin");
-        user.setFullName("Иванов Иван Иванович");
-        user.setRole(UserRole.ADMIN);
-        user.setStatus(UserStatus.ACTIVE);
-        user.setCreatedAt(LocalDateTime.now());
-
-        userDao.addUser(user);
-        User found = userDao.findUserByLogin("admin");
-        log.info("Найден пользователь: " + (found != null ? found.getFullName() : "не найден"));
-
-        log.info("=== Конец тестирования DAO ===");
-    }
-
-    private void testEnvConfig() {
-        log.info("=== Проверка переменных окружения ===");
-        log.info("app.name = " + EnvConfig.getString(Constants.APP_NAME));
-        log.info("app.db.path = " + EnvConfig.getString(Constants.PATH_TO_DB));
-        log.info("app.log.max_size = " + EnvConfig.getString(Constants.MAX_LOG_SIZE));
-        log.info("=== Конец проверки ===");
-    }
-
-    private void testMongoHistory() {
-        log.info("=== Проверка истории изменений (Лаба 4) ===");
+    private void runApplication() {
+        log.info("=== Запуск корпоративной системы ===");
 
         try {
-            // Создаём объект User
-            User user = new User();
-            user.setLogin("test_user");
-            user.setFullName("Петров Петр Петрович");
+            AbstractUserDao userDao = new AbstractUserDao() {};
+            HistoryRepository historyRepo = new HistoryRepository();
+            UserService userService = new UserService(userDao, historyRepo);
 
-            String userJson = JsonConverter.objectToJson(user);
-            log.info("JSON объекта: " + userJson);
+            log.info("--- Создание пользователей ---");
 
-            // Создаём запись истории
-            HistoryContent history = new HistoryContent(
-                    "User",
-                    "system",
-                    "updateUser",
-                    userJson,
-                    HistoryStatus.SUCCESS
-            );
+            User user1 = new User();
+            user1.setLogin("ivanov_ii");
+            user1.setFullName("Иванов Иван Иванович");
+            user1.setRole(UserRole.EMPLOYEE);
+            user1.setStatus(UserStatus.ACTIVE);
+            user1.setCreatedAt(LocalDateTime.now());
+            userService.registerUser(user1);
 
-            // Сохраняем в MongoDB
-            HistoryRepository repo = new HistoryRepository();
-            repo.saveHistory(history);
+            User user2 = new User();
+            user2.setLogin("petrov_pp");
+            user2.setFullName("Петров Петр Петрович");
+            user2.setRole(UserRole.MANAGER);
+            user2.setStatus(UserStatus.ACTIVE);
+            user2.setCreatedAt(LocalDateTime.now());
+            userService.registerUser(user2);
+            log.info("--- Поиск пользователей ---");
 
-            log.info("Объект успешно сохранён в историю!");
+            User found = userService.findUser("ivanov_ii");
+            log.info("Найден пользователь: " + found.getFullName() + " (роль: " + found.getRole() + ")");
 
+            log.info("=== Корпоративная система успешно запущена ===");
+
+        } catch (AppException e) {
+            log.error("Критическая ошибка при запуске приложения: " + e.getMessage());
+            log.error("Приложение не может продолжить работу");
         } catch (Exception e) {
-            log.error("Ошибка при тестировании MongoDB: " + e.getMessage());
+            log.error("Непредвиденная ошибка: " + e.getMessage());
+            log.error("Стек ошибки:", e);
         }
-
-        log.info("=== Конец проверки ===");
     }
 
-    private void runBusinessLogic() throws AppException {
-        AbstractUserDao userDao = new AbstractUserDao() {
-        };
-        HistoryRepository historyRepo = new HistoryRepository();
-        // Создаем сервис
-        UserService userService = new UserService(userDao, historyRepo);
-
-        // Создаем пользователя
-        User newUser = new User();
-        newUser.setLogin("ivanov_ii");
-        newUser.setFullName("Иванов Иван Иванович");
-        newUser.setRole(UserRole.EMPLOYEE);
-        newUser.setStatus(UserStatus.ACTIVE);
-        newUser.setCreatedAt(LocalDateTime.now());
-
-        userService.registerUser(newUser);
-
-        User found = userService.findUser("ivanov_ii");
-        log.info("Найден пользователь: " + (found != null ? found.getFullName() : "не найден"));
-
-    }
 
     public static void main(String[] args) throws AppException {
         Client client = new Client();
-//        client.logBasicSystemInfo();
-//        client.testDaos();
-//        client.testEnvConfig();
-//        client.testMongoHistory();
-        client.runBusinessLogic();
+        client.logBasicSystemInfo();
+        client.runApplication();
     }
+
 }

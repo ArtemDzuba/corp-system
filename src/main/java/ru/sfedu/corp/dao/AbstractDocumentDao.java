@@ -65,6 +65,30 @@ public abstract class AbstractDocumentDao {
         }
     }
 
+    public List<Document> findDocumentsByOwner(Integer ownerId) throws AppException {
+        try {
+            log.debug("AbstractDocumentDao.findDocumentsByOwner: поиск документов владельца ID=" + ownerId);
+            return documents.stream()
+                    .filter(d -> d.getOwnerId() != null && d.getOwnerId().equals(ownerId))
+                    .toList();
+        } catch (Exception e) {
+            log.error("AbstractDocumentDao.findDocumentsByOwner: ошибка - " + e.getMessage());
+            throw new AppException("Ошибка поиска документов по владельцу", e);
+        }
+    }
+
+    public List<Document> findDocumentsByCreator(Integer createdById) throws AppException {
+        try {
+            log.debug("AbstractDocumentDao.findDocumentsByCreator: поиск документов создателя ID=" + createdById);
+            return documents.stream()
+                    .filter(d -> d.getCreatedById() != null && d.getCreatedById().equals(createdById))
+                    .toList();
+        } catch (Exception e) {
+            log.error("AbstractDocumentDao.findDocumentsByCreator: ошибка - " + e.getMessage());
+            throw new AppException("Ошибка поиска документов по создателю", e);
+        }
+    }
+
     public void updateDocument(Document doc) throws AppException {
         try {
             log.debug("AbstractDocumentDao.updateDocument: обновление документа ID=" + doc.getId());
@@ -103,4 +127,5 @@ public abstract class AbstractDocumentDao {
             throw new AppException("Ошибка удаления документа", e);
         }
     }
+
 }

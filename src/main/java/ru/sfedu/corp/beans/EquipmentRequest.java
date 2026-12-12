@@ -8,6 +8,24 @@ public class EquipmentRequest {
     private String description;
     private EquipmentRequestStatus status;
     private LocalDateTime createdAt;
+    private Integer equipmentId;
+    private Integer authorId;
+
+    public Integer getEquipmentId() {
+        return equipmentId;
+    }
+
+    public Integer getAuthorId() {
+        return authorId;
+    }
+
+    public void setAuthorId(Integer authorId) {
+        this.authorId = authorId;
+    }
+
+    public void setEquipmentId(Integer equipmentId) {
+        this.equipmentId = equipmentId;
+    }
 
     public Integer getId() {
         return id;

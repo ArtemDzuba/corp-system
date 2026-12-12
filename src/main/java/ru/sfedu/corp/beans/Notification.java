@@ -12,6 +12,15 @@ public class Notification {
     private Long relatedEntityId;
     private LocalDateTime createdAt;
     private LocalDateTime readAt;
+    private Integer recipientId;
+
+    public Integer getRecipientId() {
+        return recipientId;
+    }
+
+    public void setRecipientId(Integer recipientId) {
+        this.recipientId = recipientId;
+    }
 
     public Integer getId() {
         return id;

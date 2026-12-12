@@ -106,6 +106,18 @@ public abstract class AbstractUserDao {
         }
     }
 
+    public List<User> findUsersByDepartment(Integer departmentId) throws AppException {
+        try {
+            log.debug("AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=" + departmentId);
+            return users.stream()
+                    .filter(u -> u.getDepartmentId() != null && u.getDepartmentId().equals(departmentId))
+                    .toList();
+        } catch (Exception e) {
+            log.error("AbstractUserDao.findUsersByDepartment: ошибка - " + e.getMessage());
+            throw new AppException("Ошибка поиска пользователей по отделу", e);
+        }
+    }
+
     public void deleteUser(Integer id) throws AppException {
         try {
             log.debug("AbstractUserDao.deleteUser: удаление пользователя ID=" + id);

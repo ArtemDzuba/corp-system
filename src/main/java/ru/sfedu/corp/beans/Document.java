@@ -1,5 +1,7 @@
 package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Document {
     private Integer id;
@@ -9,6 +11,34 @@ public class Document {
     private Boolean template;
     private Boolean archived;
     private String fileUrl;
+    private Integer ownerId;
+    private Integer createdById;
+
+    public Integer getCreatedById() {
+        return createdById;
+    }
+
+    public void setCreatedById(Integer createdById) {
+        this.createdById = createdById;
+    }
+
+    public List<DocumentApproval> getApprovals() {
+        return approvals;
+    }
+
+    public Integer getOwnerId() {
+        return ownerId;
+    }
+
+    public void setOwnerId(Integer ownerId) {
+        this.ownerId = ownerId;
+    }
+
+    public void setApprovals(List<DocumentApproval> approvals) {
+        this.approvals = approvals;
+    }
+
+    private List<DocumentApproval> approvals = new ArrayList<>();
 
     public Integer getId() {
         return id;

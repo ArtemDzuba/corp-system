@@ -21,9 +21,19 @@ public class UserService {
         this.historyRepo = historyRepo;
     }
 
-    public void registerUser(User user) {
+    public void registerUser(User user) throws AppException {
         try {
-            log.info("UserService: Начинаем регистрацию пользователя " + user.getFullName());
+            log.info("UserService: Начинаем регистрацию пользователя " + (user != null ? user.getFullName() : "null"));
+
+            if (user == null) {
+                throw new AppException("Объект пользователя не может быть null");
+            }
+            if (user.getLogin() == null || user.getLogin().trim().isEmpty()) {
+                throw new AppException("Логин пользователя не может быть пустым");
+            }
+            if (user.getFullName() == null || user.getFullName().trim().isEmpty()) {
+                throw new AppException("ФИО пользователя не может быть пустым");
+            }
 
             userDao.addUser(user);
 
@@ -39,13 +49,21 @@ public class UserService {
 
             log.info("UserService: Пользователь зарегистрирован и записан в историю");
 
+        } catch (AppException e) {
+            log.error("UserService: Ошибка валидации или сохранения - " + e.getMessage());
+            throw e;
         } catch (Exception e) {
-            log.error("UserService: Ошибка при регистрации - " + e.getMessage());
+            log.error("UserService: Непредвиденная ошибка - " + e.getMessage());
+            throw new AppException("Ошибка при регистрации пользователя", e);
         }
     }
 
     public User findUser(String login) throws AppException {
         log.info("UserService: Поиск пользователя по логину " + login);
+        if (login == null || login.trim().isEmpty()) {
+            throw new AppException("Логин для поиска не может быть пустым");
+        }
+
         return userDao.findUserByLogin(login);
     }
 }
