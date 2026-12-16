@@ -13,7 +13,6 @@ public abstract class AbstractDepartmentDao {
     protected List<Department> departments = new ArrayList<>();
     private int nextId = 1;
 
-
     public void addDepartment(Department dept) throws AppException {
         try {
             log.debug("AbstractDepartmentDao.addDepartment: добавление отдела " + dept.getName());
@@ -29,81 +28,51 @@ public abstract class AbstractDepartmentDao {
     }
 
     public Department getDepartmentById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractDepartmentDao.getDepartmentById: поиск по ID=" + id);
-            return departments.stream()
-                    .filter(d -> d.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Отдел с ID=" + id + " не найден"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDepartmentDao.getDepartmentById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска отдела", e);
+        log.debug("AbstractDepartmentDao.getDepartmentById: поиск по ID=" + id);
+        for (Department d : departments) {
+            if (d.getId() != null && d.getId().equals(id)) {
+                return d;
+            }
         }
+        throw new AppException("Отдел с ID=" + id + " не найден");
     }
 
     public List<Department> getAllDepartments() throws AppException {
-        try {
-            log.debug("AbstractDepartmentDao.getAllDepartments: получение всех отделов");
-            return new ArrayList<>(departments);
-        } catch (Exception e) {
-            log.error("AbstractDepartmentDao.getAllDepartments: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка отделов", e);
-        }
+        log.debug("AbstractDepartmentDao.getAllDepartments: получение всех отделов");
+        return new ArrayList<>(departments);
     }
 
     public Department findDepartmentByName(String name) throws AppException {
-        try {
-            log.debug("AbstractDepartmentDao.findDepartmentByName: поиск отдела " + name);
-            return departments.stream()
-                    .filter(d -> d.getName().equals(name))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Отдел с названием '" + name + "' не найден"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDepartmentDao.findDepartmentByName: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска отдела", e);
+        log.debug("AbstractDepartmentDao.findDepartmentByName: поиск отдела " + name);
+        for (Department d : departments) {
+            if (d.getName() != null && d.getName().equals(name)) {
+                return d;
+            }
         }
+        throw new AppException("Отдел с названием '" + name + "' не найден");
     }
 
     public void updateDepartment(Department dept) throws AppException {
-        try {
-            log.debug("AbstractDepartmentDao.updateDepartment: обновление отдела ID=" + dept.getId());
-            boolean updated = false;
-            for (int i = 0; i < departments.size(); i++) {
-                if (departments.get(i).getId().equals(dept.getId())) {
-                    departments.set(i, dept);
-                    updated = true;
-                    break;
-                }
+        log.debug("AbstractDepartmentDao.updateDepartment: обновление отдела ID=" + dept.getId());
+        for (int i = 0; i < departments.size(); i++) {
+            if (departments.get(i).getId() != null && departments.get(i).getId().equals(dept.getId())) {
+                departments.set(i, dept);
+                log.info("AbstractDepartmentDao.updateDepartment: отдел обновлен");
+                return;
             }
-            if (!updated) {
-                throw new AppException("Отдел с ID=" + dept.getId() + " не найден для обновления");
-            }
-            log.info("AbstractDepartmentDao.updateDepartment: отдел обновлен");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDepartmentDao.updateDepartment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления отдела", e);
         }
+        throw new AppException("Отдел с ID=" + dept.getId() + " не найден для обновления");
     }
 
     public void deleteDepartment(Integer id) throws AppException {
-        try {
-            log.debug("AbstractDepartmentDao.deleteDepartment: удаление отдела ID=" + id);
-            boolean removed = departments.removeIf(d -> d.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Отдел с ID=" + id + " не найден для удаления");
+        log.debug("AbstractDepartmentDao.deleteDepartment: удаление отдела ID=" + id);
+        for (int i = 0; i < departments.size(); i++) {
+            if (departments.get(i).getId() != null && departments.get(i).getId().equals(id)) {
+                departments.remove(i);
+                log.info("AbstractDepartmentDao.deleteDepartment: отдел удален");
+                return;
             }
-            log.info("AbstractDepartmentDao.deleteDepartment: отдел удален");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDepartmentDao.deleteDepartment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления отдела", e);
         }
+        throw new AppException("Отдел с ID=" + id + " не найден для удаления");
     }
 }

@@ -28,93 +28,62 @@ public abstract class AbstractEquipmentDao {
     }
 
     public Equipment getEquipmentById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractEquipmentDao.getEquipmentById: поиск по ID=" + id);
-            return equipmentList.stream()
-                    .filter(e -> e.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Оборудование с ID=" + id + " не найдено"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractEquipmentDao.getEquipmentById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска оборудования", e);
+        log.debug("AbstractEquipmentDao.getEquipmentById: поиск по ID=" + id);
+        for (Equipment e : equipmentList) {
+            if (e.getId() != null && e.getId().equals(id)) {
+                return e;
+            }
         }
+        throw new AppException("Оборудование с ID=" + id + " не найдено");
     }
 
     public List<Equipment> getAllEquipment() throws AppException {
-        try {
-            log.debug("AbstractEquipmentDao.getAllEquipment: получение всего оборудования");
-            return new ArrayList<>(equipmentList);
-        } catch (Exception e) {
-            log.error("AbstractEquipmentDao.getAllEquipment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка оборудования", e);
-        }
+        log.debug("AbstractEquipmentDao.getAllEquipment: получение всего оборудования");
+        return new ArrayList<>(equipmentList);
     }
 
     public Equipment findEquipmentByInventoryNumber(String number) throws AppException {
-        try {
-            log.debug("AbstractEquipmentDao.findEquipmentByInventoryNumber: поиск по инв. номеру " + number);
-            return equipmentList.stream()
-                    .filter(e -> e.getInventoryNumber().equals(number))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Оборудование с инв. номером '" + number + "' не найдено"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractEquipmentDao.findEquipmentByInventoryNumber: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска оборудования", e);
+        log.debug("AbstractEquipmentDao.findEquipmentByInventoryNumber: поиск по инв. номеру " + number);
+        for (Equipment e : equipmentList) {
+            if (e.getInventoryNumber() != null && e.getInventoryNumber().equals(number)) {
+                return e;
+            }
         }
+        throw new AppException("Оборудование с инв. номером '" + number + "' не найдено");
     }
 
     public List<Equipment> findEquipmentByAssignee(Integer assignedToId) throws AppException {
-        try {
-            log.debug("AbstractEquipmentDao.findEquipmentByAssignee: поиск оборудования пользователя ID=" + assignedToId);
-            return equipmentList.stream()
-                    .filter(e -> e.getAssignedToId() != null && e.getAssignedToId().equals(assignedToId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractEquipmentDao.findEquipmentByAssignee: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска оборудования по пользователю", e);
+        log.debug("AbstractEquipmentDao.findEquipmentByAssignee: поиск оборудования пользователя ID=" + assignedToId);
+        List<Equipment> result = new ArrayList<>();
+        for (Equipment e : equipmentList) {
+            if (e.getAssignedToId() != null && e.getAssignedToId().equals(assignedToId)) {
+                result.add(e);
+            }
         }
+        return result;
     }
 
     public void updateEquipment(Equipment eq) throws AppException {
-        try {
-            log.debug("AbstractEquipmentDao.updateEquipment: обновление оборудования ID=" + eq.getId());
-            boolean updated = false;
-            for (int i = 0; i < equipmentList.size(); i++) {
-                if (equipmentList.get(i).getId().equals(eq.getId())) {
-                    equipmentList.set(i, eq);
-                    updated = true;
-                    break;
-                }
+        log.debug("AbstractEquipmentDao.updateEquipment: обновление оборудования ID=" + eq.getId());
+        for (int i = 0; i < equipmentList.size(); i++) {
+            if (equipmentList.get(i).getId() != null && equipmentList.get(i).getId().equals(eq.getId())) {
+                equipmentList.set(i, eq);
+                log.info("AbstractEquipmentDao.updateEquipment: оборудование обновлено");
+                return;
             }
-            if (!updated) {
-                throw new AppException("Оборудование с ID=" + eq.getId() + " не найдено для обновления");
-            }
-            log.info("AbstractEquipmentDao.updateEquipment: оборудование обновлено");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractEquipmentDao.updateEquipment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления оборудования", e);
         }
+        throw new AppException("Оборудование с ID=" + eq.getId() + " не найдено для обновления");
     }
 
     public void deleteEquipment(Integer id) throws AppException {
-        try {
-            log.debug("AbstractEquipmentDao.deleteEquipment: удаление оборудования ID=" + id);
-            boolean removed = equipmentList.removeIf(e -> e.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Оборудование с ID=" + id + " не найдено для удаления");
+        log.debug("AbstractEquipmentDao.deleteEquipment: удаление оборудования ID=" + id);
+        for (int i = 0; i < equipmentList.size(); i++) {
+            if (equipmentList.get(i).getId() != null && equipmentList.get(i).getId().equals(id)) {
+                equipmentList.remove(i);
+                log.info("AbstractEquipmentDao.deleteEquipment: оборудование удалено");
+                return;
             }
-            log.info("AbstractEquipmentDao.deleteEquipment: оборудование удалено");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractEquipmentDao.deleteEquipment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления оборудования", e);
         }
+        throw new AppException("Оборудование с ID=" + id + " не найдено для удаления");
     }
 }

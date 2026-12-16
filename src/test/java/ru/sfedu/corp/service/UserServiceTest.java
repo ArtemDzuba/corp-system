@@ -1,11 +1,11 @@
 package ru.sfedu.corp.service;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import static org.junit.jupiter.api.Assertions.*;
 
-import ru.sfedu.corp.beans.HistoryStatus;
 import ru.sfedu.corp.beans.User;
 import ru.sfedu.corp.beans.UserRole;
 import ru.sfedu.corp.beans.UserStatus;
@@ -22,27 +22,22 @@ public class UserServiceTest {
     private HistoryRepository historyRepo;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws AppException {
         userDao = new AbstractUserDao() {};
-        // Для тестов можно использовать mock или реальный HistoryRepository
-        // Если MongoDB не запущена, тесты упадут - это нормально
-        try {
-            historyRepo = new HistoryRepository();
-        } catch (Exception e) {
-            // Если MongoDB не доступна, пропускаем тесты с историей
-            historyRepo = null;
-        }
+        historyRepo = new HistoryRepository();
+        userService = new UserService(userDao, historyRepo);
+    }
 
+    @AfterEach
+    void tearDown() {
         if (historyRepo != null) {
-            userService = new UserService(userDao, historyRepo);
+            historyRepo.close();
         }
     }
 
     @Test
     @DisplayName("Позитивный тест: регистрация пользователя")
-    void testRegisterUserSuccess() {
-        if (historyRepo == null) return; // Пропускаем, если нет MongoDB
-
+    void testRegisterUserSuccess() throws AppException {
         User user = new User();
         user.setLogin("test_user");
         user.setFullName("Тестовый Пользователь");
@@ -57,12 +52,10 @@ public class UserServiceTest {
     @Test
     @DisplayName("Негативный тест: регистрация без логина")
     void testRegisterUserWithoutLogin() {
-        if (historyRepo == null) return;
-
         User user = new User();
         user.setFullName("Пользователь без логина");
 
-        assertThrows(Exception.class, () -> userService.registerUser(user));
+        assertThrows(AppException.class, () -> userService.registerUser(user));
     }
 
     @Test

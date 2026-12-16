@@ -1223,3 +1223,1231 @@
 12.12:19.55.15 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 2
 12.12:19.55.15  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=2
 12.12:19.55.15 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:82 - AbstractDocumentDao.findDocumentsByCreator: поиск документов создателя ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user1
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user2
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user3
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=3
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:69 - AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_0
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_1
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_2
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=3
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_3
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=4
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_4
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=5
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:43 - AbstractUserDao.getAllUsers: получение всех пользователей
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:80 - AbstractUserDao.updateUser: обновление пользователя ID=999
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:69 - AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=999
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user1
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user2
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:43 - AbstractUserDao.getAllUsers: получение всех пользователей
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=nonexistent
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user_3
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:80 - AbstractUserDao.updateUser: обновление пользователя ID=1
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:84 - AbstractUserDao.updateUser: пользователь обновлен
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=petrov
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanova
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=3
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:58 - AbstractUserDao.findUserByFullName: поиск по ФИО=Иванов
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user_4
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:92 - AbstractUserDao.deleteUser: удаление пользователя ID=1
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:96 - AbstractUserDao.deleteUser: пользователь удален
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user_2
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:12.32.44  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=999
+12.16:12.32.44 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:92 - AbstractUserDao.deleteUser: удаление пользователя ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:68 - AbstractNotificationDao.updateNotification: обновление уведомления ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:72 - AbstractNotificationDao.updateNotification: уведомление обновлено
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:31 - AbstractNotificationDao.getNotificationById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:57 - AbstractNotificationDao.findNotificationsByRecipient: поиск уведомлений получателя ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:31 - AbstractNotificationDao.getNotificationById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:80 - AbstractNotificationDao.deleteNotification: удаление уведомления ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:41 - AbstractNotificationDao.getAllNotifications: получение всех уведомлений
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:68 - AbstractNotificationDao.updateNotification: обновление уведомления ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:31 - AbstractNotificationDao.getNotificationById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:46 - AbstractNotificationDao.findNotificationsByReadStatus: поиск уведомлений read=false
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:57 - AbstractNotificationDao.findNotificationsByRecipient: поиск уведомлений получателя ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:41 - AbstractNotificationDao.getAllNotifications: получение всех уведомлений
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:80 - AbstractNotificationDao.deleteNotification: удаление уведомления ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:84 - AbstractNotificationDao.deleteNotification: уведомление удалено
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:31 - AbstractNotificationDao.getNotificationById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:42 - AbstractEquipmentRequestDao.getAllEquipmentRequests: получение всех заявок
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:58 - AbstractEquipmentRequestDao.findRequestsByEquipment: поиск заявок оборудования ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:42 - AbstractEquipmentRequestDao.getAllEquipmentRequests: получение всех заявок
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:32 - AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:58 - AbstractEquipmentRequestDao.findRequestsByEquipment: поиск заявок оборудования ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:92 - AbstractEquipmentRequestDao.deleteEquipmentRequest: удаление заявки ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:47 - AbstractEquipmentRequestDao.findEquipmentRequestsByStatus: поиск заявок со статусом NEW
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:69 - AbstractEquipmentRequestDao.findRequestsByAuthor: поиск заявок автора ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:69 - AbstractEquipmentRequestDao.findRequestsByAuthor: поиск заявок автора ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:92 - AbstractEquipmentRequestDao.deleteEquipmentRequest: удаление заявки ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:96 - AbstractEquipmentRequestDao.deleteEquipmentRequest: заявка удалена
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:32 - AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:80 - AbstractEquipmentRequestDao.updateEquipmentRequest: обновление заявки ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:84 - AbstractEquipmentRequestDao.updateEquipmentRequest: заявка обновлена
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:32 - AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:80 - AbstractEquipmentRequestDao.updateEquipmentRequest: обновление заявки ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:32 - AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:69 - AbstractDocumentApprovalDao.findApprovalsByApprover: поиск этапов согласующего ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:42 - AbstractDocumentApprovalDao.getAllDocumentApprovals: получение всех этапов
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:42 - AbstractDocumentApprovalDao.getAllDocumentApprovals: получение всех этапов
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:47 - AbstractDocumentApprovalDao.findApprovalsByStatus: поиск этапов со статусом PENDING
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:58 - AbstractDocumentApprovalDao.findApprovalsByDocument: поиск этапов документа ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:32 - AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:92 - AbstractDocumentApprovalDao.deleteDocumentApproval: удаление этапа ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:96 - AbstractDocumentApprovalDao.deleteDocumentApproval: этап удален
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:32 - AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:80 - AbstractDocumentApprovalDao.updateDocumentApproval: обновление этапа ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:84 - AbstractDocumentApprovalDao.updateDocumentApproval: этап обновлен
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:32 - AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:32 - AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:92 - AbstractDocumentApprovalDao.deleteDocumentApproval: удаление этапа ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:69 - AbstractDocumentApprovalDao.findApprovalsByApprover: поиск этапов согласующего ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:80 - AbstractDocumentApprovalDao.updateDocumentApproval: обновление этапа ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:58 - AbstractDocumentApprovalDao.findApprovalsByDocument: поиск этапов документа ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-100
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-101
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-102
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:56 - AbstractEquipmentDao.findEquipmentByAssignee: поиск оборудования пользователя ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:46 - AbstractEquipmentDao.findEquipmentByInventoryNumber: поиск по инв. номеру INV-NONEXISTENT
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-001
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-002
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:41 - AbstractEquipmentDao.getAllEquipment: получение всего оборудования
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-010
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:31 - AbstractEquipmentDao.getEquipmentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:31 - AbstractEquipmentDao.getEquipmentById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:67 - AbstractEquipmentDao.updateEquipment: обновление оборудования ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-001
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-002
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-003
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:41 - AbstractEquipmentDao.getAllEquipment: получение всего оборудования
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:56 - AbstractEquipmentDao.findEquipmentByAssignee: поиск оборудования пользователя ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-002
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:46 - AbstractEquipmentDao.findEquipmentByInventoryNumber: поиск по инв. номеру INV-002
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-030
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:79 - AbstractEquipmentDao.deleteEquipment: удаление оборудования ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:83 - AbstractEquipmentDao.deleteEquipment: оборудование удалено
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:31 - AbstractEquipmentDao.getEquipmentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:79 - AbstractEquipmentDao.deleteEquipment: удаление оборудования ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-001
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-020
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:67 - AbstractEquipmentDao.updateEquipment: обновление оборудования ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:71 - AbstractEquipmentDao.updateEquipment: оборудование обновлено
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:31 - AbstractEquipmentDao.getEquipmentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.EnvConfig:22 - EnvConfig: путь к конфигу = config.properties
+12.16:12.37.33  INFO	ru.sfedu.corp.EnvConfig:30 - EnvConfig: конфигурация загружена, параметров = 4
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.HistoryRepository:25 - HistoryRepository: подключение к MongoDB успешно
+12.16:12.37.33  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Пользователь без логина
+12.16:12.37.33 ERROR	ru.sfedu.corp.service.UserService:53 - UserService: Ошибка валидации или сохранения - Логин пользователя не может быть пустым
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.HistoryRepository:25 - HistoryRepository: подключение к MongoDB успешно
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.service.UserService:62 - UserService: Поиск пользователя по логину ivanov_ii
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.HistoryRepository:25 - HistoryRepository: подключение к MongoDB успешно
+12.16:12.37.33  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Тестовый Пользователь
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.HistoryRepository:34 - HistoryRepository: сохранение истории для класса User
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.HistoryRepository:45 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:12.37.33  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.HistoryRepository:25 - HistoryRepository: подключение к MongoDB успешно
+12.16:12.37.33  INFO	ru.sfedu.corp.service.UserService:62 - UserService: Поиск пользователя по логину nonexistent
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=nonexistent
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user2
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user3
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:69 - AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_0
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_2
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_3
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=4
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_4
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=5
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:43 - AbstractUserDao.getAllUsers: получение всех пользователей
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:80 - AbstractUserDao.updateUser: обновление пользователя ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:69 - AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user2
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:43 - AbstractUserDao.getAllUsers: получение всех пользователей
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=nonexistent
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user_3
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:80 - AbstractUserDao.updateUser: обновление пользователя ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:84 - AbstractUserDao.updateUser: пользователь обновлен
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=petrov
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanova
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:58 - AbstractUserDao.findUserByFullName: поиск по ФИО=Иванов
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user_4
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:92 - AbstractUserDao.deleteUser: удаление пользователя ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:96 - AbstractUserDao.deleteUser: пользователь удален
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user_2
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:92 - AbstractUserDao.deleteUser: удаление пользователя ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:69 - AbstractTrainingEnrollmentDao.findEnrollmentsByCourse: поиск записей курса ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:47 - AbstractTrainingEnrollmentDao.findEnrollmentsByStatus: поиск записей со статусом ENROLLED
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:58 - AbstractTrainingEnrollmentDao.findEnrollmentsByUser: поиск записей пользователя ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:92 - AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: удаление записи ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:96 - AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: запись удалена
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:32 - AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:42 - AbstractTrainingEnrollmentDao.getAllTrainingEnrollments: получение всех записей
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:80 - AbstractTrainingEnrollmentDao.updateTrainingEnrollment: обновление записи ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:32 - AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:69 - AbstractTrainingEnrollmentDao.findEnrollmentsByCourse: поиск записей курса ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:92 - AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: удаление записи ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:32 - AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:80 - AbstractTrainingEnrollmentDao.updateTrainingEnrollment: обновление записи ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:84 - AbstractTrainingEnrollmentDao.updateTrainingEnrollment: запись обновлена
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:32 - AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:42 - AbstractTrainingEnrollmentDao.getAllTrainingEnrollments: получение всех записей
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:58 - AbstractTrainingEnrollmentDao.findEnrollmentsByUser: поиск записей пользователя ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела Отдел для удаления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:68 - AbstractDepartmentDao.deleteDepartment: удаление отдела ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:72 - AbstractDepartmentDao.deleteDepartment: отдел удален
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:31 - AbstractDepartmentDao.getDepartmentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела IT Отдел
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела Старое название
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:56 - AbstractDepartmentDao.updateDepartment: обновление отдела ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:60 - AbstractDepartmentDao.updateDepartment: отдел обновлен
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:31 - AbstractDepartmentDao.getDepartmentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:46 - AbstractDepartmentDao.findDepartmentByName: поиск отдела Несуществующий
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:31 - AbstractDepartmentDao.getDepartmentById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела IT
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела HR
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела Finance
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:41 - AbstractDepartmentDao.getAllDepartments: получение всех отделов
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:56 - AbstractDepartmentDao.updateDepartment: обновление отдела ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела IT
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела HR
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:46 - AbstractDepartmentDao.findDepartmentByName: поиск отдела IT
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела HR Отдел
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:31 - AbstractDepartmentDao.getDepartmentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела IT
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела HR
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:41 - AbstractDepartmentDao.getAllDepartments: получение всех отделов
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:68 - AbstractDepartmentDao.deleteDepartment: удаление отдела ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа SICK_LEAVE
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:42 - AbstractRequestDao.getAllRequests: получение всех запросов
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:81 - AbstractRequestDao.deleteRequest: удаление запроса ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:85 - AbstractRequestDao.deleteRequest: запрос удален
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:32 - AbstractRequestDao.getRequestById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:32 - AbstractRequestDao.getRequestById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа SICK_LEAVE
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа BUSINESS_TRIP
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:42 - AbstractRequestDao.getAllRequests: получение всех запросов
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:81 - AbstractRequestDao.deleteRequest: удаление запроса ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа SICK_LEAVE
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа BUSINESS_TRIP
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:58 - AbstractRequestDao.findRequestsByAuthor: поиск заявок автора ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа SICK_LEAVE
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:47 - AbstractRequestDao.findRequestsByType: поиск запросов типа VACATION
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:58 - AbstractRequestDao.findRequestsByAuthor: поиск заявок автора ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:69 - AbstractRequestDao.updateRequest: обновление запроса ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestDao:73 - AbstractRequestDao.updateRequest: запрос обновлен
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:32 - AbstractRequestDao.getRequestById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:69 - AbstractRequestDao.updateRequest: обновление запроса ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:32 - AbstractRequestDao.getRequestById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Тестовый курс
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:32 - AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:47 - AbstractTrainingCourseDao.findCoursesByStatus: поиск курсов со статусом ARCHIVED
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Java
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Python
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса SQL
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:42 - AbstractTrainingCourseDao.getAllTrainingCourses: получение всех курсов
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 2
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:42 - AbstractTrainingCourseDao.getAllTrainingCourses: получение всех курсов
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Java для начинающих
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:32 - AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Старый заголовок
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:58 - AbstractTrainingCourseDao.updateTrainingCourse: обновление курса ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:62 - AbstractTrainingCourseDao.updateTrainingCourse: курс обновлен
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:32 - AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 2
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 3
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:47 - AbstractTrainingCourseDao.findCoursesByStatus: поиск курсов со статусом PUBLISHED
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Для удаления
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:70 - AbstractTrainingCourseDao.deleteTrainingCourse: удаление курса ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:74 - AbstractTrainingCourseDao.deleteTrainingCourse: курс удален
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:32 - AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:58 - AbstractTrainingCourseDao.updateTrainingCourse: обновление курса ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:70 - AbstractTrainingCourseDao.deleteTrainingCourse: удаление курса ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:57 - AbstractRequestCommentDao.findCommentsByAuthor: поиск комментариев автора ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:31 - AbstractRequestCommentDao.getRequestCommentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:46 - AbstractRequestCommentDao.findCommentsByRequest: поиск комментариев заявки ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:31 - AbstractRequestCommentDao.getRequestCommentById: поиск по ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:41 - AbstractRequestCommentDao.getAllRequestComments: получение всех комментариев
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:57 - AbstractRequestCommentDao.findCommentsByAuthor: поиск комментариев автора ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:80 - AbstractRequestCommentDao.deleteRequestComment: удаление комментария ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:41 - AbstractRequestCommentDao.getAllRequestComments: получение всех комментариев
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:68 - AbstractRequestCommentDao.updateRequestComment: обновление комментария ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:72 - AbstractRequestCommentDao.updateRequestComment: комментарий обновлен
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:31 - AbstractRequestCommentDao.getRequestCommentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:46 - AbstractRequestCommentDao.findCommentsByRequest: поиск комментариев заявки ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:80 - AbstractRequestCommentDao.deleteRequestComment: удаление комментария ID=1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:84 - AbstractRequestCommentDao.deleteRequestComment: комментарий удален
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:31 - AbstractRequestCommentDao.getRequestCommentById: поиск по ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:68 - AbstractRequestCommentDao.updateRequestComment: обновление комментария ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:58 - AbstractDocumentDao.findDocumentsByOwner: поиск документов владельца ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 2
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:47 - AbstractDocumentDao.findDocumentsByStatus: поиск по статусу DRAFT
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:69 - AbstractDocumentDao.findDocumentsByCreator: поиск документов создателя ID=999
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 2
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 3
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=3
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:58 - AbstractDocumentDao.findDocumentsByOwner: поиск документов владельца ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Тестовый документ
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 1
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 2
+12.16:12.37.33  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=2
+12.16:12.37.33 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:69 - AbstractDocumentDao.findDocumentsByCreator: поиск документов создателя ID=1
+12.16:12.40.37 DEBUG	ru.sfedu.corp.Client:22 - Client[0]: starting application.........
+12.16:12.40.37  INFO	ru.sfedu.corp.Client:26 - Launching the application...
+12.16:12.40.37  INFO	ru.sfedu.corp.Client:27 - Operating System: Mac OS X 27.2.1
+12.16:12.40.37  INFO	ru.sfedu.corp.Client:28 - JRE: 25.0.2
+12.16:12.40.37  INFO	ru.sfedu.corp.Client:29 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.16:12.40.37  INFO	ru.sfedu.corp.Client:33 - === Запуск корпоративной системы ===
+12.16:12.40.37 DEBUG	ru.sfedu.corp.EnvConfig:22 - EnvConfig: путь к конфигу = config.properties
+12.16:12.40.37  INFO	ru.sfedu.corp.EnvConfig:30 - EnvConfig: конфигурация загружена, параметров = 4
+12.16:12.40.37  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:12.40.37  INFO	ru.sfedu.corp.Client:39 - --- Создание пользователей ---
+12.16:12.40.37  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.16:12.40.37 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:12.40.37  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.40.37 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.16:12.40.37  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:12.40.37  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.16:12.40.37  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Петров Петр Петрович
+12.16:12.40.37 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=petrov_pp
+12.16:12.40.37  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:12.40.37 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.16:12.40.37  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:12.40.37  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.16:12.40.37  INFO	ru.sfedu.corp.Client:56 - --- Поиск пользователей ---
+12.16:12.40.37  INFO	ru.sfedu.corp.service.UserService:62 - UserService: Поиск пользователя по логину ivanov_ii
+12.16:12.40.37 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.16:12.40.37  INFO	ru.sfedu.corp.Client:59 - Найден пользователь: Иванов Иван Иванович (роль: EMPLOYEE)
+12.16:12.40.37  INFO	ru.sfedu.corp.Client:61 - === Корпоративная система успешно запущена ===
+12.16:12.40.37  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:12.40.49 DEBUG	ru.sfedu.corp.EnvConfig:22 - EnvConfig: путь к конфигу = config.properties
+12.16:12.40.49  INFO	ru.sfedu.corp.EnvConfig:30 - EnvConfig: конфигурация загружена, параметров = 4
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:12.40.49  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Пользователь без логина
+12.16:12.40.49 ERROR	ru.sfedu.corp.service.UserService:53 - UserService: Ошибка валидации или сохранения - Логин пользователя не может быть пустым
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:12.40.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.40.49  INFO	ru.sfedu.corp.service.UserService:62 - UserService: Поиск пользователя по логину ivanov_ii
+12.16:12.40.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:12.40.49  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Тестовый Пользователь
+12.16:12.40.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:12.40.49 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:12.40.49  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:12.40.49  INFO	ru.sfedu.corp.service.UserService:62 - UserService: Поиск пользователя по логину nonexistent
+12.16:12.40.49 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=nonexistent
+12.16:12.40.49  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:18.29.34 DEBUG	ru.sfedu.corp.Client:22 - Client[0]: starting application.........
+12.16:18.29.34  INFO	ru.sfedu.corp.Client:26 - Launching the application...
+12.16:18.29.34  INFO	ru.sfedu.corp.Client:27 - Operating System: Mac OS X 27.2.1
+12.16:18.29.34  INFO	ru.sfedu.corp.Client:28 - JRE: 25.0.2
+12.16:18.29.34  INFO	ru.sfedu.corp.Client:29 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.16:18.29.34  INFO	ru.sfedu.corp.Client:33 - === Запуск корпоративной системы ===
+12.16:18.29.34 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 4
+12.16:18.29.34 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.16:18.29.34 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.16:18.29.34  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 6
+12.16:18.29.34  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:18.29.34  INFO	ru.sfedu.corp.Client:39 - --- Создание пользователей ---
+12.16:18.29.34  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.16:18.29.34 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:18.29.34  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.29.34 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.16:18.29.34  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:18.29.34  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.16:18.29.34  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Петров Петр Петрович
+12.16:18.29.34 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=petrov_pp
+12.16:18.29.34  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:18.29.34 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.16:18.29.34  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:18.29.34  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.16:18.29.34  INFO	ru.sfedu.corp.Client:56 - --- Поиск пользователей ---
+12.16:18.29.34  INFO	ru.sfedu.corp.service.UserService:62 - UserService: Поиск пользователя по логину ivanov_ii
+12.16:18.29.34 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.16:18.29.34  INFO	ru.sfedu.corp.Client:59 - Найден пользователь: Иванов Иван Иванович (роль: EMPLOYEE)
+12.16:18.29.34  INFO	ru.sfedu.corp.Client:61 - === Корпоративная система успешно запущена ===
+12.16:18.29.34  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:68 - AbstractNotificationDao.updateNotification: обновление уведомления ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:72 - AbstractNotificationDao.updateNotification: уведомление обновлено
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:31 - AbstractNotificationDao.getNotificationById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:57 - AbstractNotificationDao.findNotificationsByRecipient: поиск уведомлений получателя ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:31 - AbstractNotificationDao.getNotificationById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:80 - AbstractNotificationDao.deleteNotification: удаление уведомления ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:41 - AbstractNotificationDao.getAllNotifications: получение всех уведомлений
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:68 - AbstractNotificationDao.updateNotification: обновление уведомления ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:31 - AbstractNotificationDao.getNotificationById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:46 - AbstractNotificationDao.findNotificationsByReadStatus: поиск уведомлений read=false
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:57 - AbstractNotificationDao.findNotificationsByRecipient: поиск уведомлений получателя ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:41 - AbstractNotificationDao.getAllNotifications: получение всех уведомлений
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:18 - AbstractNotificationDao.addNotification: добавление уведомления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:23 - AbstractNotificationDao.addNotification: уведомление добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:80 - AbstractNotificationDao.deleteNotification: удаление уведомления ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractNotificationDao:84 - AbstractNotificationDao.deleteNotification: уведомление удалено
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractNotificationDao:31 - AbstractNotificationDao.getNotificationById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:42 - AbstractEquipmentRequestDao.getAllEquipmentRequests: получение всех заявок
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:58 - AbstractEquipmentRequestDao.findRequestsByEquipment: поиск заявок оборудования ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:42 - AbstractEquipmentRequestDao.getAllEquipmentRequests: получение всех заявок
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:32 - AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:58 - AbstractEquipmentRequestDao.findRequestsByEquipment: поиск заявок оборудования ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:92 - AbstractEquipmentRequestDao.deleteEquipmentRequest: удаление заявки ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:47 - AbstractEquipmentRequestDao.findEquipmentRequestsByStatus: поиск заявок со статусом NEW
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:69 - AbstractEquipmentRequestDao.findRequestsByAuthor: поиск заявок автора ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:69 - AbstractEquipmentRequestDao.findRequestsByAuthor: поиск заявок автора ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:92 - AbstractEquipmentRequestDao.deleteEquipmentRequest: удаление заявки ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:96 - AbstractEquipmentRequestDao.deleteEquipmentRequest: заявка удалена
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:32 - AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:80 - AbstractEquipmentRequestDao.updateEquipmentRequest: обновление заявки ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:84 - AbstractEquipmentRequestDao.updateEquipmentRequest: заявка обновлена
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:32 - AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:80 - AbstractEquipmentRequestDao.updateEquipmentRequest: обновление заявки ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:19 - AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:24 - AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentRequestDao:32 - AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:69 - AbstractDocumentApprovalDao.findApprovalsByApprover: поиск этапов согласующего ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:42 - AbstractDocumentApprovalDao.getAllDocumentApprovals: получение всех этапов
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:42 - AbstractDocumentApprovalDao.getAllDocumentApprovals: получение всех этапов
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:47 - AbstractDocumentApprovalDao.findApprovalsByStatus: поиск этапов со статусом PENDING
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:58 - AbstractDocumentApprovalDao.findApprovalsByDocument: поиск этапов документа ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:32 - AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:92 - AbstractDocumentApprovalDao.deleteDocumentApproval: удаление этапа ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:96 - AbstractDocumentApprovalDao.deleteDocumentApproval: этап удален
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:32 - AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:80 - AbstractDocumentApprovalDao.updateDocumentApproval: обновление этапа ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:84 - AbstractDocumentApprovalDao.updateDocumentApproval: этап обновлен
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:32 - AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:32 - AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:92 - AbstractDocumentApprovalDao.deleteDocumentApproval: удаление этапа ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:69 - AbstractDocumentApprovalDao.findApprovalsByApprover: поиск этапов согласующего ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:80 - AbstractDocumentApprovalDao.updateDocumentApproval: обновление этапа ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:19 - AbstractDocumentApprovalDao.addDocumentApproval: добавление этапа согласования
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:24 - AbstractDocumentApprovalDao.addDocumentApproval: этап добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentApprovalDao:58 - AbstractDocumentApprovalDao.findApprovalsByDocument: поиск этапов документа ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-100
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-101
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-102
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:56 - AbstractEquipmentDao.findEquipmentByAssignee: поиск оборудования пользователя ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:46 - AbstractEquipmentDao.findEquipmentByInventoryNumber: поиск по инв. номеру INV-NONEXISTENT
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-001
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-002
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:41 - AbstractEquipmentDao.getAllEquipment: получение всего оборудования
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-010
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:31 - AbstractEquipmentDao.getEquipmentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:31 - AbstractEquipmentDao.getEquipmentById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:67 - AbstractEquipmentDao.updateEquipment: обновление оборудования ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-001
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-002
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-003
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:41 - AbstractEquipmentDao.getAllEquipment: получение всего оборудования
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:56 - AbstractEquipmentDao.findEquipmentByAssignee: поиск оборудования пользователя ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-002
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:46 - AbstractEquipmentDao.findEquipmentByInventoryNumber: поиск по инв. номеру INV-002
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-030
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:79 - AbstractEquipmentDao.deleteEquipment: удаление оборудования ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:83 - AbstractEquipmentDao.deleteEquipment: оборудование удалено
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:31 - AbstractEquipmentDao.getEquipmentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:79 - AbstractEquipmentDao.deleteEquipment: удаление оборудования ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-001
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:18 - AbstractEquipmentDao.addEquipment: добавление оборудования INV-020
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:23 - AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:67 - AbstractEquipmentDao.updateEquipment: обновление оборудования ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractEquipmentDao:71 - AbstractEquipmentDao.updateEquipment: оборудование обновлено
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractEquipmentDao:31 - AbstractEquipmentDao.getEquipmentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 4
+12.16:18.30.29 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.16:18.30.29 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.16:18.30.29  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 6
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:18.30.29  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Пользователь без логина
+12.16:18.30.29 ERROR	ru.sfedu.corp.service.UserService:53 - UserService: Ошибка валидации или сохранения - Логин пользователя не может быть пустым
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.service.UserService:62 - UserService: Поиск пользователя по логину ivanov_ii
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:18.30.29  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Тестовый Пользователь
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:18.30.29  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:18.30.29  INFO	ru.sfedu.corp.service.UserService:62 - UserService: Поиск пользователя по логину nonexistent
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=nonexistent
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user2
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user3
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:69 - AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_0
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_2
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_3
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=4
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user_4
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=5
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:43 - AbstractUserDao.getAllUsers: получение всех пользователей
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:80 - AbstractUserDao.updateUser: обновление пользователя ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:69 - AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=user2
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:43 - AbstractUserDao.getAllUsers: получение всех пользователей
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=nonexistent
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user_3
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:80 - AbstractUserDao.updateUser: обновление пользователя ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:84 - AbstractUserDao.updateUser: пользователь обновлен
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=petrov
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanova
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:58 - AbstractUserDao.findUserByFullName: поиск по ФИО=Иванов
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user_4
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:92 - AbstractUserDao.deleteUser: удаление пользователя ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:96 - AbstractUserDao.deleteUser: пользователь удален
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=test_user_2
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:48 - AbstractUserDao.findUserByLogin: поиск login=ivanov_ii
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:33 - AbstractUserDao.getUserById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:92 - AbstractUserDao.deleteUser: удаление пользователя ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:69 - AbstractTrainingEnrollmentDao.findEnrollmentsByCourse: поиск записей курса ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:47 - AbstractTrainingEnrollmentDao.findEnrollmentsByStatus: поиск записей со статусом ENROLLED
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:58 - AbstractTrainingEnrollmentDao.findEnrollmentsByUser: поиск записей пользователя ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:92 - AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: удаление записи ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:96 - AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: запись удалена
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:32 - AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:42 - AbstractTrainingEnrollmentDao.getAllTrainingEnrollments: получение всех записей
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:80 - AbstractTrainingEnrollmentDao.updateTrainingEnrollment: обновление записи ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:32 - AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:69 - AbstractTrainingEnrollmentDao.findEnrollmentsByCourse: поиск записей курса ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:92 - AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: удаление записи ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:32 - AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:80 - AbstractTrainingEnrollmentDao.updateTrainingEnrollment: обновление записи ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:84 - AbstractTrainingEnrollmentDao.updateTrainingEnrollment: запись обновлена
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:32 - AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:42 - AbstractTrainingEnrollmentDao.getAllTrainingEnrollments: получение всех записей
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:19 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:24 - AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingEnrollmentDao:58 - AbstractTrainingEnrollmentDao.findEnrollmentsByUser: поиск записей пользователя ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела Отдел для удаления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:68 - AbstractDepartmentDao.deleteDepartment: удаление отдела ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:72 - AbstractDepartmentDao.deleteDepartment: отдел удален
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:31 - AbstractDepartmentDao.getDepartmentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела IT Отдел
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела Старое название
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:56 - AbstractDepartmentDao.updateDepartment: обновление отдела ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:60 - AbstractDepartmentDao.updateDepartment: отдел обновлен
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:31 - AbstractDepartmentDao.getDepartmentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:46 - AbstractDepartmentDao.findDepartmentByName: поиск отдела Несуществующий
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:31 - AbstractDepartmentDao.getDepartmentById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела IT
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела HR
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела Finance
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:41 - AbstractDepartmentDao.getAllDepartments: получение всех отделов
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:56 - AbstractDepartmentDao.updateDepartment: обновление отдела ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела IT
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела HR
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:46 - AbstractDepartmentDao.findDepartmentByName: поиск отдела IT
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела HR Отдел
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:31 - AbstractDepartmentDao.getDepartmentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела IT
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:18 - AbstractDepartmentDao.addDepartment: добавление отдела HR
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDepartmentDao:23 - AbstractDepartmentDao.addDepartment: отдел добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:41 - AbstractDepartmentDao.getAllDepartments: получение всех отделов
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDepartmentDao:68 - AbstractDepartmentDao.deleteDepartment: удаление отдела ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа SICK_LEAVE
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:42 - AbstractRequestDao.getAllRequests: получение всех запросов
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:81 - AbstractRequestDao.deleteRequest: удаление запроса ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:85 - AbstractRequestDao.deleteRequest: запрос удален
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:32 - AbstractRequestDao.getRequestById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:32 - AbstractRequestDao.getRequestById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа SICK_LEAVE
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа BUSINESS_TRIP
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:42 - AbstractRequestDao.getAllRequests: получение всех запросов
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:81 - AbstractRequestDao.deleteRequest: удаление запроса ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа SICK_LEAVE
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа BUSINESS_TRIP
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:58 - AbstractRequestDao.findRequestsByAuthor: поиск заявок автора ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа SICK_LEAVE
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:47 - AbstractRequestDao.findRequestsByType: поиск запросов типа VACATION
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:58 - AbstractRequestDao.findRequestsByAuthor: поиск заявок автора ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:69 - AbstractRequestDao.updateRequest: обновление запроса ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestDao:73 - AbstractRequestDao.updateRequest: запрос обновлен
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:32 - AbstractRequestDao.getRequestById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:69 - AbstractRequestDao.updateRequest: обновление запроса ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:32 - AbstractRequestDao.getRequestById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Тестовый курс
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:32 - AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:47 - AbstractTrainingCourseDao.findCoursesByStatus: поиск курсов со статусом ARCHIVED
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Java
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Python
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса SQL
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:42 - AbstractTrainingCourseDao.getAllTrainingCourses: получение всех курсов
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 2
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:42 - AbstractTrainingCourseDao.getAllTrainingCourses: получение всех курсов
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Java для начинающих
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:32 - AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Старый заголовок
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:58 - AbstractTrainingCourseDao.updateTrainingCourse: обновление курса ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:62 - AbstractTrainingCourseDao.updateTrainingCourse: курс обновлен
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:32 - AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 2
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Курс 3
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:47 - AbstractTrainingCourseDao.findCoursesByStatus: поиск курсов со статусом PUBLISHED
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:19 - AbstractTrainingCourseDao.addTrainingCourse: добавление курса Для удаления
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:24 - AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:70 - AbstractTrainingCourseDao.deleteTrainingCourse: удаление курса ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractTrainingCourseDao:74 - AbstractTrainingCourseDao.deleteTrainingCourse: курс удален
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:32 - AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:58 - AbstractTrainingCourseDao.updateTrainingCourse: обновление курса ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractTrainingCourseDao:70 - AbstractTrainingCourseDao.deleteTrainingCourse: удаление курса ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:57 - AbstractRequestCommentDao.findCommentsByAuthor: поиск комментариев автора ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:31 - AbstractRequestCommentDao.getRequestCommentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:46 - AbstractRequestCommentDao.findCommentsByRequest: поиск комментариев заявки ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:31 - AbstractRequestCommentDao.getRequestCommentById: поиск по ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:41 - AbstractRequestCommentDao.getAllRequestComments: получение всех комментариев
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:57 - AbstractRequestCommentDao.findCommentsByAuthor: поиск комментариев автора ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:80 - AbstractRequestCommentDao.deleteRequestComment: удаление комментария ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:41 - AbstractRequestCommentDao.getAllRequestComments: получение всех комментариев
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:68 - AbstractRequestCommentDao.updateRequestComment: обновление комментария ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:72 - AbstractRequestCommentDao.updateRequestComment: комментарий обновлен
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:31 - AbstractRequestCommentDao.getRequestCommentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:46 - AbstractRequestCommentDao.findCommentsByRequest: поиск комментариев заявки ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:18 - AbstractRequestCommentDao.addRequestComment: добавление комментария
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:23 - AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:80 - AbstractRequestCommentDao.deleteRequestComment: удаление комментария ID=1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractRequestCommentDao:84 - AbstractRequestCommentDao.deleteRequestComment: комментарий удален
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:31 - AbstractRequestCommentDao.getRequestCommentById: поиск по ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractRequestCommentDao:68 - AbstractRequestCommentDao.updateRequestComment: обновление комментария ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:58 - AbstractDocumentDao.findDocumentsByOwner: поиск документов владельца ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 2
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:47 - AbstractDocumentDao.findDocumentsByStatus: поиск по статусу DRAFT
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:69 - AbstractDocumentDao.findDocumentsByCreator: поиск документов создателя ID=999
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 2
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 3
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=3
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:58 - AbstractDocumentDao.findDocumentsByOwner: поиск документов владельца ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Тестовый документ
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 1
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Документ 2
+12.16:18.30.29  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=2
+12.16:18.30.29 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:69 - AbstractDocumentDao.findDocumentsByCreator: поиск документов создателя ID=1
+12.16:18.37.08 DEBUG	ru.sfedu.corp.Client:22 - Client[0]: starting application.........
+12.16:18.37.08  INFO	ru.sfedu.corp.Client:26 - Launching the application...
+12.16:18.37.08  INFO	ru.sfedu.corp.Client:27 - Operating System: Mac OS X 27.2.1
+12.16:18.37.08  INFO	ru.sfedu.corp.Client:28 - JRE: 25.0.2
+12.16:18.37.08  INFO	ru.sfedu.corp.Client:29 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.16:18.37.08  INFO	ru.sfedu.corp.Client:33 - === Запуск корпоративной системы ===
+12.16:18.37.08 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 4
+12.16:18.37.08 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.16:18.37.09 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.16:18.37.09  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 6
+12.16:18.37.09  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:18.37.09  INFO	ru.sfedu.corp.Client:45 - --- 1. Работа с пользователями ---
+12.16:18.37.09  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.16:18.37.09 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:20 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:18.37.09  INFO	ru.sfedu.corp.dao.AbstractUserDao:25 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.37.09 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.16:18.37.09  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:18.37.09  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.16:18.37.09  INFO	ru.sfedu.corp.Client:54 - --- 2. Работа с документами ---
+12.16:18.37.09 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Приказ о премировании
+12.16:18.37.09  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:18.37.09 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.16:18.37.09  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:18.37.09  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.16:18.37.09  INFO	ru.sfedu.corp.Client:62 - --- 3. Работа с заявками ---
+12.16:18.37.09 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.37.09  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.37.09 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.16:18.37.09  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:18.37.09  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.16:18.37.09  INFO	ru.sfedu.corp.Client:70 - === Корпоративная система успешно выполнила сценарий ===
+12.16:18.37.09  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.16:18.48.39 DEBUG	ru.sfedu.corp.Client:18 - Client[0]: starting application.........
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:22 - Launching the application...
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:23 - Operating System: Mac OS X 27.2.1
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:24 - JRE: 25.0.2
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:25 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:29 - === Запуск корпоративной системы ===
+12.16:18.48.39 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 4
+12.16:18.48.39 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.16:18.48.39 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.16:18.48.39  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 6
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:41 - --- 1. Работа с пользователями ---
+12.16:18.48.39  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.16:18.48.39 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:21 - AbstractUserDao.addUser: добавление пользователя login=ivanov_ii
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.AbstractUserDao:26 - AbstractUserDao.addUser: пользователь добавлен с ID=1
+12.16:18.48.39 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:18.48.39  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:50 - --- 2. Работа с документами ---
+12.16:18.48.39 DEBUG	ru.sfedu.corp.dao.AbstractDocumentDao:19 - AbstractDocumentDao.addDocument: добавление документа Приказ о премировании
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.AbstractDocumentDao:24 - AbstractDocumentDao.addDocument: документ добавлен с ID=1
+12.16:18.48.39 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:18.48.39  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:58 - --- 3. Работа с заявками ---
+12.16:18.48.39 DEBUG	ru.sfedu.corp.dao.AbstractRequestDao:19 - AbstractRequestDao.addRequest: создание запроса типа VACATION
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.AbstractRequestDao:24 - AbstractRequestDao.addRequest: запрос создан с ID=1
+12.16:18.48.39 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.16:18.48.39  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:66 - --- 4. Сохранение в CSV/XML ---
+12.16:18.48.39 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:24 - CsvDataProvider: инициализация с файлом data/users.csv
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.AbstractUserDao:106 - AbstractUserDao: установлен провайдер данных CsvDataProvider
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.CsvDataProvider:43 - CsvDataProvider: сохранено 1 пользователей в data/users.csv
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:71 - Пользователи успешно сохранены в CSV: data/users.csv
+12.16:18.48.39 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:34 - XmlDataProvider: инициализация с файлом data/users.xml
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.AbstractUserDao:106 - AbstractUserDao: установлен провайдер данных XmlDataProvider
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.XmlDataProvider:44 - XmlDataProvider: сохранено 1 пользователей в data/users.xml
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:76 - Пользователи успешно сохранены в XML: data/users.xml
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.XmlDataProvider:66 - XmlDataProvider: загружено 1 пользователей из data/users.xml
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.AbstractUserDao:127 - AbstractUserDao: загружено из хранилища 1 пользователей
+12.16:18.48.39 DEBUG	ru.sfedu.corp.dao.AbstractUserDao:44 - AbstractUserDao.getAllUsers: получение всех пользователей
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:79 - Пользователи загружены из хранилища. Всего в памяти: 1
+12.16:18.48.39  INFO	ru.sfedu.corp.Client:81 - === Корпоративная система успешно выполнила сценарий ===
+12.16:18.48.39  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто

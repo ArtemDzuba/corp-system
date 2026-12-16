@@ -29,102 +29,74 @@ public abstract class AbstractEquipmentRequestDao {
     }
 
     public EquipmentRequest getEquipmentRequestById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=" + id);
-            return requests.stream()
-                    .filter(r -> r.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Заявка с ID=" + id + " не найдена"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractEquipmentRequestDao.getEquipmentRequestById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска заявки", e);
+        log.debug("AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=" + id);
+        for (EquipmentRequest r : requests) {
+            if (r.getId() != null && r.getId().equals(id)) {
+                return r;
+            }
         }
+        throw new AppException("Заявка с ID=" + id + " не найдена");
     }
 
     public List<EquipmentRequest> getAllEquipmentRequests() throws AppException {
-        try {
-            log.debug("AbstractEquipmentRequestDao.getAllEquipmentRequests: получение всех заявок");
-            return new ArrayList<>(requests);
-        } catch (Exception e) {
-            log.error("AbstractEquipmentRequestDao.getAllEquipmentRequests: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка заявок", e);
-        }
+        log.debug("AbstractEquipmentRequestDao.getAllEquipmentRequests: получение всех заявок");
+        return new ArrayList<>(requests);
     }
 
     public List<EquipmentRequest> findEquipmentRequestsByStatus(EquipmentRequestStatus status) throws AppException {
-        try {
-            log.debug("AbstractEquipmentRequestDao.findEquipmentRequestsByStatus: поиск заявок со статусом " + status);
-            return requests.stream()
-                    .filter(r -> r.getStatus() == status)
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractEquipmentRequestDao.findEquipmentRequestsByStatus: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска заявок по статусу", e);
+        log.debug("AbstractEquipmentRequestDao.findEquipmentRequestsByStatus: поиск заявок со статусом " + status);
+        List<EquipmentRequest> result = new ArrayList<>();
+        for (EquipmentRequest r : requests) {
+            if (r.getStatus() == status) {
+                result.add(r);
+            }
         }
+        return result;
     }
 
     public List<EquipmentRequest> findRequestsByEquipment(Integer equipmentId) throws AppException {
-        try {
-            log.debug("AbstractEquipmentRequestDao.findRequestsByEquipment: поиск заявок оборудования ID=" + equipmentId);
-            return requests.stream()
-                    .filter(r -> r.getEquipmentId() != null && r.getEquipmentId().equals(equipmentId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractEquipmentRequestDao.findRequestsByEquipment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска заявок по оборудованию", e);
+        log.debug("AbstractEquipmentRequestDao.findRequestsByEquipment: поиск заявок оборудования ID=" + equipmentId);
+        List<EquipmentRequest> result = new ArrayList<>();
+        for (EquipmentRequest r : requests) {
+            if (r.getEquipmentId() != null && r.getEquipmentId().equals(equipmentId)) {
+                result.add(r);
+            }
         }
+        return result;
     }
 
     public List<EquipmentRequest> findRequestsByAuthor(Integer authorId) throws AppException {
-        try {
-            log.debug("AbstractEquipmentRequestDao.findRequestsByAuthor: поиск заявок автора ID=" + authorId);
-            return requests.stream()
-                    .filter(r -> r.getAuthorId() != null && r.getAuthorId().equals(authorId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractEquipmentRequestDao.findRequestsByAuthor: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска заявок по автору", e);
+        log.debug("AbstractEquipmentRequestDao.findRequestsByAuthor: поиск заявок автора ID=" + authorId);
+        List<EquipmentRequest> result = new ArrayList<>();
+        for (EquipmentRequest r : requests) {
+            if (r.getAuthorId() != null && r.getAuthorId().equals(authorId)) {
+                result.add(r);
+            }
         }
+        return result;
     }
 
     public void updateEquipmentRequest(EquipmentRequest request) throws AppException {
-        try {
-            log.debug("AbstractEquipmentRequestDao.updateEquipmentRequest: обновление заявки ID=" + request.getId());
-            boolean updated = false;
-            for (int i = 0; i < requests.size(); i++) {
-                if (requests.get(i).getId().equals(request.getId())) {
-                    requests.set(i, request);
-                    updated = true;
-                    break;
-                }
+        log.debug("AbstractEquipmentRequestDao.updateEquipmentRequest: обновление заявки ID=" + request.getId());
+        for (int i = 0; i < requests.size(); i++) {
+            if (requests.get(i).getId() != null && requests.get(i).getId().equals(request.getId())) {
+                requests.set(i, request);
+                log.info("AbstractEquipmentRequestDao.updateEquipmentRequest: заявка обновлена");
+                return;
             }
-            if (!updated) {
-                throw new AppException("Заявка с ID=" + request.getId() + " не найдена для обновления");
-            }
-            log.info("AbstractEquipmentRequestDao.updateEquipmentRequest: заявка обновлена");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractEquipmentRequestDao.updateEquipmentRequest: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления заявки", e);
         }
+        throw new AppException("Заявка с ID=" + request.getId() + " не найдена для обновления");
     }
 
     public void deleteEquipmentRequest(Integer id) throws AppException {
-        try {
-            log.debug("AbstractEquipmentRequestDao.deleteEquipmentRequest: удаление заявки ID=" + id);
-            boolean removed = requests.removeIf(r -> r.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Заявка с ID=" + id + " не найдена для удаления");
+        log.debug("AbstractEquipmentRequestDao.deleteEquipmentRequest: удаление заявки ID=" + id);
+        for (int i = 0; i < requests.size(); i++) {
+            if (requests.get(i).getId() != null && requests.get(i).getId().equals(id)) {
+                requests.remove(i);
+                log.info("AbstractEquipmentRequestDao.deleteEquipmentRequest: заявка удалена");
+                return;
             }
-            log.info("AbstractEquipmentRequestDao.deleteEquipmentRequest: заявка удалена");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractEquipmentRequestDao.deleteEquipmentRequest: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления заявки", e);
         }
+        throw new AppException("Заявка с ID=" + id + " не найдена для удаления");
     }
 }

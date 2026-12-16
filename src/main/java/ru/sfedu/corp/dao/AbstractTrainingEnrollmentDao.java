@@ -29,102 +29,74 @@ public abstract class AbstractTrainingEnrollmentDao {
     }
 
     public TrainingEnrollment getTrainingEnrollmentById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=" + id);
-            return enrollments.stream()
-                    .filter(e -> e.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Запись с ID=" + id + " не найдена"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска записи", e);
+        log.debug("AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=" + id);
+        for (TrainingEnrollment e : enrollments) {
+            if (e.getId() != null && e.getId().equals(id)) {
+                return e;
+            }
         }
+        throw new AppException("Запись с ID=" + id + " не найдена");
     }
 
     public List<TrainingEnrollment> getAllTrainingEnrollments() throws AppException {
-        try {
-            log.debug("AbstractTrainingEnrollmentDao.getAllTrainingEnrollments: получение всех записей");
-            return new ArrayList<>(enrollments);
-        } catch (Exception e) {
-            log.error("AbstractTrainingEnrollmentDao.getAllTrainingEnrollments: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка записей", e);
-        }
+        log.debug("AbstractTrainingEnrollmentDao.getAllTrainingEnrollments: получение всех записей");
+        return new ArrayList<>(enrollments);
     }
 
     public List<TrainingEnrollment> findEnrollmentsByStatus(EnrollmentStatus status) throws AppException {
-        try {
-            log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByStatus: поиск записей со статусом " + status);
-            return enrollments.stream()
-                    .filter(e -> e.getStatus() == status)
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractTrainingEnrollmentDao.findEnrollmentsByStatus: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска записей по статусу", e);
+        log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByStatus: поиск записей со статусом " + status);
+        List<TrainingEnrollment> result = new ArrayList<>();
+        for (TrainingEnrollment e : enrollments) {
+            if (e.getStatus() == status) {
+                result.add(e);
+            }
         }
+        return result;
     }
 
     public List<TrainingEnrollment> findEnrollmentsByUser(Integer userId) throws AppException {
-        try {
-            log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByUser: поиск записей пользователя ID=" + userId);
-            return enrollments.stream()
-                    .filter(e -> e.getUserId() != null && e.getUserId().equals(userId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractTrainingEnrollmentDao.findEnrollmentsByUser: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска записей по пользователю", e);
+        log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByUser: поиск записей пользователя ID=" + userId);
+        List<TrainingEnrollment> result = new ArrayList<>();
+        for (TrainingEnrollment e : enrollments) {
+            if (e.getUserId() != null && e.getUserId().equals(userId)) {
+                result.add(e);
+            }
         }
+        return result;
     }
 
     public List<TrainingEnrollment> findEnrollmentsByCourse(Integer courseId) throws AppException {
-        try {
-            log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByCourse: поиск записей курса ID=" + courseId);
-            return enrollments.stream()
-                    .filter(e -> e.getCourseId() != null && e.getCourseId().equals(courseId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractTrainingEnrollmentDao.findEnrollmentsByCourse: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска записей по курсу", e);
+        log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByCourse: поиск записей курса ID=" + courseId);
+        List<TrainingEnrollment> result = new ArrayList<>();
+        for (TrainingEnrollment e : enrollments) {
+            if (e.getCourseId() != null && e.getCourseId().equals(courseId)) {
+                result.add(e);
+            }
         }
+        return result;
     }
 
     public void updateTrainingEnrollment(TrainingEnrollment enrollment) throws AppException {
-        try {
-            log.debug("AbstractTrainingEnrollmentDao.updateTrainingEnrollment: обновление записи ID=" + enrollment.getId());
-            boolean updated = false;
-            for (int i = 0; i < enrollments.size(); i++) {
-                if (enrollments.get(i).getId().equals(enrollment.getId())) {
-                    enrollments.set(i, enrollment);
-                    updated = true;
-                    break;
-                }
+        log.debug("AbstractTrainingEnrollmentDao.updateTrainingEnrollment: обновление записи ID=" + enrollment.getId());
+        for (int i = 0; i < enrollments.size(); i++) {
+            if (enrollments.get(i).getId() != null && enrollments.get(i).getId().equals(enrollment.getId())) {
+                enrollments.set(i, enrollment);
+                log.info("AbstractTrainingEnrollmentDao.updateTrainingEnrollment: запись обновлена");
+                return;
             }
-            if (!updated) {
-                throw new AppException("Запись с ID=" + enrollment.getId() + " не найдена для обновления");
-            }
-            log.info("AbstractTrainingEnrollmentDao.updateTrainingEnrollment: запись обновлена");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractTrainingEnrollmentDao.updateTrainingEnrollment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления записи", e);
         }
+        throw new AppException("Запись с ID=" + enrollment.getId() + " не найдена для обновления");
     }
 
     public void deleteTrainingEnrollment(Integer id) throws AppException {
-        try {
-            log.debug("AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: удаление записи ID=" + id);
-            boolean removed = enrollments.removeIf(e -> e.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Запись с ID=" + id + " не найдена для удаления");
+        log.debug("AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: удаление записи ID=" + id);
+        for (int i = 0; i < enrollments.size(); i++) {
+            if (enrollments.get(i).getId() != null && enrollments.get(i).getId().equals(id)) {
+                enrollments.remove(i);
+                log.info("AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: запись удалена");
+                return;
             }
-            log.info("AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: запись удалена");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления записи", e);
         }
+        throw new AppException("Запись с ID=" + id + " не найдена для удаления");
     }
 }

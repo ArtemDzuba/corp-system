@@ -28,91 +28,63 @@ public abstract class AbstractNotificationDao {
     }
 
     public Notification getNotificationById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractNotificationDao.getNotificationById: поиск по ID=" + id);
-            return notifications.stream()
-                    .filter(n -> n.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Уведомление с ID=" + id + " не найдено"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractNotificationDao.getNotificationById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска уведомления", e);
+        log.debug("AbstractNotificationDao.getNotificationById: поиск по ID=" + id);
+        for (Notification n : notifications) {
+            if (n.getId() != null && n.getId().equals(id)) {
+                return n;
+            }
         }
+        throw new AppException("Уведомление с ID=" + id + " не найдено");
     }
 
     public List<Notification> getAllNotifications() throws AppException {
-        try {
-            log.debug("AbstractNotificationDao.getAllNotifications: получение всех уведомлений");
-            return new ArrayList<>(notifications);
-        } catch (Exception e) {
-            log.error("AbstractNotificationDao.getAllNotifications: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка уведомлений", e);
-        }
+        log.debug("AbstractNotificationDao.getAllNotifications: получение всех уведомлений");
+        return new ArrayList<>(notifications);
     }
 
     public List<Notification> findNotificationsByReadStatus(Boolean read) throws AppException {
-        try {
-            log.debug("AbstractNotificationDao.findNotificationsByReadStatus: поиск уведомлений read=" + read);
-            return notifications.stream()
-                    .filter(n -> n.getRead() != null && n.getRead().equals(read))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractNotificationDao.findNotificationsByReadStatus: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска уведомлений по статусу прочтения", e);
+        log.debug("AbstractNotificationDao.findNotificationsByReadStatus: поиск уведомлений read=" + read);
+        List<Notification> result = new ArrayList<>();
+        for (Notification n : notifications) {
+            if (n.getRead() != null && n.getRead().equals(read)) {
+                result.add(n);
+            }
         }
+        return result;
     }
 
     public List<Notification> findNotificationsByRecipient(Integer recipientId) throws AppException {
-        try {
-            log.debug("AbstractNotificationDao.findNotificationsByRecipient: поиск уведомлений получателя ID=" + recipientId);
-            return notifications.stream()
-                    .filter(n -> n.getRecipientId() != null && n.getRecipientId().equals(recipientId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractNotificationDao.findNotificationsByRecipient: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска уведомлений по получателю", e);
+        log.debug("AbstractNotificationDao.findNotificationsByRecipient: поиск уведомлений получателя ID=" + recipientId);
+        List<Notification> result = new ArrayList<>();
+        for (Notification n : notifications) {
+            if (n.getRecipientId() != null && n.getRecipientId().equals(recipientId)) {
+                result.add(n);
+            }
         }
+        return result;
     }
 
     public void updateNotification(Notification notification) throws AppException {
-        try {
-            log.debug("AbstractNotificationDao.updateNotification: обновление уведомления ID=" + notification.getId());
-            boolean updated = false;
-            for (int i = 0; i < notifications.size(); i++) {
-                if (notifications.get(i).getId().equals(notification.getId())) {
-                    notifications.set(i, notification);
-                    updated = true;
-                    break;
-                }
+        log.debug("AbstractNotificationDao.updateNotification: обновление уведомления ID=" + notification.getId());
+        for (int i = 0; i < notifications.size(); i++) {
+            if (notifications.get(i).getId() != null && notifications.get(i).getId().equals(notification.getId())) {
+                notifications.set(i, notification);
+                log.info("AbstractNotificationDao.updateNotification: уведомление обновлено");
+                return;
             }
-            if (!updated) {
-                throw new AppException("Уведомление с ID=" + notification.getId() + " не найдено для обновления");
-            }
-            log.info("AbstractNotificationDao.updateNotification: уведомление обновлено");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractNotificationDao.updateNotification: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления уведомления", e);
         }
+        throw new AppException("Уведомление с ID=" + notification.getId() + " не найдено для обновления");
     }
 
-
     public void deleteNotification(Integer id) throws AppException {
-        try {
-            log.debug("AbstractNotificationDao.deleteNotification: удаление уведомления ID=" + id);
-            boolean removed = notifications.removeIf(n -> n.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Уведомление с ID=" + id + " не найдено для удаления");
+        log.debug("AbstractNotificationDao.deleteNotification: удаление уведомления ID=" + id);
+        for (int i = 0; i < notifications.size(); i++) {
+            if (notifications.get(i).getId() != null && notifications.get(i).getId().equals(id)) {
+                notifications.remove(i);
+                log.info("AbstractNotificationDao.deleteNotification: уведомление удалено");
+                return;
             }
-            log.info("AbstractNotificationDao.deleteNotification: уведомление удалено");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractNotificationDao.deleteNotification: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления уведомления", e);
         }
+        throw new AppException("Уведомление с ID=" + id + " не найдено для удаления");
     }
 }

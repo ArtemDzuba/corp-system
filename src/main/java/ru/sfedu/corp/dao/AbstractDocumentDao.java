@@ -29,103 +29,74 @@ public abstract class AbstractDocumentDao {
     }
 
     public Document getDocumentById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractDocumentDao.getDocumentById: поиск по ID=" + id);
-            return documents.stream()
-                    .filter(d -> d.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Документ с ID=" + id + " не найден"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDocumentDao.getDocumentById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска документа", e);
+        log.debug("AbstractDocumentDao.getDocumentById: поиск по ID=" + id);
+        for (Document d : documents) {
+            if (d.getId() != null && d.getId().equals(id)) {
+                return d;
+            }
         }
+        throw new AppException("Документ с ID=" + id + " не найден");
     }
 
     public List<Document> getAllDocuments() throws AppException {
-        try {
-            log.debug("AbstractDocumentDao.getAllDocuments: получение всех документов");
-            return new ArrayList<>(documents);
-        } catch (Exception e) {
-            log.error("AbstractDocumentDao.getAllDocuments: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка документов", e);
-        }
+        log.debug("AbstractDocumentDao.getAllDocuments: получение всех документов");
+        return new ArrayList<>(documents);
     }
 
     public List<Document> findDocumentsByStatus(DocumentStatus status) throws AppException {
-        try {
-            log.debug("AbstractDocumentDao.findDocumentsByStatus: поиск по статусу " + status);
-            return documents.stream()
-                    .filter(d -> d.getStatus() == status)
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractDocumentDao.findDocumentsByStatus: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска документов по статусу", e);
+        log.debug("AbstractDocumentDao.findDocumentsByStatus: поиск по статусу " + status);
+        List<Document> result = new ArrayList<>();
+        for (Document d : documents) {
+            if (d.getStatus() == status) {
+                result.add(d);
+            }
         }
+        return result;
     }
 
     public List<Document> findDocumentsByOwner(Integer ownerId) throws AppException {
-        try {
-            log.debug("AbstractDocumentDao.findDocumentsByOwner: поиск документов владельца ID=" + ownerId);
-            return documents.stream()
-                    .filter(d -> d.getOwnerId() != null && d.getOwnerId().equals(ownerId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractDocumentDao.findDocumentsByOwner: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска документов по владельцу", e);
+        log.debug("AbstractDocumentDao.findDocumentsByOwner: поиск документов владельца ID=" + ownerId);
+        List<Document> result = new ArrayList<>();
+        for (Document d : documents) {
+            if (d.getOwnerId() != null && d.getOwnerId().equals(ownerId)) {
+                result.add(d);
+            }
         }
+        return result;
     }
 
     public List<Document> findDocumentsByCreator(Integer createdById) throws AppException {
-        try {
-            log.debug("AbstractDocumentDao.findDocumentsByCreator: поиск документов создателя ID=" + createdById);
-            return documents.stream()
-                    .filter(d -> d.getCreatedById() != null && d.getCreatedById().equals(createdById))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractDocumentDao.findDocumentsByCreator: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска документов по создателю", e);
+        log.debug("AbstractDocumentDao.findDocumentsByCreator: поиск документов создателя ID=" + createdById);
+        List<Document> result = new ArrayList<>();
+        for (Document d : documents) {
+            if (d.getCreatedById() != null && d.getCreatedById().equals(createdById)) {
+                result.add(d);
+            }
         }
+        return result;
     }
 
     public void updateDocument(Document doc) throws AppException {
-        try {
-            log.debug("AbstractDocumentDao.updateDocument: обновление документа ID=" + doc.getId());
-            boolean updated = false;
-            for (int i = 0; i < documents.size(); i++) {
-                if (documents.get(i).getId().equals(doc.getId())) {
-                    documents.set(i, doc);
-                    updated = true;
-                    break;
-                }
+        log.debug("AbstractDocumentDao.updateDocument: обновление документа ID=" + doc.getId());
+        for (int i = 0; i < documents.size(); i++) {
+            if (documents.get(i).getId() != null && documents.get(i).getId().equals(doc.getId())) {
+                documents.set(i, doc);
+                log.info("AbstractDocumentDao.updateDocument: документ обновлен");
+                return;
             }
-            if (!updated) {
-                throw new AppException("Документ с ID=" + doc.getId() + " не найден для обновления");
-            }
-            log.info("AbstractDocumentDao.updateDocument: документ обновлен");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDocumentDao.updateDocument: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления документа", e);
         }
+        throw new AppException("Документ с ID=" + doc.getId() + " не найден для обновления");
     }
 
     public void deleteDocument(Integer id) throws AppException {
-        try {
-            log.debug("AbstractDocumentDao.deleteDocument: удаление документа ID=" + id);
-            boolean removed = documents.removeIf(d -> d.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Документ с ID=" + id + " не найден для удаления");
+        log.debug("AbstractDocumentDao.deleteDocument: удаление документа ID=" + id);
+        for (int i = 0; i < documents.size(); i++) {
+            if (documents.get(i).getId() != null && documents.get(i).getId().equals(id)) {
+                documents.remove(i);
+                log.info("AbstractDocumentDao.deleteDocument: документ удален");
+                return;
             }
-            log.info("AbstractDocumentDao.deleteDocument: документ удален");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDocumentDao.deleteDocument: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления документа", e);
         }
+        throw new AppException("Документ с ID=" + id + " не найден для удаления");
     }
-
 }

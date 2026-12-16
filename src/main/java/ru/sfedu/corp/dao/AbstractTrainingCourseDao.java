@@ -29,78 +29,52 @@ public abstract class AbstractTrainingCourseDao {
     }
 
     public TrainingCourse getTrainingCourseById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=" + id);
-            return courses.stream()
-                    .filter(c -> c.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Курс с ID=" + id + " не найден"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractTrainingCourseDao.getTrainingCourseById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска курса", e);
+        log.debug("AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=" + id);
+        for (TrainingCourse c : courses) {
+            if (c.getId() != null && c.getId().equals(id)) {
+                return c;
+            }
         }
+        throw new AppException("Курс с ID=" + id + " не найден");
     }
 
     public List<TrainingCourse> getAllTrainingCourses() throws AppException {
-        try {
-            log.debug("AbstractTrainingCourseDao.getAllTrainingCourses: получение всех курсов");
-            return new ArrayList<>(courses);
-        } catch (Exception e) {
-            log.error("AbstractTrainingCourseDao.getAllTrainingCourses: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка курсов", e);
-        }
+        log.debug("AbstractTrainingCourseDao.getAllTrainingCourses: получение всех курсов");
+        return new ArrayList<>(courses);
     }
 
     public List<TrainingCourse> findCoursesByStatus(TrainingStatus status) throws AppException {
-        try {
-            log.debug("AbstractTrainingCourseDao.findCoursesByStatus: поиск курсов со статусом " + status);
-            return courses.stream()
-                    .filter(c -> c.getStatus() == status)
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractTrainingCourseDao.findCoursesByStatus: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска курсов по статусу", e);
+        log.debug("AbstractTrainingCourseDao.findCoursesByStatus: поиск курсов со статусом " + status);
+        List<TrainingCourse> result = new ArrayList<>();
+        for (TrainingCourse c : courses) {
+            if (c.getStatus() == status) {
+                result.add(c);
+            }
         }
+        return result;
     }
 
     public void updateTrainingCourse(TrainingCourse course) throws AppException {
-        try {
-            log.debug("AbstractTrainingCourseDao.updateTrainingCourse: обновление курса ID=" + course.getId());
-            boolean updated = false;
-            for (int i = 0; i < courses.size(); i++) {
-                if (courses.get(i).getId().equals(course.getId())) {
-                    courses.set(i, course);
-                    updated = true;
-                    break;
-                }
+        log.debug("AbstractTrainingCourseDao.updateTrainingCourse: обновление курса ID=" + course.getId());
+        for (int i = 0; i < courses.size(); i++) {
+            if (courses.get(i).getId() != null && courses.get(i).getId().equals(course.getId())) {
+                courses.set(i, course);
+                log.info("AbstractTrainingCourseDao.updateTrainingCourse: курс обновлен");
+                return;
             }
-            if (!updated) {
-                throw new AppException("Курс с ID=" + course.getId() + " не найден для обновления");
-            }
-            log.info("AbstractTrainingCourseDao.updateTrainingCourse: курс обновлен");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractTrainingCourseDao.updateTrainingCourse: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления курса", e);
         }
+        throw new AppException("Курс с ID=" + course.getId() + " не найден для обновления");
     }
 
     public void deleteTrainingCourse(Integer id) throws AppException {
-        try {
-            log.debug("AbstractTrainingCourseDao.deleteTrainingCourse: удаление курса ID=" + id);
-            boolean removed = courses.removeIf(c -> c.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Курс с ID=" + id + " не найден для удаления");
+        log.debug("AbstractTrainingCourseDao.deleteTrainingCourse: удаление курса ID=" + id);
+        for (int i = 0; i < courses.size(); i++) {
+            if (courses.get(i).getId() != null && courses.get(i).getId().equals(id)) {
+                courses.remove(i);
+                log.info("AbstractTrainingCourseDao.deleteTrainingCourse: курс удален");
+                return;
             }
-            log.info("AbstractTrainingCourseDao.deleteTrainingCourse: курс удален");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractTrainingCourseDao.deleteTrainingCourse: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления курса", e);
         }
+        throw new AppException("Курс с ID=" + id + " не найден для удаления");
     }
 }

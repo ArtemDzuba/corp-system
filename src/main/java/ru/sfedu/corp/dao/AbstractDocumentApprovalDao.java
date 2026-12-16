@@ -29,102 +29,74 @@ public abstract class AbstractDocumentApprovalDao {
     }
 
     public DocumentApproval getDocumentApprovalById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=" + id);
-            return approvals.stream()
-                    .filter(a -> a.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Этап с ID=" + id + " не найден"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDocumentApprovalDao.getDocumentApprovalById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска этапа", e);
+        log.debug("AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=" + id);
+        for (DocumentApproval a : approvals) {
+            if (a.getId() != null && a.getId().equals(id)) {
+                return a;
+            }
         }
+        throw new AppException("Этап с ID=" + id + " не найден");
     }
 
     public List<DocumentApproval> getAllDocumentApprovals() throws AppException {
-        try {
-            log.debug("AbstractDocumentApprovalDao.getAllDocumentApprovals: получение всех этапов");
-            return new ArrayList<>(approvals);
-        } catch (Exception e) {
-            log.error("AbstractDocumentApprovalDao.getAllDocumentApprovals: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка этапов", e);
-        }
+        log.debug("AbstractDocumentApprovalDao.getAllDocumentApprovals: получение всех этапов");
+        return new ArrayList<>(approvals);
     }
 
     public List<DocumentApproval> findApprovalsByStatus(ApprovalStatus status) throws AppException {
-        try {
-            log.debug("AbstractDocumentApprovalDao.findApprovalsByStatus: поиск этапов со статусом " + status);
-            return approvals.stream()
-                    .filter(a -> a.getStatus() == status)
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractDocumentApprovalDao.findApprovalsByStatus: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска этапов по статусу", e);
+        log.debug("AbstractDocumentApprovalDao.findApprovalsByStatus: поиск этапов со статусом " + status);
+        List<DocumentApproval> result = new ArrayList<>();
+        for (DocumentApproval a : approvals) {
+            if (a.getStatus() == status) {
+                result.add(a);
+            }
         }
+        return result;
     }
 
     public List<DocumentApproval> findApprovalsByDocument(Integer documentId) throws AppException {
-        try {
-            log.debug("AbstractDocumentApprovalDao.findApprovalsByDocument: поиск этапов документа ID=" + documentId);
-            return approvals.stream()
-                    .filter(a -> a.getDocumentId() != null && a.getDocumentId().equals(documentId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractDocumentApprovalDao.findApprovalsByDocument: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска этапов по документу", e);
+        log.debug("AbstractDocumentApprovalDao.findApprovalsByDocument: поиск этапов документа ID=" + documentId);
+        List<DocumentApproval> result = new ArrayList<>();
+        for (DocumentApproval a : approvals) {
+            if (a.getDocumentId() != null && a.getDocumentId().equals(documentId)) {
+                result.add(a);
+            }
         }
+        return result;
     }
 
     public List<DocumentApproval> findApprovalsByApprover(Integer approverId) throws AppException {
-        try {
-            log.debug("AbstractDocumentApprovalDao.findApprovalsByApprover: поиск этапов согласующего ID=" + approverId);
-            return approvals.stream()
-                    .filter(a -> a.getApproverId() != null && a.getApproverId().equals(approverId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractDocumentApprovalDao.findApprovalsByApprover: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска этапов по согласующему", e);
+        log.debug("AbstractDocumentApprovalDao.findApprovalsByApprover: поиск этапов согласующего ID=" + approverId);
+        List<DocumentApproval> result = new ArrayList<>();
+        for (DocumentApproval a : approvals) {
+            if (a.getApproverId() != null && a.getApproverId().equals(approverId)) {
+                result.add(a);
+            }
         }
+        return result;
     }
 
     public void updateDocumentApproval(DocumentApproval approval) throws AppException {
-        try {
-            log.debug("AbstractDocumentApprovalDao.updateDocumentApproval: обновление этапа ID=" + approval.getId());
-            boolean updated = false;
-            for (int i = 0; i < approvals.size(); i++) {
-                if (approvals.get(i).getId().equals(approval.getId())) {
-                    approvals.set(i, approval);
-                    updated = true;
-                    break;
-                }
+        log.debug("AbstractDocumentApprovalDao.updateDocumentApproval: обновление этапа ID=" + approval.getId());
+        for (int i = 0; i < approvals.size(); i++) {
+            if (approvals.get(i).getId() != null && approvals.get(i).getId().equals(approval.getId())) {
+                approvals.set(i, approval);
+                log.info("AbstractDocumentApprovalDao.updateDocumentApproval: этап обновлен");
+                return;
             }
-            if (!updated) {
-                throw new AppException("Этап с ID=" + approval.getId() + " не найден для обновления");
-            }
-            log.info("AbstractDocumentApprovalDao.updateDocumentApproval: этап обновлен");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDocumentApprovalDao.updateDocumentApproval: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления этапа", e);
         }
+        throw new AppException("Этап с ID=" + approval.getId() + " не найден для обновления");
     }
 
     public void deleteDocumentApproval(Integer id) throws AppException {
-        try {
-            log.debug("AbstractDocumentApprovalDao.deleteDocumentApproval: удаление этапа ID=" + id);
-            boolean removed = approvals.removeIf(a -> a.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Этап с ID=" + id + " не найден для удаления");
+        log.debug("AbstractDocumentApprovalDao.deleteDocumentApproval: удаление этапа ID=" + id);
+        for (int i = 0; i < approvals.size(); i++) {
+            if (approvals.get(i).getId() != null && approvals.get(i).getId().equals(id)) {
+                approvals.remove(i);
+                log.info("AbstractDocumentApprovalDao.deleteDocumentApproval: этап удален");
+                return;
             }
-            log.info("AbstractDocumentApprovalDao.deleteDocumentApproval: этап удален");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractDocumentApprovalDao.deleteDocumentApproval: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления этапа", e);
         }
+        throw new AppException("Этап с ID=" + id + " не найден для удаления");
     }
 }

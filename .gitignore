@@ -40,3 +40,7 @@ build/
 .DS_Store
 
 *.properties
+!config.example.properties
+!config.example.yml
+!config.example.xml
+data/

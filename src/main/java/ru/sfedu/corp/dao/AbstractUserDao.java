@@ -10,12 +10,11 @@ import java.util.List;
 
 public abstract class AbstractUserDao {
 
-    // Создаём логгер для этого класса
     private static final Logger log = LogManager.getLogger(AbstractUserDao.class);
+    private DataProvider<User> dataProvider;
 
-    private int nextId = 1;
-    // список пока нет реальной БД
     protected List<User> users = new ArrayList<>();
+    private int nextId = 1;
 
     public void addUser(User user) throws AppException {
         try {
@@ -32,105 +31,99 @@ public abstract class AbstractUserDao {
     }
 
     public User getUserById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractUserDao.getUserById: поиск по ID=" + id);
-            return users.stream()
-                    .filter(u -> u.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Пользователь с ID=" + id + " не найден"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractUserDao.getUserById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска пользователя", e);
+        log.debug("AbstractUserDao.getUserById: поиск по ID=" + id);
+        for (User u : users) {
+            if (u.getId() != null && u.getId().equals(id)) {
+                return u;
+            }
         }
+        throw new AppException("Пользователь с ID=" + id + " не найден");
     }
 
     public List<User> getAllUsers() throws AppException {
-        try {
-            log.debug("AbstractUserDao.getAllUsers: получение всех пользователей");
-            return new ArrayList<>(users);
-        } catch (Exception e) {
-            log.error("AbstractUserDao.getAllUsers: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка пользователей", e);
-        }
-    }
-
-    public void updateUser(User user) throws AppException {
-        try {
-            log.debug("AbstractUserDao.updateUser: обновление пользователя ID=" + user.getId());
-            boolean updated = false;
-            for (int i = 0; i < users.size(); i++) {
-                if (users.get(i).getId().equals(user.getId())) {
-                    users.set(i, user);
-                    updated = true;
-                    break;
-                }
-            }
-            if (!updated) {
-                throw new AppException("Пользователь с ID=" + user.getId() + " не найден для обновления");
-            }
-            log.info("AbstractUserDao.updateUser: пользователь обновлен");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractUserDao.updateUser: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления пользователя", e);
-        }
+        log.debug("AbstractUserDao.getAllUsers: получение всех пользователей");
+        return new ArrayList<>(users);
     }
 
     public User findUserByLogin(String login) throws AppException {
-        try {
-            log.debug("AbstractUserDao.findUserByLogin: поиск login=" + login);
-            return users.stream()
-                    .filter(u -> u.getLogin().equals(login))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Пользователь с login=" + login + " не найден"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractUserDao.findUserByLogin: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска пользователя", e);
+        log.debug("AbstractUserDao.findUserByLogin: поиск login=" + login);
+        for (User u : users) {
+            if (u.getLogin() != null && u.getLogin().equals(login)) {
+                return u;
+            }
         }
+        throw new AppException("Пользователь с login=" + login + " не найден");
     }
 
     public List<User> findUserByFullName(String fullName) throws AppException {
-        try {
-            log.debug("AbstractUserDao.findUserByFullName: поиск по ФИО=" + fullName);
-            return users.stream()
-                    .filter(u -> u.getFullName().contains(fullName))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractUserDao.findUserByFullName: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска по ФИО", e);
+        log.debug("AbstractUserDao.findUserByFullName: поиск по ФИО=" + fullName);
+        List<User> result = new ArrayList<>();
+        for (User u : users) {
+            if (u.getFullName() != null && u.getFullName().contains(fullName)) {
+                result.add(u);
+            }
         }
+        return result;
     }
 
     public List<User> findUsersByDepartment(Integer departmentId) throws AppException {
-        try {
-            log.debug("AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=" + departmentId);
-            return users.stream()
-                    .filter(u -> u.getDepartmentId() != null && u.getDepartmentId().equals(departmentId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractUserDao.findUsersByDepartment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска пользователей по отделу", e);
+        log.debug("AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=" + departmentId);
+        List<User> result = new ArrayList<>();
+        for (User u : users) {
+            if (u.getDepartmentId() != null && u.getDepartmentId().equals(departmentId)) {
+                result.add(u);
+            }
         }
+        return result;
+    }
+
+    public void updateUser(User user) throws AppException {
+        log.debug("AbstractUserDao.updateUser: обновление пользователя ID=" + user.getId());
+        for (int i = 0; i < users.size(); i++) {
+            if (users.get(i).getId() != null && users.get(i).getId().equals(user.getId())) {
+                users.set(i, user);
+                log.info("AbstractUserDao.updateUser: пользователь обновлен");
+                return;
+            }
+        }
+        throw new AppException("Пользователь с ID=" + user.getId() + " не найден для обновления");
     }
 
     public void deleteUser(Integer id) throws AppException {
-        try {
-            log.debug("AbstractUserDao.deleteUser: удаление пользователя ID=" + id);
-            boolean removed = users.removeIf(u -> u.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Пользователь с ID=" + id + " не найден для удаления");
+        log.debug("AbstractUserDao.deleteUser: удаление пользователя ID=" + id);
+        for (int i = 0; i < users.size(); i++) {
+            if (users.get(i).getId() != null && users.get(i).getId().equals(id)) {
+                users.remove(i);
+                log.info("AbstractUserDao.deleteUser: пользователь удален");
+                return;
             }
-            log.info("AbstractUserDao.deleteUser: пользователь удален");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractUserDao.deleteUser: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления пользователя", e);
         }
+        throw new AppException("Пользователь с ID=" + id + " не найден для удаления");
+    }
+
+    public void setDataProvider(DataProvider<User> provider) {
+        this.dataProvider = provider;
+        log.info("AbstractUserDao: установлен провайдер данных " + provider.getClass().getSimpleName());
+    }
+
+    public DataProvider<User> getDataProvider() {
+        return dataProvider;
+    }
+
+    public void saveToStorage() throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен");
+        }
+        dataProvider.saveAll(users);
+    }
+
+    public void loadFromStorage() throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен");
+        }
+        List<User> loaded = dataProvider.loadAll();
+        users.clear();
+        users.addAll(loaded);
+        log.info("AbstractUserDao: загружено из хранилища " + loaded.size() + " пользователей");
     }
 }

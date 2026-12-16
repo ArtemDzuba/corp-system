@@ -1,0 +1,10 @@
+db:
+  mongo:
+    uri: mongodb://localhost:27017
+
+app:
+  name: CorpSystem
+  version: 1.0
+
+log:
+  level: INFO

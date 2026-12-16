@@ -28,89 +28,63 @@ public abstract class AbstractRequestCommentDao {
     }
 
     public RequestComment getRequestCommentById(Integer id) throws AppException {
-        try {
-            log.debug("AbstractRequestCommentDao.getRequestCommentById: поиск по ID=" + id);
-            return comments.stream()
-                    .filter(c -> c.getId().equals(id))
-                    .findFirst()
-                    .orElseThrow(() -> new AppException("Комментарий с ID=" + id + " не найден"));
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractRequestCommentDao.getRequestCommentById: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска комментария", e);
+        log.debug("AbstractRequestCommentDao.getRequestCommentById: поиск по ID=" + id);
+        for (RequestComment c : comments) {
+            if (c.getId() != null && c.getId().equals(id)) {
+                return c;
+            }
         }
+        throw new AppException("Комментарий с ID=" + id + " не найден");
     }
 
     public List<RequestComment> getAllRequestComments() throws AppException {
-        try {
-            log.debug("AbstractRequestCommentDao.getAllRequestComments: получение всех комментариев");
-            return new ArrayList<>(comments);
-        } catch (Exception e) {
-            log.error("AbstractRequestCommentDao.getAllRequestComments: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка получения списка комментариев", e);
-        }
+        log.debug("AbstractRequestCommentDao.getAllRequestComments: получение всех комментариев");
+        return new ArrayList<>(comments);
     }
 
     public List<RequestComment> findCommentsByRequest(Integer requestId) throws AppException {
-        try {
-            log.debug("AbstractRequestCommentDao.findCommentsByRequest: поиск комментариев заявки ID=" + requestId);
-            return comments.stream()
-                    .filter(c -> c.getRequestId() != null && c.getRequestId().equals(requestId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractRequestCommentDao.findCommentsByRequest: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска комментариев по заявке", e);
+        log.debug("AbstractRequestCommentDao.findCommentsByRequest: поиск комментариев заявки ID=" + requestId);
+        List<RequestComment> result = new ArrayList<>();
+        for (RequestComment c : comments) {
+            if (c.getRequestId() != null && c.getRequestId().equals(requestId)) {
+                result.add(c);
+            }
         }
+        return result;
     }
 
     public List<RequestComment> findCommentsByAuthor(Integer authorId) throws AppException {
-        try {
-            log.debug("AbstractRequestCommentDao.findCommentsByAuthor: поиск комментариев автора ID=" + authorId);
-            return comments.stream()
-                    .filter(c -> c.getAuthorId() != null && c.getAuthorId().equals(authorId))
-                    .toList();
-        } catch (Exception e) {
-            log.error("AbstractRequestCommentDao.findCommentsByAuthor: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка поиска комментариев по автору", e);
+        log.debug("AbstractRequestCommentDao.findCommentsByAuthor: поиск комментариев автора ID=" + authorId);
+        List<RequestComment> result = new ArrayList<>();
+        for (RequestComment c : comments) {
+            if (c.getAuthorId() != null && c.getAuthorId().equals(authorId)) {
+                result.add(c);
+            }
         }
+        return result;
     }
+
     public void updateRequestComment(RequestComment comment) throws AppException {
-        try {
-            log.debug("AbstractRequestCommentDao.updateRequestComment: обновление комментария ID=" + comment.getId());
-            boolean updated = false;
-            for (int i = 0; i < comments.size(); i++) {
-                if (comments.get(i).getId().equals(comment.getId())) {
-                    comments.set(i, comment);
-                    updated = true;
-                    break;
-                }
+        log.debug("AbstractRequestCommentDao.updateRequestComment: обновление комментария ID=" + comment.getId());
+        for (int i = 0; i < comments.size(); i++) {
+            if (comments.get(i).getId() != null && comments.get(i).getId().equals(comment.getId())) {
+                comments.set(i, comment);
+                log.info("AbstractRequestCommentDao.updateRequestComment: комментарий обновлен");
+                return;
             }
-            if (!updated) {
-                throw new AppException("Комментарий с ID=" + comment.getId() + " не найден для обновления");
-            }
-            log.info("AbstractRequestCommentDao.updateRequestComment: комментарий обновлен");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractRequestCommentDao.updateRequestComment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка обновления комментария", e);
         }
+        throw new AppException("Комментарий с ID=" + comment.getId() + " не найден для обновления");
     }
 
     public void deleteRequestComment(Integer id) throws AppException {
-        try {
-            log.debug("AbstractRequestCommentDao.deleteRequestComment: удаление комментария ID=" + id);
-            boolean removed = comments.removeIf(c -> c.getId().equals(id));
-            if (!removed) {
-                throw new AppException("Комментарий с ID=" + id + " не найден для удаления");
+        log.debug("AbstractRequestCommentDao.deleteRequestComment: удаление комментария ID=" + id);
+        for (int i = 0; i < comments.size(); i++) {
+            if (comments.get(i).getId() != null && comments.get(i).getId().equals(id)) {
+                comments.remove(i);
+                log.info("AbstractRequestCommentDao.deleteRequestComment: комментарий удален");
+                return;
             }
-            log.info("AbstractRequestCommentDao.deleteRequestComment: комментарий удален");
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            log.error("AbstractRequestCommentDao.deleteRequestComment: ошибка - " + e.getMessage());
-            throw new AppException("Ошибка удаления комментария", e);
         }
+        throw new AppException("Комментарий с ID=" + id + " не найден для удаления");
     }
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <db>
+        <mongo>
+            <uri>mongodb://localhost:27017</uri>
+        </mongo>
+    </db>
+    <app>
+        <name>CorpSystem</name>
+        <version>1.0</version>
+    </app>
+    <log>
+        <level>INFO</level>
+    </log>
+</configuration>
