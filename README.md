@@ -8,3 +8,6 @@
 
 ### Диаграмма классов (Class Diagram)
 ![img.png](class_diagram.png)
+
+### Диаграмма Базы данных (DataBase Diagram)
+![img.png](datebase_diagram.png)
