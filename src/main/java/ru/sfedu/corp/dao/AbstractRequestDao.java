@@ -12,7 +12,7 @@ import java.util.List;
 public abstract class AbstractRequestDao {
     private static final Logger log = LogManager.getLogger(AbstractRequestDao.class);
     protected List<Request> requests = new ArrayList<>();
-    private int nextId = 1;
+    private long nextId = 1;
 
     public void addRequest(Request req) throws AppException {
         try {
@@ -28,7 +28,7 @@ public abstract class AbstractRequestDao {
         }
     }
 
-    public Request getRequestById(Integer id) throws AppException {
+    public Request getRequestById(long id) throws AppException {
         log.debug("AbstractRequestDao.getRequestById: поиск по ID=" + id);
         for (Request r : requests) {
             if (r.getId() != null && r.getId().equals(id)) {
@@ -54,7 +54,7 @@ public abstract class AbstractRequestDao {
         return result;
     }
 
-    public List<Request> findRequestsByAuthor(Integer authorId) throws AppException {
+    public List<Request> findRequestsByAuthor(long authorId) throws AppException {
         log.debug("AbstractRequestDao.findRequestsByAuthor: поиск заявок автора ID=" + authorId);
         List<Request> result = new ArrayList<>();
         for (Request r : requests) {
@@ -77,7 +77,7 @@ public abstract class AbstractRequestDao {
         throw new AppException("Запрос с ID=" + req.getId() + " не найден для обновления");
     }
 
-    public void deleteRequest(Integer id) throws AppException {
+    public void deleteRequest(long id) throws AppException {
         log.debug("AbstractRequestDao.deleteRequest: удаление запроса ID=" + id);
         for (int i = 0; i < requests.size(); i++) {
             if (requests.get(i).getId() != null && requests.get(i).getId().equals(id)) {
@@ -87,5 +87,61 @@ public abstract class AbstractRequestDao {
             }
         }
         throw new AppException("Запрос с ID=" + id + " не найден для удаления");
+    }
+
+    private DataProvider<Request> dataProvider;
+
+    public void setDataProvider(DataProvider<Request> provider) {
+        this.dataProvider = provider;
+        log.info("AbstractRequestDao: установлен провайдер данных " + (provider != null ? provider.getClass().getSimpleName() : "null"));
+    }
+
+    public void saveToStorage() throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен для сохранения");
+        }
+        dataProvider.saveAll(this.requests);
+        log.info("AbstractRequestDao: все заявки сохранены в хранилище");
+    }
+
+    public void loadFromStorage() throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен для загрузки");
+        }
+        List<Request> loadedReqs = dataProvider.loadAll();
+        this.requests.clear();
+        this.requests.addAll(loadedReqs);
+
+        if (!this.requests.isEmpty()) {
+            long maxId = 0;
+            for (Request r : this.requests) {
+                if (r.getId() != null && r.getId() > maxId) {
+                    maxId = r.getId();
+                }
+            }
+            this.nextId = maxId + 1;
+        }
+        log.info("AbstractRequestDao: загружено " + loadedReqs.size() + " заявок из хранилища");
+    }
+
+    public Request loadFromStorageById(long id) throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен");
+        }
+        return dataProvider.loadById(id);
+    }
+
+    public void updateInStorage(Request req) throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен");
+        }
+        dataProvider.update(req);
+    }
+
+    public void deleteFromStorage(long id) throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен");
+        }
+        dataProvider.deleteById(id);
     }
 }

@@ -31,7 +31,7 @@ public class NotificationDaoTest {
         notification.setRelatedEntityType("Document");
         notification.setRelatedEntityId(1L);
         notification.setCreatedAt(LocalDateTime.now());
-        notification.setRecipientId(1);
+        notification.setRecipientId(1L);
 
         assertDoesNotThrow(() -> notificationDao.addNotification(notification));
         assertNotNull(notification.getId(), "ID должен быть автоматически сгенерирован");
@@ -46,7 +46,7 @@ public class NotificationDaoTest {
         n1.setMessage("Сообщение 1");
         n1.setRead(false);
         n1.setCreatedAt(LocalDateTime.now());
-        n1.setRecipientId(1);
+        n1.setRecipientId(1L);
         notificationDao.addNotification(n1);
 
         Notification n2 = new Notification();
@@ -55,7 +55,7 @@ public class NotificationDaoTest {
         n2.setMessage("Сообщение 2");
         n2.setRead(true);
         n2.setCreatedAt(LocalDateTime.now());
-        n2.setRecipientId(2);
+        n2.setRecipientId(2L);
         notificationDao.addNotification(n2);
 
         Notification n3 = new Notification();
@@ -64,7 +64,7 @@ public class NotificationDaoTest {
         n3.setMessage("Сообщение 3");
         n3.setRead(false);
         n3.setCreatedAt(LocalDateTime.now());
-        n3.setRecipientId(1);
+        n3.setRecipientId(1L);
         notificationDao.addNotification(n3);
 
         List<Notification> all = notificationDao.getAllNotifications();
@@ -80,7 +80,7 @@ public class NotificationDaoTest {
         notification.setMessage("Тест");
         notification.setRead(false);
         notification.setCreatedAt(LocalDateTime.now());
-        notification.setRecipientId(1);
+        notification.setRecipientId(1L);
         notificationDao.addNotification(notification);
 
         Notification found = notificationDao.getNotificationById(notification.getId());
@@ -96,7 +96,7 @@ public class NotificationDaoTest {
         n1.setMessage("Сообщение 1");
         n1.setRead(false);
         n1.setCreatedAt(LocalDateTime.now());
-        n1.setRecipientId(1);
+        n1.setRecipientId(1L);
         notificationDao.addNotification(n1);
 
         Notification n2 = new Notification();
@@ -105,7 +105,7 @@ public class NotificationDaoTest {
         n2.setMessage("Сообщение 2");
         n2.setRead(true);
         n2.setCreatedAt(LocalDateTime.now());
-        n2.setRecipientId(1);
+        n2.setRecipientId(1L);
         notificationDao.addNotification(n2);
 
         List<Notification> all = notificationDao.getAllNotifications();
@@ -121,7 +121,7 @@ public class NotificationDaoTest {
         n1.setMessage("Сообщение");
         n1.setRead(false);
         n1.setCreatedAt(LocalDateTime.now());
-        n1.setRecipientId(1);
+        n1.setRecipientId(1L);
         notificationDao.addNotification(n1);
 
         Notification n2 = new Notification();
@@ -130,7 +130,7 @@ public class NotificationDaoTest {
         n2.setMessage("Сообщение");
         n2.setRead(true);
         n2.setCreatedAt(LocalDateTime.now());
-        n2.setRecipientId(1);
+        n2.setRecipientId(1L);
         notificationDao.addNotification(n2);
 
         Notification n3 = new Notification();
@@ -139,7 +139,7 @@ public class NotificationDaoTest {
         n3.setMessage("Сообщение");
         n3.setRead(false);
         n3.setCreatedAt(LocalDateTime.now());
-        n3.setRecipientId(1);
+        n3.setRecipientId(1L);
         notificationDao.addNotification(n3);
 
         List<Notification> unread = notificationDao.findNotificationsByReadStatus(false);
@@ -149,7 +149,7 @@ public class NotificationDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск уведомлений получателя")
     void testFindNotificationsByRecipient() throws AppException {
-        Integer recipientId = 1;
+        Long recipientId = 1L;
 
         Notification n1 = new Notification();
         n1.setType("INFO");
@@ -175,7 +175,7 @@ public class NotificationDaoTest {
         n3.setMessage("Сообщение 3");
         n3.setRead(false);
         n3.setCreatedAt(LocalDateTime.now());
-        n3.setRecipientId(2); // Другой получатель
+        n3.setRecipientId(2L); // Другой получатель
         notificationDao.addNotification(n3);
 
         List<Notification> recipientNotifications = notificationDao.findNotificationsByRecipient(recipientId);
@@ -191,7 +191,7 @@ public class NotificationDaoTest {
         notification.setMessage("Сообщение");
         notification.setRead(false);
         notification.setCreatedAt(LocalDateTime.now());
-        notification.setRecipientId(1);
+        notification.setRecipientId(1L);
         notificationDao.addNotification(notification);
 
         notification.setTitle("Новый заголовок");
@@ -213,10 +213,10 @@ public class NotificationDaoTest {
         notification.setMessage("Сообщение");
         notification.setRead(false);
         notification.setCreatedAt(LocalDateTime.now());
-        notification.setRecipientId(1);
+        notification.setRecipientId(1L);
         notificationDao.addNotification(notification);
 
-        Integer notificationId = notification.getId();
+        Long notificationId = notification.getId();
         assertDoesNotThrow(() -> notificationDao.deleteNotification(notificationId));
         assertThrows(AppException.class, () -> notificationDao.getNotificationById(notificationId));
     }
@@ -238,7 +238,7 @@ public class NotificationDaoTest {
     @DisplayName("Негативный тест: обновление несуществующего уведомления")
     void testUpdateNonExistentNotification() {
         Notification notification = new Notification();
-        notification.setId(999);
+        notification.setId(999L);
         notification.setType("INFO");
         notification.setTitle("Фейковое");
         notification.setMessage("Сообщение");

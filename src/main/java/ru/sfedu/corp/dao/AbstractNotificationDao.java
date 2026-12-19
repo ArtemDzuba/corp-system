@@ -11,7 +11,7 @@ import java.util.List;
 public abstract class AbstractNotificationDao {
     private static final Logger log = LogManager.getLogger(AbstractNotificationDao.class);
     protected List<Notification> notifications = new ArrayList<>();
-    private int nextId = 1;
+    private long nextId = 1;
 
     public void addNotification(Notification notification) throws AppException {
         try {
@@ -27,7 +27,7 @@ public abstract class AbstractNotificationDao {
         }
     }
 
-    public Notification getNotificationById(Integer id) throws AppException {
+    public Notification getNotificationById(long id) throws AppException {
         log.debug("AbstractNotificationDao.getNotificationById: поиск по ID=" + id);
         for (Notification n : notifications) {
             if (n.getId() != null && n.getId().equals(id)) {
@@ -53,7 +53,7 @@ public abstract class AbstractNotificationDao {
         return result;
     }
 
-    public List<Notification> findNotificationsByRecipient(Integer recipientId) throws AppException {
+    public List<Notification> findNotificationsByRecipient(long recipientId) throws AppException {
         log.debug("AbstractNotificationDao.findNotificationsByRecipient: поиск уведомлений получателя ID=" + recipientId);
         List<Notification> result = new ArrayList<>();
         for (Notification n : notifications) {
@@ -76,7 +76,7 @@ public abstract class AbstractNotificationDao {
         throw new AppException("Уведомление с ID=" + notification.getId() + " не найдено для обновления");
     }
 
-    public void deleteNotification(Integer id) throws AppException {
+    public void deleteNotification(long id) throws AppException {
         log.debug("AbstractNotificationDao.deleteNotification: удаление уведомления ID=" + id);
         for (int i = 0; i < notifications.size(); i++) {
             if (notifications.get(i).getId() != null && notifications.get(i).getId().equals(id)) {
@@ -86,5 +86,34 @@ public abstract class AbstractNotificationDao {
             }
         }
         throw new AppException("Уведомление с ID=" + id + " не найдено для удаления");
+    }
+
+    private DataProvider<Notification> dataProvider;
+    public void setDataProvider(DataProvider<Notification> provider) { this.dataProvider = provider; }
+    public void saveToStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.saveAll(this.notifications);
+    }
+    public void loadFromStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        List<Notification> loaded = dataProvider.loadAll();
+        this.notifications.clear(); this.notifications.addAll(loaded);
+        if (!this.notifications.isEmpty()) {
+            long maxId = 0;
+            for (Notification n : this.notifications) { if (n.getId() != null && n.getId() > maxId) maxId = n.getId(); }
+            this.nextId = maxId + 1;
+        }
+    }
+    public Notification loadFromStorageById(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        return dataProvider.loadById(id);
+    }
+    public void updateInStorage(Notification entity) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.update(entity);
+    }
+    public void deleteFromStorage(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.deleteById(id);
     }
 }

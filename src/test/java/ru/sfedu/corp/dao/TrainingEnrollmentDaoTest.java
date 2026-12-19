@@ -27,8 +27,8 @@ public class TrainingEnrollmentDaoTest {
         TrainingEnrollment enrollment = new TrainingEnrollment();
         enrollment.setStatus(EnrollmentStatus.ENROLLED);
         enrollment.setEnrolledAt(LocalDateTime.now());
-        enrollment.setUserId(1);
-        enrollment.setCourseId(1);
+        enrollment.setUserId(1L);
+        enrollment.setCourseId(1L);
 
         assertDoesNotThrow(() -> enrollmentDao.addTrainingEnrollment(enrollment));
         assertNotNull(enrollment.getId(), "ID должен быть автоматически сгенерирован");
@@ -39,20 +39,20 @@ public class TrainingEnrollmentDaoTest {
     void testAddMultipleEnrollments() throws AppException {
         TrainingEnrollment e1 = new TrainingEnrollment();
         e1.setStatus(EnrollmentStatus.ENROLLED);
-        e1.setUserId(1);
-        e1.setCourseId(1);
+        e1.setUserId(1L);
+        e1.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(e1);
 
         TrainingEnrollment e2 = new TrainingEnrollment();
         e2.setStatus(EnrollmentStatus.IN_PROGRESS);
-        e2.setUserId(2);
-        e2.setCourseId(1);
+        e2.setUserId(2L);
+        e2.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(e2);
 
         TrainingEnrollment e3 = new TrainingEnrollment();
         e3.setStatus(EnrollmentStatus.PASSED);
-        e3.setUserId(1);
-        e3.setCourseId(2);
+        e3.setUserId(1L);
+        e3.setCourseId(2L);
         enrollmentDao.addTrainingEnrollment(e3);
 
         List<TrainingEnrollment> all = enrollmentDao.getAllTrainingEnrollments();
@@ -64,8 +64,8 @@ public class TrainingEnrollmentDaoTest {
     void testGetTrainingEnrollmentById() throws AppException {
         TrainingEnrollment enrollment = new TrainingEnrollment();
         enrollment.setStatus(EnrollmentStatus.ENROLLED);
-        enrollment.setUserId(1);
-        enrollment.setCourseId(1);
+        enrollment.setUserId(1L);
+        enrollment.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(enrollment);
 
         TrainingEnrollment found = enrollmentDao.getTrainingEnrollmentById(enrollment.getId());
@@ -77,14 +77,14 @@ public class TrainingEnrollmentDaoTest {
     void testGetAllTrainingEnrollments() throws AppException {
         TrainingEnrollment e1 = new TrainingEnrollment();
         e1.setStatus(EnrollmentStatus.ENROLLED);
-        e1.setUserId(1);
-        e1.setCourseId(1);
+        e1.setUserId(1L);
+        e1.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(e1);
 
         TrainingEnrollment e2 = new TrainingEnrollment();
         e2.setStatus(EnrollmentStatus.PASSED);
-        e2.setUserId(2);
-        e2.setCourseId(2);
+        e2.setUserId(2L);
+        e2.setCourseId(2L);
         enrollmentDao.addTrainingEnrollment(e2);
 
         List<TrainingEnrollment> all = enrollmentDao.getAllTrainingEnrollments();
@@ -96,20 +96,20 @@ public class TrainingEnrollmentDaoTest {
     void testFindEnrollmentsByStatus() throws AppException {
         TrainingEnrollment e1 = new TrainingEnrollment();
         e1.setStatus(EnrollmentStatus.ENROLLED);
-        e1.setUserId(1);
-        e1.setCourseId(1);
+        e1.setUserId(1L);
+        e1.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(e1);
 
         TrainingEnrollment e2 = new TrainingEnrollment();
         e2.setStatus(EnrollmentStatus.IN_PROGRESS);
-        e2.setUserId(2);
-        e2.setCourseId(1);
+        e2.setUserId(2L);
+        e2.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(e2);
 
         TrainingEnrollment e3 = new TrainingEnrollment();
         e3.setStatus(EnrollmentStatus.ENROLLED);
-        e3.setUserId(3);
-        e3.setCourseId(2);
+        e3.setUserId(3L);
+        e3.setCourseId(2L);
         enrollmentDao.addTrainingEnrollment(e3);
 
         List<TrainingEnrollment> enrolled = enrollmentDao.findEnrollmentsByStatus(EnrollmentStatus.ENROLLED);
@@ -119,24 +119,24 @@ public class TrainingEnrollmentDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск записей пользователя")
     void testFindEnrollmentsByUser() throws AppException {
-        Integer userId = 1;
+        Long userId = 1L;
 
         TrainingEnrollment e1 = new TrainingEnrollment();
         e1.setStatus(EnrollmentStatus.ENROLLED);
         e1.setUserId(userId);
-        e1.setCourseId(1);
+        e1.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(e1);
 
         TrainingEnrollment e2 = new TrainingEnrollment();
         e2.setStatus(EnrollmentStatus.PASSED);
         e2.setUserId(userId);
-        e2.setCourseId(2);
+        e2.setCourseId(2L);
         enrollmentDao.addTrainingEnrollment(e2);
 
         TrainingEnrollment e3 = new TrainingEnrollment();
         e3.setStatus(EnrollmentStatus.ENROLLED);
-        e3.setUserId(2); // Другой пользователь
-        e3.setCourseId(1);
+        e3.setUserId(2L); // Другой пользователь
+        e3.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(e3);
 
         List<TrainingEnrollment> userEnrollments = enrollmentDao.findEnrollmentsByUser(userId);
@@ -146,24 +146,24 @@ public class TrainingEnrollmentDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск записей на курс")
     void testFindEnrollmentsByCourse() throws AppException {
-        Integer courseId = 1;
+        Long courseId = 1L;
 
         TrainingEnrollment e1 = new TrainingEnrollment();
         e1.setStatus(EnrollmentStatus.ENROLLED);
-        e1.setUserId(1);
+        e1.setUserId(1L);
         e1.setCourseId(courseId);
         enrollmentDao.addTrainingEnrollment(e1);
 
         TrainingEnrollment e2 = new TrainingEnrollment();
         e2.setStatus(EnrollmentStatus.IN_PROGRESS);
-        e2.setUserId(2);
+        e2.setUserId(2L);
         e2.setCourseId(courseId);
         enrollmentDao.addTrainingEnrollment(e2);
 
         TrainingEnrollment e3 = new TrainingEnrollment();
         e3.setStatus(EnrollmentStatus.ENROLLED);
-        e3.setUserId(3);
-        e3.setCourseId(2); // Другой курс
+        e3.setUserId(3L);
+        e3.setCourseId(2L); // Другой курс
         enrollmentDao.addTrainingEnrollment(e3);
 
         List<TrainingEnrollment> courseEnrollments = enrollmentDao.findEnrollmentsByCourse(courseId);
@@ -175,8 +175,8 @@ public class TrainingEnrollmentDaoTest {
     void testUpdateTrainingEnrollment() throws AppException {
         TrainingEnrollment enrollment = new TrainingEnrollment();
         enrollment.setStatus(EnrollmentStatus.ENROLLED);
-        enrollment.setUserId(1);
-        enrollment.setCourseId(1);
+        enrollment.setUserId(1L);
+        enrollment.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(enrollment);
 
         enrollment.setStatus(EnrollmentStatus.IN_PROGRESS);
@@ -191,11 +191,11 @@ public class TrainingEnrollmentDaoTest {
     void testDeleteTrainingEnrollment() throws AppException {
         TrainingEnrollment enrollment = new TrainingEnrollment();
         enrollment.setStatus(EnrollmentStatus.ENROLLED);
-        enrollment.setUserId(1);
-        enrollment.setCourseId(1);
+        enrollment.setUserId(1L);
+        enrollment.setCourseId(1L);
         enrollmentDao.addTrainingEnrollment(enrollment);
 
-        Integer enrollmentId = enrollment.getId();
+        Long enrollmentId = enrollment.getId();
         assertDoesNotThrow(() -> enrollmentDao.deleteTrainingEnrollment(enrollmentId));
         assertThrows(AppException.class, () -> enrollmentDao.getTrainingEnrollmentById(enrollmentId));
     }
@@ -224,7 +224,7 @@ public class TrainingEnrollmentDaoTest {
     @DisplayName("Негативный тест: обновление несуществующей записи")
     void testUpdateNonExistentEnrollment() {
         TrainingEnrollment enrollment = new TrainingEnrollment();
-        enrollment.setId(999);
+        enrollment.setId(999L);
         enrollment.setStatus(EnrollmentStatus.ENROLLED);
 
         assertThrows(AppException.class, () -> enrollmentDao.updateTrainingEnrollment(enrollment));

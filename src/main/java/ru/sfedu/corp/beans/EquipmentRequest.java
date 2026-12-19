@@ -3,35 +3,35 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class EquipmentRequest {
-    private Integer id;
+    private Long id;
     private EquipmentRequestKind kind;
     private String description;
     private EquipmentRequestStatus status;
     private LocalDateTime createdAt;
-    private Integer equipmentId;
-    private Integer authorId;
+    private Long equipmentId;
+    private Long authorId;
 
-    public Integer getEquipmentId() {
+    public Long getEquipmentId() {
         return equipmentId;
     }
 
-    public Integer getAuthorId() {
+    public Long getAuthorId() {
         return authorId;
     }
 
-    public void setAuthorId(Integer authorId) {
+    public void setAuthorId(Long authorId) {
         this.authorId = authorId;
     }
 
-    public void setEquipmentId(Integer equipmentId) {
+    public void setEquipmentId(Long equipmentId) {
         this.equipmentId = equipmentId;
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

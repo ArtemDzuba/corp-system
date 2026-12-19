@@ -25,10 +25,10 @@ public class DocumentApprovalDaoTest {
     @DisplayName("Позитивный тест: добавление этапа согласования")
     void testAddDocumentApproval() {
         DocumentApproval approval = new DocumentApproval();
-        approval.setOrderIndex(1);
+        approval.setOrderIndex(1L);
         approval.setStatus(ApprovalStatus.PENDING);
-        approval.setDocumentId(1);
-        approval.setApproverId(1);
+        approval.setDocumentId(1L);
+        approval.setApproverId(1L);
 
         assertDoesNotThrow(() -> approvalDao.addDocumentApproval(approval));
         assertNotNull(approval.getId(), "ID должен быть автоматически сгенерирован");
@@ -38,24 +38,24 @@ public class DocumentApprovalDaoTest {
     @DisplayName("Позитивный тест: добавление нескольких этапов")
     void testAddMultipleApprovals() throws AppException {
         DocumentApproval a1 = new DocumentApproval();
-        a1.setOrderIndex(1);
+        a1.setOrderIndex(1L);
         a1.setStatus(ApprovalStatus.PENDING);
-        a1.setDocumentId(1);
-        a1.setApproverId(1);
+        a1.setDocumentId(1L);
+        a1.setApproverId(1L);
         approvalDao.addDocumentApproval(a1);
 
         DocumentApproval a2 = new DocumentApproval();
-        a2.setOrderIndex(2);
+        a2.setOrderIndex(2L);
         a2.setStatus(ApprovalStatus.APPROVED);
-        a2.setDocumentId(1);
-        a2.setApproverId(2);
+        a2.setDocumentId(1L);
+        a2.setApproverId(2L);
         approvalDao.addDocumentApproval(a2);
 
         DocumentApproval a3 = new DocumentApproval();
-        a3.setOrderIndex(1);
+        a3.setOrderIndex(1L);
         a3.setStatus(ApprovalStatus.PENDING);
-        a3.setDocumentId(2);
-        a3.setApproverId(1);
+        a3.setDocumentId(2L);
+        a3.setApproverId(1L);
         approvalDao.addDocumentApproval(a3);
 
         List<DocumentApproval> all = approvalDao.getAllDocumentApprovals();
@@ -66,11 +66,11 @@ public class DocumentApprovalDaoTest {
     @DisplayName("Позитивный тест: получение этапа по ID")
     void testGetDocumentApprovalById() throws AppException {
         DocumentApproval approval = new DocumentApproval();
-        approval.setOrderIndex(1);
+        approval.setOrderIndex(1L);
         approval.setStatus(ApprovalStatus.PENDING);
         approval.setComment("Требуется проверка");
-        approval.setDocumentId(1);
-        approval.setApproverId(1);
+        approval.setDocumentId(1L);
+        approval.setApproverId(1L);
         approvalDao.addDocumentApproval(approval);
 
         DocumentApproval found = approvalDao.getDocumentApprovalById(approval.getId());
@@ -81,17 +81,17 @@ public class DocumentApprovalDaoTest {
     @DisplayName("Позитивный тест: получение всех этапов")
     void testGetAllDocumentApprovals() throws AppException {
         DocumentApproval a1 = new DocumentApproval();
-        a1.setOrderIndex(1);
+        a1.setOrderIndex(1L);
         a1.setStatus(ApprovalStatus.PENDING);
-        a1.setDocumentId(1);
-        a1.setApproverId(1);
+        a1.setDocumentId(1L);
+        a1.setApproverId(1L);
         approvalDao.addDocumentApproval(a1);
 
         DocumentApproval a2 = new DocumentApproval();
-        a2.setOrderIndex(2);
+        a2.setOrderIndex(2L);
         a2.setStatus(ApprovalStatus.APPROVED);
-        a2.setDocumentId(1);
-        a2.setApproverId(2);
+        a2.setDocumentId(1L);
+        a2.setApproverId(2L);
         approvalDao.addDocumentApproval(a2);
 
         List<DocumentApproval> all = approvalDao.getAllDocumentApprovals();
@@ -102,24 +102,24 @@ public class DocumentApprovalDaoTest {
     @DisplayName("Позитивный тест: поиск этапов по статусу")
     void testFindApprovalsByStatus() throws AppException {
         DocumentApproval a1 = new DocumentApproval();
-        a1.setOrderIndex(1);
+        a1.setOrderIndex(1L);
         a1.setStatus(ApprovalStatus.PENDING);
-        a1.setDocumentId(1);
-        a1.setApproverId(1);
+        a1.setDocumentId(1L);
+        a1.setApproverId(1L);
         approvalDao.addDocumentApproval(a1);
 
         DocumentApproval a2 = new DocumentApproval();
-        a2.setOrderIndex(2);
+        a2.setOrderIndex(2L);
         a2.setStatus(ApprovalStatus.APPROVED);
-        a2.setDocumentId(1);
-        a2.setApproverId(2);
+        a2.setDocumentId(1L);
+        a2.setApproverId(2L);
         approvalDao.addDocumentApproval(a2);
 
         DocumentApproval a3 = new DocumentApproval();
-        a3.setOrderIndex(3);
+        a3.setOrderIndex(3L);
         a3.setStatus(ApprovalStatus.PENDING);
-        a3.setDocumentId(2);
-        a3.setApproverId(1);
+        a3.setDocumentId(2L);
+        a3.setApproverId(1L);
         approvalDao.addDocumentApproval(a3);
 
         List<DocumentApproval> pending = approvalDao.findApprovalsByStatus(ApprovalStatus.PENDING);
@@ -129,27 +129,27 @@ public class DocumentApprovalDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск этапов согласования документа")
     void testFindApprovalsByDocument() throws AppException {
-        Integer documentId = 1;
+        Long documentId = 1L;
 
         DocumentApproval a1 = new DocumentApproval();
-        a1.setOrderIndex(1);
+        a1.setOrderIndex(1L);
         a1.setStatus(ApprovalStatus.PENDING);
         a1.setDocumentId(documentId);
-        a1.setApproverId(1);
+        a1.setApproverId(1L);
         approvalDao.addDocumentApproval(a1);
 
         DocumentApproval a2 = new DocumentApproval();
-        a2.setOrderIndex(2);
+        a2.setOrderIndex(2L);
         a2.setStatus(ApprovalStatus.APPROVED);
         a2.setDocumentId(documentId);
-        a2.setApproverId(2);
+        a2.setApproverId(2L);
         approvalDao.addDocumentApproval(a2);
 
         DocumentApproval a3 = new DocumentApproval();
-        a3.setOrderIndex(1);
+        a3.setOrderIndex(1L);
         a3.setStatus(ApprovalStatus.PENDING);
-        a3.setDocumentId(2); // Другой документ
-        a3.setApproverId(1);
+        a3.setDocumentId(2L); // Другой документ
+        a3.setApproverId(1L);
         approvalDao.addDocumentApproval(a3);
 
         List<DocumentApproval> docApprovals = approvalDao.findApprovalsByDocument(documentId);
@@ -159,27 +159,27 @@ public class DocumentApprovalDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск этапов согласующего")
     void testFindApprovalsByApprover() throws AppException {
-        Integer approverId = 1;
+        Long approverId = 1L;
 
         DocumentApproval a1 = new DocumentApproval();
-        a1.setOrderIndex(1);
+        a1.setOrderIndex(1L);
         a1.setStatus(ApprovalStatus.PENDING);
-        a1.setDocumentId(1);
+        a1.setDocumentId(1L);
         a1.setApproverId(approverId);
         approvalDao.addDocumentApproval(a1);
 
         DocumentApproval a2 = new DocumentApproval();
-        a2.setOrderIndex(1);
+        a2.setOrderIndex(1L);
         a2.setStatus(ApprovalStatus.APPROVED);
-        a2.setDocumentId(2);
+        a2.setDocumentId(2L);
         a2.setApproverId(approverId);
         approvalDao.addDocumentApproval(a2);
 
         DocumentApproval a3 = new DocumentApproval();
-        a3.setOrderIndex(1);
+        a3.setOrderIndex(1L);
         a3.setStatus(ApprovalStatus.PENDING);
-        a3.setDocumentId(1);
-        a3.setApproverId(2); // Другой согласующий
+        a3.setDocumentId(1L);
+        a3.setApproverId(2L); // Другой согласующий
         approvalDao.addDocumentApproval(a3);
 
         List<DocumentApproval> approverApprovals = approvalDao.findApprovalsByApprover(approverId);
@@ -190,10 +190,10 @@ public class DocumentApprovalDaoTest {
     @DisplayName("Позитивный тест: обновление этапа")
     void testUpdateDocumentApproval() throws AppException {
         DocumentApproval approval = new DocumentApproval();
-        approval.setOrderIndex(1);
+        approval.setOrderIndex(1L);
         approval.setStatus(ApprovalStatus.PENDING);
-        approval.setDocumentId(1);
-        approval.setApproverId(1);
+        approval.setDocumentId(1L);
+        approval.setApproverId(1L);
         approvalDao.addDocumentApproval(approval);
 
         approval.setStatus(ApprovalStatus.APPROVED);
@@ -210,13 +210,13 @@ public class DocumentApprovalDaoTest {
     @DisplayName("Позитивный тест: удаление этапа")
     void testDeleteDocumentApproval() throws AppException {
         DocumentApproval approval = new DocumentApproval();
-        approval.setOrderIndex(1);
+        approval.setOrderIndex(1L);
         approval.setStatus(ApprovalStatus.PENDING);
-        approval.setDocumentId(1);
-        approval.setApproverId(1);
+        approval.setDocumentId(1L);
+        approval.setApproverId(1L);
         approvalDao.addDocumentApproval(approval);
 
-        Integer approvalId = approval.getId();
+        Long approvalId = approval.getId();
         assertDoesNotThrow(() -> approvalDao.deleteDocumentApproval(approvalId));
         assertThrows(AppException.class, () -> approvalDao.getDocumentApprovalById(approvalId));
     }
@@ -245,8 +245,8 @@ public class DocumentApprovalDaoTest {
     @DisplayName("Негативный тест: обновление несуществующего этапа")
     void testUpdateNonExistentApproval() {
         DocumentApproval approval = new DocumentApproval();
-        approval.setId(999);
-        approval.setOrderIndex(1);
+        approval.setId(999L);
+        approval.setOrderIndex(1L);
         approval.setStatus(ApprovalStatus.PENDING);
 
         assertThrows(AppException.class, () -> approvalDao.updateDocumentApproval(approval));

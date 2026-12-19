@@ -63,20 +63,48 @@ public class Client {
             req.setCreatedAt(LocalDateTime.now());
             requestService.submitRequest(req, user1.getId());
 
-            log.info("--- 4. Сохранение в CSV/XML ---");
+            log.info("--- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---");
 
-            CsvDataProvider csvProvider = new CsvDataProvider("data/users.csv");
-            userDao.setDataProvider(csvProvider);
+            log.info("4.1. Сохранение Пользователей (CSV/XML)");
+            CsvDataProvider<User> userCsvProvider = new CsvDataProvider<>(
+                    "data/users.csv", User.class, "login", "fullName", "email", "role", "status", "departmentId");
+            userDao.setDataProvider(userCsvProvider);
             userDao.saveToStorage();
-            log.info("Пользователи успешно сохранены в CSV: " + csvProvider.getFilePath());
+            log.info("Пользователи сохранены в CSV: " + userCsvProvider.getFilePath());
 
-            XmlDataProvider xmlProvider = new XmlDataProvider("data/users.xml");
-            userDao.setDataProvider(xmlProvider);
+            XmlDataProvider<User> userXmlProvider = new XmlDataProvider<>("data/users.xml", User.class);
+            userDao.setDataProvider(userXmlProvider);
             userDao.saveToStorage();
-            log.info("Пользователи успешно сохранены в XML: " + xmlProvider.getFilePath());
+            log.info("Пользователи сохранены в XML: " + userXmlProvider.getFilePath());
 
-            userDao.loadFromStorage();
-            log.info("Пользователи загружены из хранилища. Всего в памяти: " + userDao.getAllUsers().size());
+            log.info("4.2. Сохранение Документов (CSV/XML)");
+            CsvDataProvider<Document> docCsvProvider = new CsvDataProvider<>(
+                    "data/documents.csv", Document.class, "title", "type", "status", "ownerId", "createdById");
+            documentDao.setDataProvider(docCsvProvider);
+            documentDao.saveToStorage();
+            log.info("Документы сохранены в CSV: " + docCsvProvider.getFilePath());
+
+            XmlDataProvider<Document> docXmlProvider = new XmlDataProvider<>("data/documents.xml", Document.class);
+            documentDao.setDataProvider(docXmlProvider);
+            documentDao.saveToStorage();
+            log.info("Документы сохранены в XML: " + docXmlProvider.getFilePath());
+
+            log.info("4.3. Сохранение Заявок (CSV/XML)");
+            CsvDataProvider<Request> reqCsvProvider = new CsvDataProvider<>(
+                    "data/requests.csv", Request.class, "title", "type", "status", "authorId");
+            requestDao.setDataProvider(reqCsvProvider);
+            requestDao.saveToStorage();
+            log.info("Заявки сохранены в CSV: " + reqCsvProvider.getFilePath());
+
+            XmlDataProvider<Request> reqXmlProvider = new XmlDataProvider<>("data/requests.xml", Request.class);
+            requestDao.setDataProvider(reqXmlProvider);
+            requestDao.saveToStorage();
+            log.info("Заявки сохранены в XML: " + reqXmlProvider.getFilePath());
+
+            log.info("4.4. Демонстрация CRUD для одной сущности (User)");
+            userDao.setDataProvider(userXmlProvider);
+            User loadedUser = userDao.loadFromStorageById(user1.getId());
+            log.info("Успешно загружен пользователь по ID: " + loadedUser.getFullName());
 
             log.info("=== Корпоративная система успешно выполнила сценарий ===");
 

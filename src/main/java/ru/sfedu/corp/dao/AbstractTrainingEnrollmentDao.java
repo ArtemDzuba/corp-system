@@ -12,7 +12,7 @@ import java.util.List;
 public abstract class AbstractTrainingEnrollmentDao {
     private static final Logger log = LogManager.getLogger(AbstractTrainingEnrollmentDao.class);
     protected List<TrainingEnrollment> enrollments = new ArrayList<>();
-    private int nextId = 1;
+    private long nextId = 1;
 
     public void addTrainingEnrollment(TrainingEnrollment enrollment) throws AppException {
         try {
@@ -28,7 +28,7 @@ public abstract class AbstractTrainingEnrollmentDao {
         }
     }
 
-    public TrainingEnrollment getTrainingEnrollmentById(Integer id) throws AppException {
+    public TrainingEnrollment getTrainingEnrollmentById(long id) throws AppException {
         log.debug("AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=" + id);
         for (TrainingEnrollment e : enrollments) {
             if (e.getId() != null && e.getId().equals(id)) {
@@ -54,7 +54,7 @@ public abstract class AbstractTrainingEnrollmentDao {
         return result;
     }
 
-    public List<TrainingEnrollment> findEnrollmentsByUser(Integer userId) throws AppException {
+    public List<TrainingEnrollment> findEnrollmentsByUser(long userId) throws AppException {
         log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByUser: поиск записей пользователя ID=" + userId);
         List<TrainingEnrollment> result = new ArrayList<>();
         for (TrainingEnrollment e : enrollments) {
@@ -65,7 +65,7 @@ public abstract class AbstractTrainingEnrollmentDao {
         return result;
     }
 
-    public List<TrainingEnrollment> findEnrollmentsByCourse(Integer courseId) throws AppException {
+    public List<TrainingEnrollment> findEnrollmentsByCourse(long courseId) throws AppException {
         log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByCourse: поиск записей курса ID=" + courseId);
         List<TrainingEnrollment> result = new ArrayList<>();
         for (TrainingEnrollment e : enrollments) {
@@ -88,7 +88,7 @@ public abstract class AbstractTrainingEnrollmentDao {
         throw new AppException("Запись с ID=" + enrollment.getId() + " не найдена для обновления");
     }
 
-    public void deleteTrainingEnrollment(Integer id) throws AppException {
+    public void deleteTrainingEnrollment(long id) throws AppException {
         log.debug("AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: удаление записи ID=" + id);
         for (int i = 0; i < enrollments.size(); i++) {
             if (enrollments.get(i).getId() != null && enrollments.get(i).getId().equals(id)) {
@@ -98,5 +98,34 @@ public abstract class AbstractTrainingEnrollmentDao {
             }
         }
         throw new AppException("Запись с ID=" + id + " не найдена для удаления");
+    }
+
+    private DataProvider<TrainingEnrollment> dataProvider;
+    public void setDataProvider(DataProvider<TrainingEnrollment> provider) { this.dataProvider = provider; }
+    public void saveToStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.saveAll(this.enrollments);
+    }
+    public void loadFromStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        List<TrainingEnrollment> loaded = dataProvider.loadAll();
+        this.enrollments.clear(); this.enrollments.addAll(loaded);
+        if (!this.enrollments.isEmpty()) {
+            long maxId = 0;
+            for (TrainingEnrollment e : this.enrollments) { if (e.getId() != null && e.getId() > maxId) maxId = e.getId(); }
+            this.nextId = maxId + 1;
+        }
+    }
+    public TrainingEnrollment loadFromStorageById(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        return dataProvider.loadById(id);
+    }
+    public void updateInStorage(TrainingEnrollment entity) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.update(entity);
+    }
+    public void deleteFromStorage(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.deleteById(id);
     }
 }

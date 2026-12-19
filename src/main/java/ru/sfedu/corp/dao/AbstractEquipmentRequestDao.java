@@ -12,7 +12,7 @@ import java.util.List;
 public abstract class AbstractEquipmentRequestDao {
     private static final Logger log = LogManager.getLogger(AbstractEquipmentRequestDao.class);
     protected List<EquipmentRequest> requests = new ArrayList<>();
-    private int nextId = 1;
+    private long nextId = 1;
 
     public void addEquipmentRequest(EquipmentRequest request) throws AppException {
         try {
@@ -28,7 +28,7 @@ public abstract class AbstractEquipmentRequestDao {
         }
     }
 
-    public EquipmentRequest getEquipmentRequestById(Integer id) throws AppException {
+    public EquipmentRequest getEquipmentRequestById(long id) throws AppException {
         log.debug("AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=" + id);
         for (EquipmentRequest r : requests) {
             if (r.getId() != null && r.getId().equals(id)) {
@@ -54,7 +54,7 @@ public abstract class AbstractEquipmentRequestDao {
         return result;
     }
 
-    public List<EquipmentRequest> findRequestsByEquipment(Integer equipmentId) throws AppException {
+    public List<EquipmentRequest> findRequestsByEquipment(long equipmentId) throws AppException {
         log.debug("AbstractEquipmentRequestDao.findRequestsByEquipment: поиск заявок оборудования ID=" + equipmentId);
         List<EquipmentRequest> result = new ArrayList<>();
         for (EquipmentRequest r : requests) {
@@ -65,7 +65,7 @@ public abstract class AbstractEquipmentRequestDao {
         return result;
     }
 
-    public List<EquipmentRequest> findRequestsByAuthor(Integer authorId) throws AppException {
+    public List<EquipmentRequest> findRequestsByAuthor(long authorId) throws AppException {
         log.debug("AbstractEquipmentRequestDao.findRequestsByAuthor: поиск заявок автора ID=" + authorId);
         List<EquipmentRequest> result = new ArrayList<>();
         for (EquipmentRequest r : requests) {
@@ -88,7 +88,7 @@ public abstract class AbstractEquipmentRequestDao {
         throw new AppException("Заявка с ID=" + request.getId() + " не найдена для обновления");
     }
 
-    public void deleteEquipmentRequest(Integer id) throws AppException {
+    public void deleteEquipmentRequest(long id) throws AppException {
         log.debug("AbstractEquipmentRequestDao.deleteEquipmentRequest: удаление заявки ID=" + id);
         for (int i = 0; i < requests.size(); i++) {
             if (requests.get(i).getId() != null && requests.get(i).getId().equals(id)) {
@@ -98,5 +98,34 @@ public abstract class AbstractEquipmentRequestDao {
             }
         }
         throw new AppException("Заявка с ID=" + id + " не найдена для удаления");
+    }
+
+    private DataProvider<EquipmentRequest> dataProvider;
+    public void setDataProvider(DataProvider<EquipmentRequest> provider) { this.dataProvider = provider; }
+    public void saveToStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.saveAll(this.requests);
+    }
+    public void loadFromStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        List<EquipmentRequest> loaded = dataProvider.loadAll();
+        this.requests.clear(); this.requests.addAll(loaded);
+        if (!this.requests.isEmpty()) {
+            long maxId = 0;
+            for (EquipmentRequest r : this.requests) { if (r.getId() != null && r.getId() > maxId) maxId = r.getId(); }
+            this.nextId = maxId + 1;
+        }
+    }
+    public EquipmentRequest loadFromStorageById(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        return dataProvider.loadById(id);
+    }
+    public void updateInStorage(EquipmentRequest entity) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.update(entity);
+    }
+    public void deleteFromStorage(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.deleteById(id);
     }
 }

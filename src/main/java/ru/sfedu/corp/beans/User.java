@@ -2,47 +2,27 @@ package ru.sfedu.corp.beans;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
 public class User {
-    // авторизация
-    private Integer id;
+    private Long id;
     private String login;
     private String passwordHash;
-
-    // персональные данные
     private String fullName;
     private String email;
     private String phone;
-    private java.time.LocalDate birthDate;
-    private String avatarUrl;
-    private String about;
-
-    // оргструктура и доступ
+    private LocalDate birthDate;
     private String position;
     private UserRole role;
     private UserStatus status;
+    private Long departmentId;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
-    // аудит
-    private java.time.LocalDateTime createdAt;
-    private java.time.LocalDateTime updatedAt;
-
-    private Integer departmentId;
-
-    public Integer getDepartmentId() {
-        return departmentId;
-    }
-
-    public void setDepartmentId(Integer departmentId) {
-        this.departmentId = departmentId;
-    }
-
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -94,22 +74,6 @@ public class User {
         this.birthDate = birthDate;
     }
 
-    public String getAvatarUrl() {
-        return avatarUrl;
-    }
-
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
-    }
-
-    public String getAbout() {
-        return about;
-    }
-
-    public void setAbout(String about) {
-        this.about = about;
-    }
-
     public String getPosition() {
         return position;
     }
@@ -132,6 +96,14 @@ public class User {
 
     public void setStatus(UserStatus status) {
         this.status = status;
+    }
+
+    public Long getDepartmentId() {
+        return departmentId;
+    }
+
+    public void setDepartmentId(Long departmentId) {
+        this.departmentId = departmentId;
     }
 
     public LocalDateTime getCreatedAt() {

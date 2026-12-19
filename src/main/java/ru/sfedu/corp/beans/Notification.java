@@ -3,7 +3,7 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class Notification {
-    private Integer id;
+    private Long id;
     private String type;
     private String title;
     private String message;
@@ -12,21 +12,21 @@ public class Notification {
     private Long relatedEntityId;
     private LocalDateTime createdAt;
     private LocalDateTime readAt;
-    private Integer recipientId;
+    private Long recipientId;
 
-    public Integer getRecipientId() {
+    public Long getRecipientId() {
         return recipientId;
     }
 
-    public void setRecipientId(Integer recipientId) {
+    public void setRecipientId(Long recipientId) {
         this.recipientId = recipientId;
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

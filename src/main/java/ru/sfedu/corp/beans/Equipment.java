@@ -3,28 +3,28 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class Equipment {
-    private Integer id;
+    private Long id;
     private String inventoryNumber;
     private String name;
     private String type;
     private EquipmentStatus status;
     private LocalDateTime assignedAt;
     private LocalDateTime confirmedAt;
-    private Integer assignedToId;
+    private Long assignedToId;
 
-    public Integer getAssignedToId() {
+    public Long getAssignedToId() {
         return assignedToId;
     }
 
-    public void setAssignedToId(Integer assignedToId) {
+    public void setAssignedToId(Long assignedToId) {
         this.assignedToId = assignedToId;
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

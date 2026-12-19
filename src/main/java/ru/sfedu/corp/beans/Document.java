@@ -1,50 +1,34 @@
 package ru.sfedu.corp.beans;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Document {
-    private Integer id;
+
+    // === ПОЛЯ СУЩНОСТИ ===
+    private Long id;
     private String title;
     private String type;
     private DocumentStatus status;
     private Boolean template;
     private Boolean archived;
     private String fileUrl;
-    private Integer ownerId;
-    private Integer createdById;
-
-    public Integer getCreatedById() {
-        return createdById;
-    }
-
-    public void setCreatedById(Integer createdById) {
-        this.createdById = createdById;
-    }
-
-    public List<DocumentApproval> getApprovals() {
-        return approvals;
-    }
-
-    public Integer getOwnerId() {
-        return ownerId;
-    }
-
-    public void setOwnerId(Integer ownerId) {
-        this.ownerId = ownerId;
-    }
-
-    public void setApprovals(List<DocumentApproval> approvals) {
-        this.approvals = approvals;
-    }
+    private Long ownerId;
+    private Long createdById;
+    private String comment;
+    private String signature;
+    private LocalDateTime signedAt;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 
     private List<DocumentApproval> approvals = new ArrayList<>();
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -96,6 +80,22 @@ public class Document {
         this.fileUrl = fileUrl;
     }
 
+    public Long getOwnerId() {
+        return ownerId;
+    }
+
+    public void setOwnerId(Long ownerId) {
+        this.ownerId = ownerId;
+    }
+
+    public Long getCreatedById() {
+        return createdById;
+    }
+
+    public void setCreatedById(Long createdById) {
+        this.createdById = createdById;
+    }
+
     public String getComment() {
         return comment;
     }
@@ -136,10 +136,22 @@ public class Document {
         this.updatedAt = updatedAt;
     }
 
-    private String comment;
-    private String signature;
-    private LocalDateTime signedAt;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+    public void addApproval(DocumentApproval approval) {
+        if (approval != null) {
+            approval.setDocumentId(this.id);  // связываем часть с целым
+            approvals.add(approval);
+        }
+    }
 
+    public void removeApproval(DocumentApproval approval) {
+        approvals.remove(approval);
+    }
+
+    public List<DocumentApproval> getApprovals() {
+        return new ArrayList<>(approvals);
+    }
+
+    public void setApprovals(List<DocumentApproval> approvals) {
+        this.approvals = approvals != null ? new ArrayList<>(approvals) : new ArrayList<>();
+    }
 }

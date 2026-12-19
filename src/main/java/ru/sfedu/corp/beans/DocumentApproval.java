@@ -2,44 +2,44 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class DocumentApproval {
-    private Integer id;
-    private Integer orderIndex;
+    private Long id;
+    private Long orderIndex;
     private ApprovalStatus status;
     private String comment;
     private LocalDateTime decidedAt;
 
-    public Integer getDocumentId() {
+    public Long getDocumentId() {
         return documentId;
     }
 
-    public Integer getApproverId() {
+    public Long getApproverId() {
         return approverId;
     }
 
-    public void setApproverId(Integer approverId) {
+    public void setApproverId(Long approverId) {
         this.approverId = approverId;
     }
 
-    public void setDocumentId(Integer documentId) {
+    public void setDocumentId(Long documentId) {
         this.documentId = documentId;
     }
 
-    private Integer documentId;
-    private Integer approverId;
+    private Long documentId;
+    private Long approverId;
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
-    public Integer getOrderIndex() {
+    public Long getOrderIndex() {
         return orderIndex;
     }
 
-    public void setOrderIndex(Integer orderIndex) {
+    public void setOrderIndex(Long orderIndex) {
         this.orderIndex = orderIndex;
     }
 

@@ -11,7 +11,7 @@ import java.util.List;
 public abstract class AbstractDepartmentDao {
     private static final Logger log = LogManager.getLogger(AbstractDepartmentDao.class);
     protected List<Department> departments = new ArrayList<>();
-    private int nextId = 1;
+    private long nextId = 1;
 
     public void addDepartment(Department dept) throws AppException {
         try {
@@ -27,7 +27,7 @@ public abstract class AbstractDepartmentDao {
         }
     }
 
-    public Department getDepartmentById(Integer id) throws AppException {
+    public Department getDepartmentById(long id) throws AppException {
         log.debug("AbstractDepartmentDao.getDepartmentById: поиск по ID=" + id);
         for (Department d : departments) {
             if (d.getId() != null && d.getId().equals(id)) {
@@ -64,7 +64,7 @@ public abstract class AbstractDepartmentDao {
         throw new AppException("Отдел с ID=" + dept.getId() + " не найден для обновления");
     }
 
-    public void deleteDepartment(Integer id) throws AppException {
+    public void deleteDepartment(long id) throws AppException {
         log.debug("AbstractDepartmentDao.deleteDepartment: удаление отдела ID=" + id);
         for (int i = 0; i < departments.size(); i++) {
             if (departments.get(i).getId() != null && departments.get(i).getId().equals(id)) {
@@ -74,5 +74,34 @@ public abstract class AbstractDepartmentDao {
             }
         }
         throw new AppException("Отдел с ID=" + id + " не найден для удаления");
+    }
+
+    private DataProvider<Department> dataProvider;
+    public void setDataProvider(DataProvider<Department> provider) { this.dataProvider = provider; }
+    public void saveToStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.saveAll(this.departments);
+    }
+    public void loadFromStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        List<Department> loaded = dataProvider.loadAll();
+        this.departments.clear(); this.departments.addAll(loaded);
+        if (!this.departments.isEmpty()) {
+            long maxId = 0;
+            for (Department d : this.departments) { if (d.getId() != null && d.getId() > maxId) maxId = d.getId(); }
+            this.nextId = maxId + 1;
+        }
+    }
+    public Department loadFromStorageById(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        return dataProvider.loadById(id);
+    }
+    public void updateInStorage(Department entity) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.update(entity);
+    }
+    public void deleteFromStorage(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.deleteById(id);
     }
 }

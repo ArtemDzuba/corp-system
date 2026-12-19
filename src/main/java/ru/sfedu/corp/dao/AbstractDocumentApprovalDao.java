@@ -12,7 +12,7 @@ import java.util.List;
 public abstract class AbstractDocumentApprovalDao {
     private static final Logger log = LogManager.getLogger(AbstractDocumentApprovalDao.class);
     protected List<DocumentApproval> approvals = new ArrayList<>();
-    private int nextId = 1;
+    private long nextId = 1;
 
     public void addDocumentApproval(DocumentApproval approval) throws AppException {
         try {
@@ -28,7 +28,7 @@ public abstract class AbstractDocumentApprovalDao {
         }
     }
 
-    public DocumentApproval getDocumentApprovalById(Integer id) throws AppException {
+    public DocumentApproval getDocumentApprovalById(long id) throws AppException {
         log.debug("AbstractDocumentApprovalDao.getDocumentApprovalById: поиск по ID=" + id);
         for (DocumentApproval a : approvals) {
             if (a.getId() != null && a.getId().equals(id)) {
@@ -54,7 +54,7 @@ public abstract class AbstractDocumentApprovalDao {
         return result;
     }
 
-    public List<DocumentApproval> findApprovalsByDocument(Integer documentId) throws AppException {
+    public List<DocumentApproval> findApprovalsByDocument(long documentId) throws AppException {
         log.debug("AbstractDocumentApprovalDao.findApprovalsByDocument: поиск этапов документа ID=" + documentId);
         List<DocumentApproval> result = new ArrayList<>();
         for (DocumentApproval a : approvals) {
@@ -65,7 +65,7 @@ public abstract class AbstractDocumentApprovalDao {
         return result;
     }
 
-    public List<DocumentApproval> findApprovalsByApprover(Integer approverId) throws AppException {
+    public List<DocumentApproval> findApprovalsByApprover(long approverId) throws AppException {
         log.debug("AbstractDocumentApprovalDao.findApprovalsByApprover: поиск этапов согласующего ID=" + approverId);
         List<DocumentApproval> result = new ArrayList<>();
         for (DocumentApproval a : approvals) {
@@ -88,7 +88,7 @@ public abstract class AbstractDocumentApprovalDao {
         throw new AppException("Этап с ID=" + approval.getId() + " не найден для обновления");
     }
 
-    public void deleteDocumentApproval(Integer id) throws AppException {
+    public void deleteDocumentApproval(long id) throws AppException {
         log.debug("AbstractDocumentApprovalDao.deleteDocumentApproval: удаление этапа ID=" + id);
         for (int i = 0; i < approvals.size(); i++) {
             if (approvals.get(i).getId() != null && approvals.get(i).getId().equals(id)) {
@@ -98,5 +98,34 @@ public abstract class AbstractDocumentApprovalDao {
             }
         }
         throw new AppException("Этап с ID=" + id + " не найден для удаления");
+    }
+
+    private DataProvider<DocumentApproval> dataProvider;
+    public void setDataProvider(DataProvider<DocumentApproval> provider) { this.dataProvider = provider; }
+    public void saveToStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.saveAll(this.approvals);
+    }
+    public void loadFromStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        List<DocumentApproval> loaded = dataProvider.loadAll();
+        this.approvals.clear(); this.approvals.addAll(loaded);
+        if (!this.approvals.isEmpty()) {
+            long maxId = 0;
+            for (DocumentApproval a : this.approvals) { if (a.getId() != null && a.getId() > maxId) maxId = a.getId(); }
+            this.nextId = maxId + 1;
+        }
+    }
+    public DocumentApproval loadFromStorageById(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        return dataProvider.loadById(id);
+    }
+    public void updateInStorage(DocumentApproval entity) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.update(entity);
+    }
+    public void deleteFromStorage(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.deleteById(id);
     }
 }

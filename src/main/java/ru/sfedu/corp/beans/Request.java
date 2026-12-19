@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Request {
-    private Integer id;
+    private Long id;
     private RequestType type;
     private RequestStatus status;
     private String title;
@@ -20,21 +20,21 @@ public class Request {
     private String medicalDocumentUrl;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
-    private Integer authorId;
+    private Long authorId;
 
-    public Integer getAuthorId() {
+    public Long getAuthorId() {
         return authorId;
     }
 
-    public void setAuthorId(Integer authorId) {
+    public void setAuthorId(Long authorId) {
         this.authorId = authorId;
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

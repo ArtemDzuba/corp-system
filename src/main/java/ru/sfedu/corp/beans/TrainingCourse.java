@@ -3,7 +3,7 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDate;
 
 public class TrainingCourse {
-    private Integer id;
+    private Long id;
     private String title;
     private String description;
     private String provider;
@@ -11,11 +11,11 @@ public class TrainingCourse {
     private LocalDate endDate;
     private TrainingStatus status;
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

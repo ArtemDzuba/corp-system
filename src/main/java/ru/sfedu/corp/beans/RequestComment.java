@@ -3,33 +3,33 @@ package ru.sfedu.corp.beans;
 import java.time.LocalDateTime;
 
 public class RequestComment {
-    private Integer id;
+    private Long id;
     private String text;
     private LocalDateTime createdAt;
-    private Integer requestId;
-    private Integer authorId;
+    private Long requestId;
+    private Long authorId;
 
-    public Integer getAuthorId() {
+    public Long getAuthorId() {
         return authorId;
     }
 
-    public void setAuthorId(Integer authorId) {
+    public void setAuthorId(Long authorId) {
         this.authorId = authorId;
     }
 
-    public Integer getRequestId() {
+    public Long getRequestId() {
         return requestId;
     }
 
-    public void setRequestId(Integer requestId) {
+    public void setRequestId(Long requestId) {
         this.requestId = requestId;
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(Long id) {
         this.id = id;
     }
 

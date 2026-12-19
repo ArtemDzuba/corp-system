@@ -11,7 +11,7 @@ import java.util.List;
 public abstract class AbstractRequestCommentDao {
     private static final Logger log = LogManager.getLogger(AbstractRequestCommentDao.class);
     protected List<RequestComment> comments = new ArrayList<>();
-    private int nextId = 1;
+    private long nextId = 1;
 
     public void addRequestComment(RequestComment comment) throws AppException {
         try {
@@ -27,7 +27,7 @@ public abstract class AbstractRequestCommentDao {
         }
     }
 
-    public RequestComment getRequestCommentById(Integer id) throws AppException {
+    public RequestComment getRequestCommentById(long id) throws AppException {
         log.debug("AbstractRequestCommentDao.getRequestCommentById: поиск по ID=" + id);
         for (RequestComment c : comments) {
             if (c.getId() != null && c.getId().equals(id)) {
@@ -42,7 +42,7 @@ public abstract class AbstractRequestCommentDao {
         return new ArrayList<>(comments);
     }
 
-    public List<RequestComment> findCommentsByRequest(Integer requestId) throws AppException {
+    public List<RequestComment> findCommentsByRequest(long requestId) throws AppException {
         log.debug("AbstractRequestCommentDao.findCommentsByRequest: поиск комментариев заявки ID=" + requestId);
         List<RequestComment> result = new ArrayList<>();
         for (RequestComment c : comments) {
@@ -53,7 +53,7 @@ public abstract class AbstractRequestCommentDao {
         return result;
     }
 
-    public List<RequestComment> findCommentsByAuthor(Integer authorId) throws AppException {
+    public List<RequestComment> findCommentsByAuthor(long authorId) throws AppException {
         log.debug("AbstractRequestCommentDao.findCommentsByAuthor: поиск комментариев автора ID=" + authorId);
         List<RequestComment> result = new ArrayList<>();
         for (RequestComment c : comments) {
@@ -76,7 +76,7 @@ public abstract class AbstractRequestCommentDao {
         throw new AppException("Комментарий с ID=" + comment.getId() + " не найден для обновления");
     }
 
-    public void deleteRequestComment(Integer id) throws AppException {
+    public void deleteRequestComment(long id) throws AppException {
         log.debug("AbstractRequestCommentDao.deleteRequestComment: удаление комментария ID=" + id);
         for (int i = 0; i < comments.size(); i++) {
             if (comments.get(i).getId() != null && comments.get(i).getId().equals(id)) {
@@ -86,5 +86,34 @@ public abstract class AbstractRequestCommentDao {
             }
         }
         throw new AppException("Комментарий с ID=" + id + " не найден для удаления");
+    }
+
+    private DataProvider<RequestComment> dataProvider;
+    public void setDataProvider(DataProvider<RequestComment> provider) { this.dataProvider = provider; }
+    public void saveToStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.saveAll(this.comments);
+    }
+    public void loadFromStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        List<RequestComment> loaded = dataProvider.loadAll();
+        this.comments.clear(); this.comments.addAll(loaded);
+        if (!this.comments.isEmpty()) {
+            long maxId = 0;
+            for (RequestComment c : this.comments) { if (c.getId() != null && c.getId() > maxId) maxId = c.getId(); }
+            this.nextId = maxId + 1;
+        }
+    }
+    public RequestComment loadFromStorageById(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        return dataProvider.loadById(id);
+    }
+    public void updateInStorage(RequestComment entity) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.update(entity);
+    }
+    public void deleteFromStorage(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.deleteById(id);
     }
 }

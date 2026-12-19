@@ -21,7 +21,7 @@ public class RequestService {
         this.historyRepo = historyRepo;
     }
 
-    public void submitRequest(Request req, Integer authorId) throws AppException {
+    public void submitRequest(Request req, Long authorId) throws AppException {
         if (req == null || req.getTitle() == null || req.getTitle().trim().isEmpty()) {
             throw new AppException("Название заявки не может быть пустым");
         }

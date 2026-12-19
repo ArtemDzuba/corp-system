@@ -14,7 +14,7 @@ public abstract class AbstractUserDao {
     private DataProvider<User> dataProvider;
 
     protected List<User> users = new ArrayList<>();
-    private int nextId = 1;
+    private long nextId = 1;
 
     public void addUser(User user) throws AppException {
         try {
@@ -30,7 +30,7 @@ public abstract class AbstractUserDao {
         }
     }
 
-    public User getUserById(Integer id) throws AppException {
+    public User getUserById(long id) throws AppException {
         log.debug("AbstractUserDao.getUserById: поиск по ID=" + id);
         for (User u : users) {
             if (u.getId() != null && u.getId().equals(id)) {
@@ -66,7 +66,7 @@ public abstract class AbstractUserDao {
         return result;
     }
 
-    public List<User> findUsersByDepartment(Integer departmentId) throws AppException {
+    public List<User> findUsersByDepartment(long departmentId) throws AppException {
         log.debug("AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=" + departmentId);
         List<User> result = new ArrayList<>();
         for (User u : users) {
@@ -89,7 +89,7 @@ public abstract class AbstractUserDao {
         throw new AppException("Пользователь с ID=" + user.getId() + " не найден для обновления");
     }
 
-    public void deleteUser(Integer id) throws AppException {
+    public void deleteUser(long id) throws AppException {
         log.debug("AbstractUserDao.deleteUser: удаление пользователя ID=" + id);
         for (int i = 0; i < users.size(); i++) {
             if (users.get(i).getId() != null && users.get(i).getId().equals(id)) {
@@ -124,6 +124,38 @@ public abstract class AbstractUserDao {
         List<User> loaded = dataProvider.loadAll();
         users.clear();
         users.addAll(loaded);
+
+        if (!users.isEmpty()) {
+            long maxId = 0;
+            for (User u : users) {
+                if (u.getId() != null && u.getId() > maxId) {
+                    maxId = u.getId();
+                }
+            }
+            this.nextId = maxId + 1;
+        }
+
         log.info("AbstractUserDao: загружено из хранилища " + loaded.size() + " пользователей");
+    }
+
+    public User loadFromStorageById(long id) throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен");
+        }
+        return dataProvider.loadById(id);
+    }
+
+    public void updateInStorage(User user) throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен");
+        }
+        dataProvider.update(user);
+    }
+
+    public void deleteFromStorage(long id) throws AppException {
+        if (dataProvider == null) {
+            throw new AppException("Провайдер данных не установлен");
+        }
+        dataProvider.deleteById(id);
     }
 }

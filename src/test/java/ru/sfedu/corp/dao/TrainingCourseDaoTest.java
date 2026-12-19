@@ -135,7 +135,7 @@ public class TrainingCourseDaoTest {
         course.setStatus(TrainingStatus.DRAFT);
         courseDao.addTrainingCourse(course);
 
-        Integer courseId = course.getId();
+        Long courseId = course.getId();
         assertDoesNotThrow(() -> courseDao.deleteTrainingCourse(courseId));
         assertThrows(AppException.class, () -> courseDao.getTrainingCourseById(courseId));
     }
@@ -158,7 +158,7 @@ public class TrainingCourseDaoTest {
     @DisplayName("Негативный тест: обновление несуществующего курса")
     void testUpdateNonExistentCourse() {
         TrainingCourse course = new TrainingCourse();
-        course.setId(999);
+        course.setId(999L);
         course.setTitle("Фейковый");
         course.setStatus(TrainingStatus.DRAFT);
 

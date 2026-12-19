@@ -117,7 +117,7 @@ public class RequestDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск запросов по автору")
     void testFindRequestsByAuthor() throws AppException {
-        Integer authorId = 1;
+        Long authorId = 1L;
 
         Request req1 = new Request();
         req1.setType(RequestType.VACATION);
@@ -137,7 +137,7 @@ public class RequestDaoTest {
         req3.setType(RequestType.BUSINESS_TRIP);
         req3.setStatus(RequestStatus.DRAFT);
         req3.setTitle("Командировка");
-        req3.setAuthorId(2); // Другой автор
+        req3.setAuthorId(2L); // Другой автор
         requestDao.addRequest(req3);
 
         List<Request> authorRequests = requestDao.findRequestsByAuthor(authorId);
@@ -171,7 +171,7 @@ public class RequestDaoTest {
         req.setTitle("Для удаления");
         requestDao.addRequest(req);
 
-        Integer reqId = req.getId();
+        Long reqId = req.getId();
         assertDoesNotThrow(() -> requestDao.deleteRequest(reqId));
         assertThrows(AppException.class, () -> requestDao.getRequestById(reqId));
     }
@@ -193,7 +193,7 @@ public class RequestDaoTest {
     @DisplayName("Негативный тест: обновление несуществующего запроса")
     void testUpdateNonExistentRequest() {
         Request req = new Request();
-        req.setId(999);
+        req.setId(999L);
         req.setType(RequestType.VACATION);
         req.setStatus(RequestStatus.DRAFT);
         req.setTitle("Фейковый");

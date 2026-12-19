@@ -12,7 +12,7 @@ import java.util.List;
 public abstract class AbstractTrainingCourseDao {
     private static final Logger log = LogManager.getLogger(AbstractTrainingCourseDao.class);
     protected List<TrainingCourse> courses = new ArrayList<>();
-    private int nextId = 1;
+    private long nextId = 1;
 
     public void addTrainingCourse(TrainingCourse course) throws AppException {
         try {
@@ -28,7 +28,7 @@ public abstract class AbstractTrainingCourseDao {
         }
     }
 
-    public TrainingCourse getTrainingCourseById(Integer id) throws AppException {
+    public TrainingCourse getTrainingCourseById(long id) throws AppException {
         log.debug("AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=" + id);
         for (TrainingCourse c : courses) {
             if (c.getId() != null && c.getId().equals(id)) {
@@ -66,7 +66,7 @@ public abstract class AbstractTrainingCourseDao {
         throw new AppException("Курс с ID=" + course.getId() + " не найден для обновления");
     }
 
-    public void deleteTrainingCourse(Integer id) throws AppException {
+    public void deleteTrainingCourse(long id) throws AppException {
         log.debug("AbstractTrainingCourseDao.deleteTrainingCourse: удаление курса ID=" + id);
         for (int i = 0; i < courses.size(); i++) {
             if (courses.get(i).getId() != null && courses.get(i).getId().equals(id)) {
@@ -76,5 +76,33 @@ public abstract class AbstractTrainingCourseDao {
             }
         }
         throw new AppException("Курс с ID=" + id + " не найден для удаления");
+    }
+    private DataProvider<TrainingCourse> dataProvider;
+    public void setDataProvider(DataProvider<TrainingCourse> provider) { this.dataProvider = provider; }
+    public void saveToStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.saveAll(this.courses);
+    }
+    public void loadFromStorage() throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        List<TrainingCourse> loaded = dataProvider.loadAll();
+        this.courses.clear(); this.courses.addAll(loaded);
+        if (!this.courses.isEmpty()) {
+            long maxId = 0;
+            for (TrainingCourse c : this.courses) { if (c.getId() != null && c.getId() > maxId) maxId = c.getId(); }
+            this.nextId = maxId + 1;
+        }
+    }
+    public TrainingCourse loadFromStorageById(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        return dataProvider.loadById(id);
+    }
+    public void updateInStorage(TrainingCourse entity) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.update(entity);
+    }
+    public void deleteFromStorage(long id) throws AppException {
+        if (dataProvider == null) throw new AppException("Провайдер не установлен");
+        dataProvider.deleteById(id);
     }
 }

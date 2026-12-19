@@ -30,8 +30,8 @@ public class EquipmentRequestDaoTest {
         request.setDescription("Не работает клавиатура");
         request.setStatus(EquipmentRequestStatus.NEW);
         request.setCreatedAt(LocalDateTime.now());
-        request.setEquipmentId(1);
-        request.setAuthorId(1);
+        request.setEquipmentId(1L);
+        request.setAuthorId(1L);
 
         assertDoesNotThrow(() -> requestDao.addEquipmentRequest(request));
         assertNotNull(request.getId(), "ID должен быть автоматически сгенерирован");
@@ -45,8 +45,8 @@ public class EquipmentRequestDaoTest {
         r1.setDescription("Ремонт 1");
         r1.setStatus(EquipmentRequestStatus.NEW);
         r1.setCreatedAt(LocalDateTime.now());
-        r1.setEquipmentId(1);
-        r1.setAuthorId(1);
+        r1.setEquipmentId(1L);
+        r1.setAuthorId(1L);
         requestDao.addEquipmentRequest(r1);
 
         EquipmentRequest r2 = new EquipmentRequest();
@@ -54,8 +54,8 @@ public class EquipmentRequestDaoTest {
         r2.setDescription("Замена 1");
         r2.setStatus(EquipmentRequestStatus.IN_REVIEW);
         r2.setCreatedAt(LocalDateTime.now());
-        r2.setEquipmentId(2);
-        r2.setAuthorId(1);
+        r2.setEquipmentId(2L);
+        r2.setAuthorId(1L);
         requestDao.addEquipmentRequest(r2);
 
         EquipmentRequest r3 = new EquipmentRequest();
@@ -63,8 +63,8 @@ public class EquipmentRequestDaoTest {
         r3.setDescription("Ремонт 2");
         r3.setStatus(EquipmentRequestStatus.NEW);
         r3.setCreatedAt(LocalDateTime.now());
-        r3.setEquipmentId(1);
-        r3.setAuthorId(2);
+        r3.setEquipmentId(1L);
+        r3.setAuthorId(2L);
         requestDao.addEquipmentRequest(r3);
 
         List<EquipmentRequest> all = requestDao.getAllEquipmentRequests();
@@ -79,8 +79,8 @@ public class EquipmentRequestDaoTest {
         request.setDescription("Тестовая заявка");
         request.setStatus(EquipmentRequestStatus.NEW);
         request.setCreatedAt(LocalDateTime.now());
-        request.setEquipmentId(1);
-        request.setAuthorId(1);
+        request.setEquipmentId(1L);
+        request.setAuthorId(1L);
         requestDao.addEquipmentRequest(request);
 
         EquipmentRequest found = requestDao.getEquipmentRequestById(request.getId());
@@ -95,8 +95,8 @@ public class EquipmentRequestDaoTest {
         r1.setDescription("Заявка 1");
         r1.setStatus(EquipmentRequestStatus.NEW);
         r1.setCreatedAt(LocalDateTime.now());
-        r1.setEquipmentId(1);
-        r1.setAuthorId(1);
+        r1.setEquipmentId(1L);
+        r1.setAuthorId(1L);
         requestDao.addEquipmentRequest(r1);
 
         EquipmentRequest r2 = new EquipmentRequest();
@@ -104,8 +104,8 @@ public class EquipmentRequestDaoTest {
         r2.setDescription("Заявка 2");
         r2.setStatus(EquipmentRequestStatus.APPROVED);
         r2.setCreatedAt(LocalDateTime.now());
-        r2.setEquipmentId(2);
-        r2.setAuthorId(2);
+        r2.setEquipmentId(2L);
+        r2.setAuthorId(2L);
         requestDao.addEquipmentRequest(r2);
 
         List<EquipmentRequest> all = requestDao.getAllEquipmentRequests();
@@ -120,8 +120,8 @@ public class EquipmentRequestDaoTest {
         r1.setDescription("Новая заявка");
         r1.setStatus(EquipmentRequestStatus.NEW);
         r1.setCreatedAt(LocalDateTime.now());
-        r1.setEquipmentId(1);
-        r1.setAuthorId(1);
+        r1.setEquipmentId(1L);
+        r1.setAuthorId(1L);
         requestDao.addEquipmentRequest(r1);
 
         EquipmentRequest r2 = new EquipmentRequest();
@@ -129,8 +129,8 @@ public class EquipmentRequestDaoTest {
         r2.setDescription("На рассмотрении");
         r2.setStatus(EquipmentRequestStatus.IN_REVIEW);
         r2.setCreatedAt(LocalDateTime.now());
-        r2.setEquipmentId(2);
-        r2.setAuthorId(1);
+        r2.setEquipmentId(2L);
+        r2.setAuthorId(1L);
         requestDao.addEquipmentRequest(r2);
 
         EquipmentRequest r3 = new EquipmentRequest();
@@ -138,8 +138,8 @@ public class EquipmentRequestDaoTest {
         r3.setDescription("Ещё новая");
         r3.setStatus(EquipmentRequestStatus.NEW);
         r3.setCreatedAt(LocalDateTime.now());
-        r3.setEquipmentId(3);
-        r3.setAuthorId(2);
+        r3.setEquipmentId(3L);
+        r3.setAuthorId(2L);
         requestDao.addEquipmentRequest(r3);
 
         List<EquipmentRequest> newRequests = requestDao.findEquipmentRequestsByStatus(EquipmentRequestStatus.NEW);
@@ -149,7 +149,7 @@ public class EquipmentRequestDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск заявок по оборудованию")
     void testFindRequestsByEquipment() throws AppException {
-        Integer equipmentId = 1;
+        Long equipmentId = 1L;
 
         EquipmentRequest r1 = new EquipmentRequest();
         r1.setKind(EquipmentRequestKind.REPAIR);
@@ -157,7 +157,7 @@ public class EquipmentRequestDaoTest {
         r1.setStatus(EquipmentRequestStatus.NEW);
         r1.setCreatedAt(LocalDateTime.now());
         r1.setEquipmentId(equipmentId);
-        r1.setAuthorId(1);
+        r1.setAuthorId(1L);
         requestDao.addEquipmentRequest(r1);
 
         EquipmentRequest r2 = new EquipmentRequest();
@@ -166,7 +166,7 @@ public class EquipmentRequestDaoTest {
         r2.setStatus(EquipmentRequestStatus.IN_REVIEW);
         r2.setCreatedAt(LocalDateTime.now());
         r2.setEquipmentId(equipmentId);
-        r2.setAuthorId(2);
+        r2.setAuthorId(2L);
         requestDao.addEquipmentRequest(r2);
 
         EquipmentRequest r3 = new EquipmentRequest();
@@ -174,8 +174,8 @@ public class EquipmentRequestDaoTest {
         r3.setDescription("Заявка на другое оборудование");
         r3.setStatus(EquipmentRequestStatus.NEW);
         r3.setCreatedAt(LocalDateTime.now());
-        r3.setEquipmentId(2); // Другое оборудование
-        r3.setAuthorId(1);
+        r3.setEquipmentId(2L); // Другое оборудование
+        r3.setAuthorId(1L);
         requestDao.addEquipmentRequest(r3);
 
         List<EquipmentRequest> equipmentRequests = requestDao.findRequestsByEquipment(equipmentId);
@@ -185,14 +185,14 @@ public class EquipmentRequestDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск заявок по автору")
     void testFindRequestsByAuthor() throws AppException {
-        Integer authorId = 1;
+        Long authorId = 1L;
 
         EquipmentRequest r1 = new EquipmentRequest();
         r1.setKind(EquipmentRequestKind.REPAIR);
         r1.setDescription("Заявка от автора 1");
         r1.setStatus(EquipmentRequestStatus.NEW);
         r1.setCreatedAt(LocalDateTime.now());
-        r1.setEquipmentId(1);
+        r1.setEquipmentId(1L);
         r1.setAuthorId(authorId);
         requestDao.addEquipmentRequest(r1);
 
@@ -201,7 +201,7 @@ public class EquipmentRequestDaoTest {
         r2.setDescription("Ещё заявка от автора 1");
         r2.setStatus(EquipmentRequestStatus.APPROVED);
         r2.setCreatedAt(LocalDateTime.now());
-        r2.setEquipmentId(2);
+        r2.setEquipmentId(2L);
         r2.setAuthorId(authorId);
         requestDao.addEquipmentRequest(r2);
 
@@ -210,8 +210,8 @@ public class EquipmentRequestDaoTest {
         r3.setDescription("Заявка от другого автора");
         r3.setStatus(EquipmentRequestStatus.NEW);
         r3.setCreatedAt(LocalDateTime.now());
-        r3.setEquipmentId(1);
-        r3.setAuthorId(2); // Другой автор
+        r3.setEquipmentId(1L);
+        r3.setAuthorId(2L); // Другой автор
         requestDao.addEquipmentRequest(r3);
 
         List<EquipmentRequest> authorRequests = requestDao.findRequestsByAuthor(authorId);
@@ -226,8 +226,8 @@ public class EquipmentRequestDaoTest {
         request.setDescription("Старое описание");
         request.setStatus(EquipmentRequestStatus.NEW);
         request.setCreatedAt(LocalDateTime.now());
-        request.setEquipmentId(1);
-        request.setAuthorId(1);
+        request.setEquipmentId(1L);
+        request.setAuthorId(1L);
         requestDao.addEquipmentRequest(request);
 
         request.setDescription("Новое описание");
@@ -247,11 +247,11 @@ public class EquipmentRequestDaoTest {
         request.setDescription("Для удаления");
         request.setStatus(EquipmentRequestStatus.NEW);
         request.setCreatedAt(LocalDateTime.now());
-        request.setEquipmentId(1);
-        request.setAuthorId(1);
+        request.setEquipmentId(1L);
+        request.setAuthorId(1L);
         requestDao.addEquipmentRequest(request);
 
-        Integer requestId = request.getId();
+        Long requestId = request.getId();
         assertDoesNotThrow(() -> requestDao.deleteEquipmentRequest(requestId));
         assertThrows(AppException.class, () -> requestDao.getEquipmentRequestById(requestId));
     }
@@ -280,7 +280,7 @@ public class EquipmentRequestDaoTest {
     @DisplayName("Негативный тест: обновление несуществующей заявки")
     void testUpdateNonExistentRequest() {
         EquipmentRequest request = new EquipmentRequest();
-        request.setId(999);
+        request.setId(999L);
         request.setKind(EquipmentRequestKind.REPAIR);
         request.setDescription("Фейковая");
         request.setStatus(EquipmentRequestStatus.NEW);

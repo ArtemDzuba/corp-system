@@ -21,7 +21,7 @@ public class DocumentService {
         this.historyRepo = historyRepo;
     }
 
-    public void createDocument(Document doc, Integer createdById) throws AppException {
+    public void createDocument(Document doc, Long createdById) throws AppException {
         if (doc == null || doc.getTitle() == null || doc.getTitle().trim().isEmpty()) {
             throw new AppException("Название документа не может быть пустым");
         }
@@ -33,7 +33,7 @@ public class DocumentService {
         log.info("DocumentService: Документ создан и записан в историю");
     }
 
-    public void updateDocumentStatus(Document doc, Integer actorId) throws AppException {
+    public void updateDocumentStatus(Document doc, Long actorId) throws AppException {
         if (doc == null || doc.getId() == null) {
             throw new AppException("Документ и его ID не могут быть null");
         }
@@ -44,7 +44,7 @@ public class DocumentService {
         log.info("DocumentService: Статус документа обновлен и записан в историю");
     }
 
-    private void saveHistory(String className, String methodName, Object obj, HistoryStatus status, Integer actorId) {
+    private void saveHistory(String className, String methodName, Object obj, HistoryStatus status, Long actorId) {
         try {
             String json = JsonConverter.objectToJson(obj);
             String actor = actorId != null ? "user_" + actorId : "system";

@@ -114,7 +114,7 @@ public class DepartmentDaoTest {
         dept.setName("Отдел для удаления");
         departmentDao.addDepartment(dept);
 
-        Integer deptId = dept.getId();
+        Long deptId = dept.getId();
         assertDoesNotThrow(() -> departmentDao.deleteDepartment(deptId));
         assertThrows(AppException.class, () -> departmentDao.getDepartmentById(deptId));
     }
@@ -136,7 +136,7 @@ public class DepartmentDaoTest {
     @DisplayName("Негативный тест: обновление несуществующего отдела")
     void testUpdateNonExistentDepartment() {
         Department dept = new Department();
-        dept.setId(999);
+        dept.setId(999L);
         dept.setName("Фейковый");
 
         assertThrows(AppException.class, () -> departmentDao.updateDepartment(dept));

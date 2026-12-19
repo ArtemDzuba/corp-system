@@ -132,7 +132,7 @@ public class UserDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск пользователей по отделу")
     void testFindUsersByDepartment() throws AppException {
-        Integer deptId = 1;
+        Long deptId = 1L;
 
         User user1 = new User();
         user1.setLogin("user1");
@@ -155,7 +155,7 @@ public class UserDaoTest {
         user3.setFullName("Пользователь 3");
         user3.setRole(UserRole.EMPLOYEE);
         user3.setStatus(UserStatus.ACTIVE);
-        user3.setDepartmentId(2); // Другой отдел
+        user3.setDepartmentId(2L); // Другой отдел
         userDao.addUser(user3);
 
         List<User> deptUsers = userDao.findUsersByDepartment(deptId);
@@ -191,7 +191,7 @@ public class UserDaoTest {
         user.setStatus(UserStatus.ACTIVE);
         userDao.addUser(user);
 
-        Integer userId = user.getId();
+        Long userId = user.getId();
         assertDoesNotThrow(() -> userDao.deleteUser(userId));
 
         assertThrows(AppException.class, () -> userDao.getUserById(userId));
@@ -220,7 +220,7 @@ public class UserDaoTest {
     @DisplayName("Негативный тест: обновление несуществующего пользователя")
     void testUpdateNonExistentUser() {
         User user = new User();
-        user.setId(999);
+        user.setId(999L);
         user.setLogin("fake");
         user.setFullName("Фейковый");
         user.setRole(UserRole.EMPLOYEE);

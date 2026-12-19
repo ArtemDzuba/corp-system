@@ -106,7 +106,7 @@ public class EquipmentDaoTest {
     @Test
     @DisplayName("Позитивный тест: поиск оборудования по пользователю")
     void testFindEquipmentByAssignee() throws AppException {
-        Integer assignedToId = 1;
+        Long assignedToId = 1L;
 
         Equipment eq1 = new Equipment();
         eq1.setInventoryNumber("INV-100");
@@ -126,7 +126,7 @@ public class EquipmentDaoTest {
         eq3.setInventoryNumber("INV-102");
         eq3.setName("Клавиатура");
         eq3.setStatus(EquipmentStatus.ASSIGNED);
-        eq3.setAssignedToId(2); // Другой пользователь
+        eq3.setAssignedToId(2L); // Другой пользователь
         equipmentDao.addEquipment(eq3);
 
         List<Equipment> userEquipment = equipmentDao.findEquipmentByAssignee(assignedToId);
@@ -162,7 +162,7 @@ public class EquipmentDaoTest {
         eq.setStatus(EquipmentStatus.IN_STOCK);
         equipmentDao.addEquipment(eq);
 
-        Integer eqId = eq.getId();
+        Long eqId = eq.getId();
         assertDoesNotThrow(() -> equipmentDao.deleteEquipment(eqId));
         assertThrows(AppException.class, () -> equipmentDao.getEquipmentById(eqId));
     }
@@ -192,7 +192,7 @@ public class EquipmentDaoTest {
     @DisplayName("Негативный тест: обновление несуществующего оборудования")
     void testUpdateNonExistentEquipment() {
         Equipment eq = new Equipment();
-        eq.setId(999);
+        eq.setId(999L);
         eq.setInventoryNumber("INV-FAKE");
         eq.setName("Фейковое");
 
