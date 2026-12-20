@@ -12,7 +12,6 @@ import ru.sfedu.corp.exception.AppException;
 
 import java.io.File;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,15 +23,14 @@ public class DataProviderTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        // Удаляем тестовые файлы перед каждым тестом
         Files.deleteIfExists(Paths.get(TEST_CSV_PATH));
         Files.deleteIfExists(Paths.get(TEST_XML_PATH));
     }
 
     @Test
-    @DisplayName("Позитивный тест: CSV - сохранение одной сущности")
-    void testCsvSave() throws AppException {
-        CsvDataProvider<User> provider = new CsvDataProvider<>(
+    @DisplayName("Позитивный тест: CSV - сохранение и реальная загрузка по ID из файла")
+    void testCsvSaveAndLoadFromFile() throws AppException {
+        CsvDataProvider<User> writer = new CsvDataProvider<>(
                 TEST_CSV_PATH, User.class, "login", "fullName", "email", "role", "status");
 
         User user = new User();
@@ -42,35 +40,22 @@ public class DataProviderTest {
         user.setRole(UserRole.EMPLOYEE);
         user.setStatus(UserStatus.ACTIVE);
 
-        provider.save(user);
-
+        writer.save(user);
         assertTrue(new File(TEST_CSV_PATH).exists(), "CSV файл должен быть создан");
-    }
 
-    @Test
-    @DisplayName("Позитивный тест: CSV - загрузка по ID")
-    void testCsvLoadById() throws AppException {
-        CsvDataProvider<User> provider = new CsvDataProvider<>(
+        CsvDataProvider<User> reader = new CsvDataProvider<>(
                 TEST_CSV_PATH, User.class, "login", "fullName", "email", "role", "status");
 
-        User user = new User();
-        user.setId(1L);
-        user.setLogin("test_user");
-        user.setFullName("Тестовый Пользователь");
-        user.setRole(UserRole.EMPLOYEE);
-        user.setStatus(UserStatus.ACTIVE);
-
-        provider.save(user);
-
-        User loaded = provider.loadById(1L);
-        assertNotNull(loaded);
+        User loaded = reader.loadById(1L);
+        assertNotNull(loaded, "Пользователь должен быть загружен из файла");
         assertEquals("test_user", loaded.getLogin());
+        assertEquals("Тестовый Пользователь", loaded.getFullName());
     }
 
     @Test
-    @DisplayName("Позитивный тест: CSV - обновление сущности")
-    void testCsvUpdate() throws AppException {
-        CsvDataProvider<User> provider = new CsvDataProvider<>(
+    @DisplayName("Позитивный тест: CSV - обновление с проверкой через новый экземпляр")
+    void testCsvUpdateAndVerifyFromFile() throws AppException {
+        CsvDataProvider<User> writer = new CsvDataProvider<>(
                 TEST_CSV_PATH, User.class, "login", "fullName", "email", "role", "status");
 
         User user = new User();
@@ -80,19 +65,22 @@ public class DataProviderTest {
         user.setRole(UserRole.EMPLOYEE);
         user.setStatus(UserStatus.ACTIVE);
 
-        provider.save(user);
+        writer.save(user);
 
         user.setFullName("Новое имя");
-        provider.update(user);
+        writer.update(user);
 
-        User loaded = provider.loadById(1L);
+        CsvDataProvider<User> reader = new CsvDataProvider<>(
+                TEST_CSV_PATH, User.class, "login", "fullName", "email", "role", "status");
+
+        User loaded = reader.loadById(1L);
         assertEquals("Новое имя", loaded.getFullName());
     }
 
     @Test
-    @DisplayName("Позитивный тест: CSV - удаление по ID")
-    void testCsvDeleteById() throws AppException {
-        CsvDataProvider<User> provider = new CsvDataProvider<>(
+    @DisplayName("Позитивный тест: CSV - удаление с проверкой через новый экземпляр")
+    void testCsvDeleteAndVerifyFromFile() throws AppException {
+        CsvDataProvider<User> writer = new CsvDataProvider<>(
                 TEST_CSV_PATH, User.class, "login", "fullName", "email", "role", "status");
 
         User user = new User();
@@ -102,22 +90,25 @@ public class DataProviderTest {
         user.setRole(UserRole.EMPLOYEE);
         user.setStatus(UserStatus.ACTIVE);
 
-        provider.save(user);
-        provider.deleteById(1L);
+        writer.save(user);
+        writer.deleteById(1L);
 
-        assertThrows(AppException.class, () -> provider.loadById(1L));
+        CsvDataProvider<User> reader = new CsvDataProvider<>(
+                TEST_CSV_PATH, User.class, "login", "fullName", "email", "role", "status");
+
+        assertThrows(AppException.class, () -> reader.loadById(1L));
     }
 
     @Test
-    @DisplayName("Позитивный тест: CSV - сохранение всех")
-    void testCsvSaveAll() throws AppException {
-        CsvDataProvider<User> provider = new CsvDataProvider<>(
+    @DisplayName("Позитивный тест: CSV - saveAll с проверкой через новый экземпляр")
+    void testCsvSaveAllAndVerifyFromFile() throws AppException {
+        CsvDataProvider<User> writer = new CsvDataProvider<>(
                 TEST_CSV_PATH, User.class, "login", "fullName", "email", "role", "status");
 
         List<User> users = new ArrayList<>();
-        for (int i = 1; i <= 3; i++) {
+        for (long i = 1; i <= 3; i++) {
             User user = new User();
-            user.setId((long) i);
+            user.setId(i);
             user.setLogin("user" + i);
             user.setFullName("Пользователь " + i);
             user.setRole(UserRole.EMPLOYEE);
@@ -125,9 +116,12 @@ public class DataProviderTest {
             users.add(user);
         }
 
-        provider.saveAll(users);
+        writer.saveAll(users);
 
-        List<User> loaded = provider.loadAll();
+        CsvDataProvider<User> reader = new CsvDataProvider<>(
+                TEST_CSV_PATH, User.class, "login", "fullName", "email", "role", "status");
+
+        List<User> loaded = reader.loadAll();
         assertEquals(3, loaded.size());
     }
 
@@ -141,9 +135,9 @@ public class DataProviderTest {
     }
 
     @Test
-    @DisplayName("Позитивный тест: XML - сохранение одной сущности")
-    void testXmlSave() throws AppException {
-        XmlDataProvider<User> provider = new XmlDataProvider<>(TEST_XML_PATH, User.class);
+    @DisplayName("Позитивный тест: XML - сохранение и реальная загрузка по ID из файла")
+    void testXmlSaveAndLoadFromFile() throws AppException {
+        XmlDataProvider<User> writer = new XmlDataProvider<>(TEST_XML_PATH, User.class);
 
         User user = new User();
         user.setId(1L);
@@ -152,34 +146,20 @@ public class DataProviderTest {
         user.setRole(UserRole.EMPLOYEE);
         user.setStatus(UserStatus.ACTIVE);
 
-        provider.save(user);
-
+        writer.save(user);
         assertTrue(new File(TEST_XML_PATH).exists(), "XML файл должен быть создан");
-    }
 
-    @Test
-    @DisplayName("Позитивный тест: XML - загрузка по ID")
-    void testXmlLoadById() throws AppException {
-        XmlDataProvider<User> provider = new XmlDataProvider<>(TEST_XML_PATH, User.class);
+        XmlDataProvider<User> reader = new XmlDataProvider<>(TEST_XML_PATH, User.class);
 
-        User user = new User();
-        user.setId(1L);
-        user.setLogin("test_user");
-        user.setFullName("Тестовый Пользователь");
-        user.setRole(UserRole.EMPLOYEE);
-        user.setStatus(UserStatus.ACTIVE);
-
-        provider.save(user);
-
-        User loaded = provider.loadById(1L);
+        User loaded = reader.loadById(1L);
         assertNotNull(loaded);
         assertEquals("test_user", loaded.getLogin());
     }
 
     @Test
-    @DisplayName("Позитивный тест: XML - обновление сущности")
-    void testXmlUpdate() throws AppException {
-        XmlDataProvider<User> provider = new XmlDataProvider<>(TEST_XML_PATH, User.class);
+    @DisplayName("Позитивный тест: XML - обновление с проверкой через новый экземпляр")
+    void testXmlUpdateAndVerifyFromFile() throws AppException {
+        XmlDataProvider<User> writer = new XmlDataProvider<>(TEST_XML_PATH, User.class);
 
         User user = new User();
         user.setId(1L);
@@ -188,19 +168,21 @@ public class DataProviderTest {
         user.setRole(UserRole.EMPLOYEE);
         user.setStatus(UserStatus.ACTIVE);
 
-        provider.save(user);
+        writer.save(user);
 
         user.setFullName("Новое имя");
-        provider.update(user);
+        writer.update(user);
 
-        User loaded = provider.loadById(1L);
+        XmlDataProvider<User> reader = new XmlDataProvider<>(TEST_XML_PATH, User.class);
+
+        User loaded = reader.loadById(1L);
         assertEquals("Новое имя", loaded.getFullName());
     }
 
     @Test
-    @DisplayName("Позитивный тест: XML - удаление по ID")
-    void testXmlDeleteById() throws AppException {
-        XmlDataProvider<User> provider = new XmlDataProvider<>(TEST_XML_PATH, User.class);
+    @DisplayName("Позитивный тест: XML - удаление с проверкой через новый экземпляр")
+    void testXmlDeleteAndVerifyFromFile() throws AppException {
+        XmlDataProvider<User> writer = new XmlDataProvider<>(TEST_XML_PATH, User.class);
 
         User user = new User();
         user.setId(1L);
@@ -209,21 +191,23 @@ public class DataProviderTest {
         user.setRole(UserRole.EMPLOYEE);
         user.setStatus(UserStatus.ACTIVE);
 
-        provider.save(user);
-        provider.deleteById(1L);
+        writer.save(user);
+        writer.deleteById(1L);
 
-        assertThrows(AppException.class, () -> provider.loadById(1L));
+        XmlDataProvider<User> reader = new XmlDataProvider<>(TEST_XML_PATH, User.class);
+
+        assertThrows(AppException.class, () -> reader.loadById(1L));
     }
 
     @Test
-    @DisplayName("Позитивный тест: XML - сохранение всех")
-    void testXmlSaveAll() throws AppException {
-        XmlDataProvider<User> provider = new XmlDataProvider<>(TEST_XML_PATH, User.class);
+    @DisplayName("Позитивный тест: XML - saveAll с проверкой через новый экземпляр")
+    void testXmlSaveAllAndVerifyFromFile() throws AppException {
+        XmlDataProvider<User> writer = new XmlDataProvider<>(TEST_XML_PATH, User.class);
 
         List<User> users = new ArrayList<>();
-        for (int i = 1; i <= 3; i++) {
+        for (long i = 1; i <= 3; i++) {
             User user = new User();
-            user.setId((long) i);
+            user.setId(i);
             user.setLogin("user" + i);
             user.setFullName("Пользователь " + i);
             user.setRole(UserRole.EMPLOYEE);
@@ -231,9 +215,11 @@ public class DataProviderTest {
             users.add(user);
         }
 
-        provider.saveAll(users);
+        writer.saveAll(users);
 
-        List<User> loaded = provider.loadAll();
+        XmlDataProvider<User> reader = new XmlDataProvider<>(TEST_XML_PATH, User.class);
+
+        List<User> loaded = reader.loadAll();
         assertEquals(3, loaded.size());
     }
 

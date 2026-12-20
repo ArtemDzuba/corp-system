@@ -181,14 +181,18 @@ public class XmlDataProvider<T> implements DataProvider<T> {
         }
     }
 
-    private Long getId(T entity) {
+    private Long getId(T entity) throws AppException {
         try {
             Method getIdMethod = entityClass.getMethod("getId");
             Object id = getIdMethod.invoke(entity);
-            return id instanceof Long ? (Long) id : null;
+            if (id instanceof Long) {
+                return (Long) id;
+            }
+            throw new AppException("ID сущности не является Long");
+        } catch (AppException e) {
+            throw e;
         } catch (Exception e) {
-            log.warn("XmlDataProvider: не удалось получить ID сущности");
-            return null;
+            throw new AppException("Не удалось получить ID сущности: " + e.getMessage(), e);
         }
     }
 }
