@@ -19,17 +19,12 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Универсальный XML-провайдер для сохранения сущностей в формате XML через Jackson.
- * Работает с любым типом сущности благодаря дженерикам.
- */
 public class XmlDataProvider<T> implements DataProvider<T> {
     private static final Logger log = LogManager.getLogger(XmlDataProvider.class);
 
     private final String filePath;
     private final ObjectMapper xmlMapper;
     private final Class<T> entityClass;
-    private List<T> cache;
 
     public XmlDataProvider(String filePath, Class<T> entityClass) {
         this.filePath = filePath;
@@ -39,146 +34,96 @@ public class XmlDataProvider<T> implements DataProvider<T> {
         xmlMapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
         xmlMapper.enable(SerializationFeature.INDENT_OUTPUT);
         ((XmlMapper) xmlMapper).configure(ToXmlGenerator.Feature.WRITE_XML_DECLARATION, true);
-        this.cache = new ArrayList<>();
-        log.debug("XmlDataProvider: инициализация для класса " + entityClass.getSimpleName() + " с файлом " + filePath);
+        log.debug("XmlDataProvider: инициализация для " + entityClass.getSimpleName());
     }
 
     @Override
     public void save(T entity) throws AppException {
-        try {
-            loadCacheIfNeeded();
-            cache.add(entity);
-            saveCacheToFile();
-            log.info("XmlDataProvider: сущность сохранена в " + filePath);
-        } catch (Exception e) {
-            throw new AppException("Ошибка сохранения в XML: " + e.getMessage(), e);
-        }
+        List<T> list = loadAll();
+        list.add(entity);
+        saveAll(list);
     }
 
     @Override
     public T loadById(Long id) throws AppException {
-        try {
-            loadCacheIfNeeded();
-            for (T entity : cache) {
-                Long entityId = getId(entity);
-                if (entityId != null && entityId.equals(id)) {
-                    return entity;
-                }
+        List<T> list = loadAll();
+        for (T item : list) {
+            if (getId(item).equals(id)) {
+                return item;
             }
-            throw new AppException("Сущность с ID=" + id + " не найдена в " + filePath);
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new AppException("Ошибка загрузки из XML: " + e.getMessage(), e);
         }
+        throw new AppException("Сущность с ID=" + id + " не найдена в XML");
     }
 
     @Override
     public void update(T entity) throws AppException {
-        try {
-            loadCacheIfNeeded();
-            Long entityId = getId(entity);
-            boolean updated = false;
-            for (int i = 0; i < cache.size(); i++) {
-                Long cacheId = getId(cache.get(i));
-                if (cacheId != null && cacheId.equals(entityId)) {
-                    cache.set(i, entity);
-                    updated = true;
-                    break;
-                }
+        List<T> list = loadAll();
+        Long id = getId(entity);
+        boolean found = false;
+        for (int i = 0; i < list.size(); i++) {
+            if (getId(list.get(i)).equals(id)) {
+                list.set(i, entity);
+                found = true;
+                break;
             }
-            if (!updated) {
-                throw new AppException("Сущность с ID=" + entityId + " не найдена для обновления");
-            }
-            saveCacheToFile();
-            log.info("XmlDataProvider: сущность обновлена в " + filePath);
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new AppException("Ошибка обновления в XML: " + e.getMessage(), e);
         }
+        if (!found) {
+            throw new AppException("Сущность с ID=" + id + " не найдена для обновления");
+        }
+        saveAll(list);
     }
 
     @Override
     public void deleteById(Long id) throws AppException {
-        try {
-            loadCacheIfNeeded();
-            boolean removed = false;
-            for (int i = 0; i < cache.size(); i++) {
-                Long entityId = getId(cache.get(i));
-                if (entityId != null && entityId.equals(id)) {
-                    cache.remove(i);
-                    removed = true;
-                    break;
-                }
+        List<T> list = loadAll();
+        boolean found = false;
+        for (int i = 0; i < list.size(); i++) {
+            if (getId(list.get(i)).equals(id)) {
+                list.remove(i);
+                found = true;
+                break;
             }
-            if (!removed) {
-                throw new AppException("Сущность с ID=" + id + " не найдена для удаления");
-            }
-            saveCacheToFile();
-            log.info("XmlDataProvider: сущность удалена из " + filePath);
-        } catch (AppException e) {
-            throw e;
-        } catch (Exception e) {
-            throw new AppException("Ошибка удаления из XML: " + e.getMessage(), e);
         }
+        if (!found) {
+            throw new AppException("Сущность с ID=" + id + " не найдена для удаления");
+        }
+        saveAll(list);
     }
 
     @Override
     public void saveAll(List<T> entities) throws AppException {
         try {
-            cache = new ArrayList<>(entities);
-            saveCacheToFile();
-            log.info("XmlDataProvider: сохранено " + entities.size() + " сущностей в " + filePath);
-        } catch (Exception e) {
-            throw new AppException("Ошибка сохранения в XML: " + e.getMessage(), e);
+            Path path = Paths.get(filePath);
+            Files.createDirectories(path.getParent() != null ? path.getParent() : Paths.get("."));
+            xmlMapper.writeValue(new File(filePath), entities);
+            log.debug("XmlDataProvider: сохранено " + entities.size() + " сущностей в " + filePath);
+        } catch (IOException e) {
+            throw new AppException("Ошибка записи в XML: " + e.getMessage(), e);
         }
     }
 
     @Override
     public List<T> loadAll() throws AppException {
+        Path path = Paths.get(filePath);
+        if (!Files.exists(path)) {
+            return new ArrayList<>();
+        }
         try {
-            loadCacheIfNeeded();
-            return new ArrayList<>(cache);
-        } catch (Exception e) {
-            throw new AppException("Ошибка загрузки из XML: " + e.getMessage(), e);
+            @SuppressWarnings("unchecked")
+            T[] array = (T[]) xmlMapper.readValue(new File(filePath), Array.newInstance(entityClass, 0).getClass());
+            List<T> list = new ArrayList<>();
+            for (T item : array) {
+                list.add(item);
+            }
+            return list;
+        } catch (IOException e) {
+            throw new AppException("Ошибка чтения из XML: " + e.getMessage(), e);
         }
     }
 
     @Override
     public String getFilePath() {
         return filePath;
-    }
-
-    // === Вспомогательные методы ===
-
-    private void loadCacheIfNeeded() throws AppException {
-        if (cache.isEmpty()) {
-            Path path = Paths.get(filePath);
-            if (Files.exists(path)) {
-                try {
-                    @SuppressWarnings("unchecked")
-                    T[] array = (T[]) xmlMapper.readValue(new File(filePath),
-                            Array.newInstance(entityClass, 0).getClass());
-                    for (T item : array) {
-                        cache.add(item);
-                    }
-                    log.debug("XmlDataProvider: загружено " + cache.size() + " сущностей из кэша");
-                } catch (IOException e) {
-                    throw new AppException("Ошибка загрузки из XML: " + e.getMessage(), e);
-                }
-            }
-        }
-    }
-
-    private void saveCacheToFile() throws AppException {
-        try {
-            Path path = Paths.get(filePath);
-            Files.createDirectories(path.getParent() != null ? path.getParent() : Paths.get("."));
-            xmlMapper.writeValue(new File(filePath), cache);
-        } catch (IOException e) {
-            throw new AppException("Ошибка сохранения в XML: " + e.getMessage(), e);
-        }
     }
 
     private Long getId(T entity) throws AppException {
@@ -188,7 +133,7 @@ public class XmlDataProvider<T> implements DataProvider<T> {
             if (id instanceof Long) {
                 return (Long) id;
             }
-            throw new AppException("ID сущности не является Long");
+            throw new AppException("ID сущности не является типом Long");
         } catch (AppException e) {
             throw e;
         } catch (Exception e) {

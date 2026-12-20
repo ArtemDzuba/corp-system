@@ -19,30 +19,27 @@ public class CsvDataProvider<T> implements DataProvider<T> {
     private final String filePath;
     private final Class<T> entityClass;
     private final String[] fieldNames;
-    private List<T> cache;
 
     public CsvDataProvider(String filePath, Class<T> entityClass, String... fieldNames) {
         this.filePath = filePath;
         this.entityClass = entityClass;
         this.fieldNames = fieldNames;
-        this.cache = new ArrayList<>();
         log.debug("CsvDataProvider: инициализация для " + entityClass.getSimpleName());
     }
 
     @Override
     public void save(T entity) throws AppException {
-        loadCacheIfNeeded();
-        cache.add(entity);
-        saveCacheToFile();
+        List<T> list = loadAll();
+        list.add(entity);
+        saveAll(list);
     }
 
     @Override
     public T loadById(Long id) throws AppException {
-        loadCacheIfNeeded();
-        for (T entity : cache) {
-            Long entityId = getId(entity);
-            if (entityId.equals(id)) {
-                return entity;
+        List<T> list = loadAll();
+        for (T item : list) {
+            if (getId(item).equals(id)) {
+                return item;
             }
         }
         throw new AppException("Сущность с ID=" + id + " не найдена в CSV");
@@ -50,71 +47,41 @@ public class CsvDataProvider<T> implements DataProvider<T> {
 
     @Override
     public void update(T entity) throws AppException {
-        loadCacheIfNeeded();
-        Long entityId = getId(entity);
-        for (int i = 0; i < cache.size(); i++) {
-            Long cacheId = getId(cache.get(i));
-            if (cacheId.equals(entityId)) {
-                cache.set(i, entity);
-                saveCacheToFile();
-                return;
+        List<T> list = loadAll();
+        Long id = getId(entity);
+        boolean found = false;
+        for (int i = 0; i < list.size(); i++) {
+            if (getId(list.get(i)).equals(id)) {
+                list.set(i, entity);
+                found = true;
+                break;
             }
         }
-        throw new AppException("Сущность с ID=" + entityId + " не найдена для обновления");
+        if (!found) {
+            throw new AppException("Сущность с ID=" + id + " не найдена для обновления");
+        }
+        saveAll(list);
     }
 
     @Override
     public void deleteById(Long id) throws AppException {
-        loadCacheIfNeeded();
-        for (int i = 0; i < cache.size(); i++) {
-            Long entityId = getId(cache.get(i));
-            if (entityId.equals(id)) {
-                cache.remove(i);
-                saveCacheToFile();
-                return;
+        List<T> list = loadAll();
+        boolean found = false;
+        for (int i = 0; i < list.size(); i++) {
+            if (getId(list.get(i)).equals(id)) {
+                list.remove(i);
+                found = true;
+                break;
             }
         }
-        throw new AppException("Сущность с ID=" + id + " не найдена для удаления");
+        if (!found) {
+            throw new AppException("Сущность с ID=" + id + " не найдена для удаления");
+        }
+        saveAll(list);
     }
 
     @Override
     public void saveAll(List<T> entities) throws AppException {
-        cache = new ArrayList<>(entities);
-        saveCacheToFile();
-    }
-
-    @Override
-    public List<T> loadAll() throws AppException {
-        loadCacheIfNeeded();
-        return new ArrayList<>(cache);
-    }
-
-    @Override
-    public String getFilePath() {
-        return filePath;
-    }
-
-    private void loadCacheIfNeeded() throws AppException {
-        if (cache.isEmpty()) {
-            Path path = Paths.get(filePath);
-            if (Files.exists(path)) {
-                try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-                    String header = reader.readLine(); // пропускаем заголовок
-                    String line;
-                    while ((line = reader.readLine()) != null) {
-                        if (line.trim().isEmpty()) continue;
-                        // parseEntity теперь выбросит AppException при ошибке, null не вернёт
-                        T entity = parseEntity(line);
-                        cache.add(entity);
-                    }
-                } catch (IOException e) {
-                    throw new AppException("Ошибка чтения файла CSV: " + e.getMessage(), e);
-                }
-            }
-        }
-    }
-
-    private void saveCacheToFile() throws AppException {
         try {
             Path path = Paths.get(filePath);
             Files.createDirectories(path.getParent() != null ? path.getParent() : Paths.get("."));
@@ -122,8 +89,7 @@ public class CsvDataProvider<T> implements DataProvider<T> {
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
                 writer.write("id" + SEPARATOR + String.join(SEPARATOR, fieldNames));
                 writer.newLine();
-
-                for (T entity : cache) {
+                for (T entity : entities) {
                     writer.write(formatEntity(entity));
                     writer.newLine();
                 }
@@ -133,12 +99,37 @@ public class CsvDataProvider<T> implements DataProvider<T> {
         }
     }
 
+    @Override
+    public List<T> loadAll() throws AppException {
+        Path path = Paths.get(filePath);
+        if (!Files.exists(path)) {
+            return new ArrayList<>();
+        }
+        List<T> list = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+            String header = reader.readLine(); // пропускаем заголовок
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.trim().isEmpty()) continue;
+                list.add(parseEntity(line));
+            }
+        } catch (IOException e) {
+            throw new AppException("Ошибка чтения из CSV: " + e.getMessage(), e);
+        }
+        return list;
+    }
+
+    @Override
+    public String getFilePath() {
+        return filePath;
+    }
+
     private String formatEntity(T entity) {
         StringBuilder sb = new StringBuilder();
         try {
             sb.append(getId(entity)).append(SEPARATOR);
         } catch (AppException e) {
-            sb.append("").append(SEPARATOR);
+            sb.append("ERROR").append(SEPARATOR);
         }
 
         for (int i = 0; i < fieldNames.length; i++) {
@@ -160,12 +151,11 @@ public class CsvDataProvider<T> implements DataProvider<T> {
     private T parseEntity(String line) throws AppException {
         String[] parts = line.split(SEPARATOR, -1);
         if (parts.length < fieldNames.length + 1) {
-            throw new AppException("Некорректная структура строки CSV (недостаточно полей): " + line);
+            throw new AppException("Некорректная структура строки CSV: " + line);
         }
 
         try {
             T entity = entityClass.getDeclaredConstructor().newInstance();
-
             Long id = parseLong(parts[0]);
             entityClass.getMethod("setId", Long.class).invoke(entity, id);
 
@@ -176,7 +166,6 @@ public class CsvDataProvider<T> implements DataProvider<T> {
                     try {
                         entityClass.getMethod(setterName, String.class).invoke(entity, value);
                     } catch (NoSuchMethodException e) {
-                        // Игнорируем, если сеттер принимает не String (например, Enum)
                     }
                 }
             }
@@ -195,11 +184,11 @@ public class CsvDataProvider<T> implements DataProvider<T> {
             if (id instanceof Long) {
                 return (Long) id;
             }
-            throw new AppException("ID сущности не является типом Long. Получен: " + (id != null ? id.getClass() : "null"));
+            throw new AppException("ID сущности не является типом Long");
         } catch (AppException e) {
             throw e;
         } catch (Exception e) {
-            throw new AppException("Не удалось получить ID сущности через рефлексию: " + e.getMessage(), e);
+            throw new AppException("Не удалось получить ID сущности: " + e.getMessage(), e);
         }
     }
 
