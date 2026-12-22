@@ -14,11 +14,11 @@ import java.util.List;
 
 public class RequestDaoTest {
 
-    private AbstractRequestDao requestDao;
+    private RequestDao requestDao;
 
     @BeforeEach
     void setUp() {
-        requestDao = new AbstractRequestDao() {};
+        requestDao = new RequestDao() {};
     }
 
     @Test

@@ -15,11 +15,11 @@ import java.util.List;
 
 public class UserDaoTest {
 
-    private AbstractUserDao userDao;
+    private UserDao userDao;
 
     @BeforeEach
     void setUp() {
-        userDao = new AbstractUserDao() {};
+        userDao = new UserDao() {};
     }
 
     @Test

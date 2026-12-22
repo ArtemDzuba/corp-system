@@ -30,9 +30,9 @@ public class Client {
 
         try (HistoryRepository historyRepo = new HistoryRepository()) {
 
-            AbstractUserDao userDao = new AbstractUserDao() {};
-            AbstractDocumentDao documentDao = new AbstractDocumentDao() {};
-            AbstractRequestDao requestDao = new AbstractRequestDao() {};
+            UserDao userDao = new UserDao() {};
+            DocumentDao documentDao = new DocumentDao() {};
+            RequestDao requestDao = new RequestDao() {};
 
             UserService userService = new UserService(userDao, historyRepo);
             DocumentService documentService = new DocumentService(documentDao, historyRepo);

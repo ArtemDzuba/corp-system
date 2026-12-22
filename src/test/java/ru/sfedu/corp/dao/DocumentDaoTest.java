@@ -14,13 +14,13 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.List;
 
 public class DocumentDaoTest {
-    private AbstractDocumentApprovalDao approvalDao;
-    private AbstractDocumentDao documentDao;
+    private DocumentApprovalDao approvalDao;
+    private DocumentDao documentDao;
 
     @BeforeEach
     void setUp() {
-        approvalDao = new AbstractDocumentApprovalDao() {};
-        documentDao = new AbstractDocumentDao() {};
+        approvalDao = new DocumentApprovalDao() {};
+        documentDao = new DocumentDao() {};
         documentDao.setApprovalDao(approvalDao);
     }
 

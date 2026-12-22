@@ -14,11 +14,11 @@ import java.util.List;
 
 public class TrainingEnrollmentDaoTest {
 
-    private AbstractTrainingEnrollmentDao enrollmentDao;
+    private TrainingEnrollmentDao enrollmentDao;
 
     @BeforeEach
     void setUp() {
-        enrollmentDao = new AbstractTrainingEnrollmentDao() {};
+        enrollmentDao = new TrainingEnrollmentDao() {};
     }
 
     @Test

@@ -5,7 +5,7 @@ import org.apache.logging.log4j.Logger;
 import ru.sfedu.corp.beans.Document;
 import ru.sfedu.corp.beans.HistoryContent;
 import ru.sfedu.corp.beans.HistoryStatus;
-import ru.sfedu.corp.dao.AbstractDocumentDao;
+import ru.sfedu.corp.dao.DocumentDao;
 import ru.sfedu.corp.dao.HistoryRepository;
 import ru.sfedu.corp.exception.AppException;
 import ru.sfedu.corp.util.JsonConverter;
@@ -13,10 +13,10 @@ import ru.sfedu.corp.util.JsonConverter;
 public class DocumentService {
     private static final Logger log = LogManager.getLogger(DocumentService.class);
 
-    private final AbstractDocumentDao documentDao;
+    private final DocumentDao documentDao;
     private final HistoryRepository historyRepo;
 
-    public DocumentService(AbstractDocumentDao documentDao, HistoryRepository historyRepo) {
+    public DocumentService(DocumentDao documentDao, HistoryRepository historyRepo) {
         this.documentDao = documentDao;
         this.historyRepo = historyRepo;
     }

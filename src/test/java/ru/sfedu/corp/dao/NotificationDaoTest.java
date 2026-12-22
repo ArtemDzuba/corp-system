@@ -13,11 +13,11 @@ import java.util.List;
 
 public class NotificationDaoTest {
 
-    private AbstractNotificationDao notificationDao;
+    private NotificationDao notificationDao;
 
     @BeforeEach
     void setUp() {
-        notificationDao = new AbstractNotificationDao() {};
+        notificationDao = new NotificationDao() {};
     }
 
     @Test

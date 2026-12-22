@@ -13,11 +13,11 @@ import java.util.List;
 
 public class EquipmentDaoTest {
 
-    private AbstractEquipmentDao equipmentDao;
+    private EquipmentDao equipmentDao;
 
     @BeforeEach
     void setUp() {
-        equipmentDao = new AbstractEquipmentDao() {};
+        equipmentDao = new EquipmentDao() {};
     }
 
 

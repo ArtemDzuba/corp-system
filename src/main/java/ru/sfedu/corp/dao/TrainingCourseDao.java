@@ -9,27 +9,27 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractTrainingCourseDao {
-    private static final Logger log = LogManager.getLogger(AbstractTrainingCourseDao.class);
+public class TrainingCourseDao {
+    private static final Logger log = LogManager.getLogger(TrainingCourseDao.class);
     protected List<TrainingCourse> courses = new ArrayList<>();
     private long nextId = 1;
 
     public void addTrainingCourse(TrainingCourse course) throws AppException {
         try {
-            log.debug("AbstractTrainingCourseDao.addTrainingCourse: добавление курса " + course.getTitle());
+            log.debug("TrainingCourseDao.addTrainingCourse: добавление курса " + course.getTitle());
             if (course.getId() == null) {
                 course.setId(nextId++);
             }
             courses.add(course);
-            log.info("AbstractTrainingCourseDao.addTrainingCourse: курс добавлен с ID=" + course.getId());
+            log.info("TrainingCourseDao.addTrainingCourse: курс добавлен с ID=" + course.getId());
         } catch (Exception e) {
-            log.error("AbstractTrainingCourseDao.addTrainingCourse: ошибка - " + e.getMessage());
+            log.error("TrainingCourseDao.addTrainingCourse: ошибка - " + e.getMessage());
             throw new AppException("Не удалось добавить курс", e);
         }
     }
 
     public TrainingCourse getTrainingCourseById(long id) throws AppException {
-        log.debug("AbstractTrainingCourseDao.getTrainingCourseById: поиск по ID=" + id);
+        log.debug("TrainingCourseDao.getTrainingCourseById: поиск по ID=" + id);
         for (TrainingCourse c : courses) {
             if (c.getId() != null && c.getId().equals(id)) {
                 return c;
@@ -39,12 +39,12 @@ public abstract class AbstractTrainingCourseDao {
     }
 
     public List<TrainingCourse> getAllTrainingCourses() throws AppException {
-        log.debug("AbstractTrainingCourseDao.getAllTrainingCourses: получение всех курсов");
+        log.debug("TrainingCourseDao.getAllTrainingCourses: получение всех курсов");
         return new ArrayList<>(courses);
     }
 
     public List<TrainingCourse> findCoursesByStatus(TrainingStatus status) throws AppException {
-        log.debug("AbstractTrainingCourseDao.findCoursesByStatus: поиск курсов со статусом " + status);
+        log.debug("TrainingCourseDao.findCoursesByStatus: поиск курсов со статусом " + status);
         List<TrainingCourse> result = new ArrayList<>();
         for (TrainingCourse c : courses) {
             if (c.getStatus() == status) {
@@ -55,11 +55,11 @@ public abstract class AbstractTrainingCourseDao {
     }
 
     public void updateTrainingCourse(TrainingCourse course) throws AppException {
-        log.debug("AbstractTrainingCourseDao.updateTrainingCourse: обновление курса ID=" + course.getId());
+        log.debug("TrainingCourseDao.updateTrainingCourse: обновление курса ID=" + course.getId());
         for (int i = 0; i < courses.size(); i++) {
             if (courses.get(i).getId() != null && courses.get(i).getId().equals(course.getId())) {
                 courses.set(i, course);
-                log.info("AbstractTrainingCourseDao.updateTrainingCourse: курс обновлен");
+                log.info("TrainingCourseDao.updateTrainingCourse: курс обновлен");
                 return;
             }
         }
@@ -67,11 +67,11 @@ public abstract class AbstractTrainingCourseDao {
     }
 
     public void deleteTrainingCourse(long id) throws AppException {
-        log.debug("AbstractTrainingCourseDao.deleteTrainingCourse: удаление курса ID=" + id);
+        log.debug("TrainingCourseDao.deleteTrainingCourse: удаление курса ID=" + id);
         for (int i = 0; i < courses.size(); i++) {
             if (courses.get(i).getId() != null && courses.get(i).getId().equals(id)) {
                 courses.remove(i);
-                log.info("AbstractTrainingCourseDao.deleteTrainingCourse: курс удален");
+                log.info("TrainingCourseDao.deleteTrainingCourse: курс удален");
                 return;
             }
         }

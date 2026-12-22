@@ -16,12 +16,12 @@ import java.nio.file.Paths;
 public class DaoStorageTest {
 
     private static final String TEST_XML_PATH = "data/test_dao_users.xml";
-    private AbstractUserDao userDao;
+    private UserDao userDao;
 
     @BeforeEach
     void setUp() throws Exception {
         Files.deleteIfExists(Paths.get(TEST_XML_PATH));
-        userDao = new AbstractUserDao() {};
+        userDao = new UserDao() {};
     }
 
     @Test
@@ -57,7 +57,7 @@ public class DaoStorageTest {
         userDao.saveToStorage();
 
         // Создаём новый DAO и загружаем из хранилища
-        AbstractUserDao newUserDao = new AbstractUserDao() {};
+        UserDao newUserDao = new UserDao() {};
         newUserDao.setDataProvider(provider);
         newUserDao.loadFromStorage();
 

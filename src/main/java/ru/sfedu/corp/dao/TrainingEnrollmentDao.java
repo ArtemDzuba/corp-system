@@ -9,27 +9,27 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractTrainingEnrollmentDao {
-    private static final Logger log = LogManager.getLogger(AbstractTrainingEnrollmentDao.class);
+public class TrainingEnrollmentDao {
+    private static final Logger log = LogManager.getLogger(TrainingEnrollmentDao.class);
     protected List<TrainingEnrollment> enrollments = new ArrayList<>();
     private long nextId = 1;
 
     public void addTrainingEnrollment(TrainingEnrollment enrollment) throws AppException {
         try {
-            log.debug("AbstractTrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс");
+            log.debug("TrainingEnrollmentDao.addTrainingEnrollment: добавление записи на курс");
             if (enrollment.getId() == null) {
                 enrollment.setId(nextId++);
             }
             enrollments.add(enrollment);
-            log.info("AbstractTrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=" + enrollment.getId());
+            log.info("TrainingEnrollmentDao.addTrainingEnrollment: запись добавлена с ID=" + enrollment.getId());
         } catch (Exception e) {
-            log.error("AbstractTrainingEnrollmentDao.addTrainingEnrollment: ошибка - " + e.getMessage());
+            log.error("TrainingEnrollmentDao.addTrainingEnrollment: ошибка - " + e.getMessage());
             throw new AppException("Не удалось добавить запись на курс", e);
         }
     }
 
     public TrainingEnrollment getTrainingEnrollmentById(long id) throws AppException {
-        log.debug("AbstractTrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=" + id);
+        log.debug("TrainingEnrollmentDao.getTrainingEnrollmentById: поиск по ID=" + id);
         for (TrainingEnrollment e : enrollments) {
             if (e.getId() != null && e.getId().equals(id)) {
                 return e;
@@ -39,12 +39,12 @@ public abstract class AbstractTrainingEnrollmentDao {
     }
 
     public List<TrainingEnrollment> getAllTrainingEnrollments() throws AppException {
-        log.debug("AbstractTrainingEnrollmentDao.getAllTrainingEnrollments: получение всех записей");
+        log.debug("TrainingEnrollmentDao.getAllTrainingEnrollments: получение всех записей");
         return new ArrayList<>(enrollments);
     }
 
     public List<TrainingEnrollment> findEnrollmentsByStatus(EnrollmentStatus status) throws AppException {
-        log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByStatus: поиск записей со статусом " + status);
+        log.debug("TrainingEnrollmentDao.findEnrollmentsByStatus: поиск записей со статусом " + status);
         List<TrainingEnrollment> result = new ArrayList<>();
         for (TrainingEnrollment e : enrollments) {
             if (e.getStatus() == status) {
@@ -55,7 +55,7 @@ public abstract class AbstractTrainingEnrollmentDao {
     }
 
     public List<TrainingEnrollment> findEnrollmentsByUser(long userId) throws AppException {
-        log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByUser: поиск записей пользователя ID=" + userId);
+        log.debug("TrainingEnrollmentDao.findEnrollmentsByUser: поиск записей пользователя ID=" + userId);
         List<TrainingEnrollment> result = new ArrayList<>();
         for (TrainingEnrollment e : enrollments) {
             if (e.getUserId() != null && e.getUserId().equals(userId)) {
@@ -66,7 +66,7 @@ public abstract class AbstractTrainingEnrollmentDao {
     }
 
     public List<TrainingEnrollment> findEnrollmentsByCourse(long courseId) throws AppException {
-        log.debug("AbstractTrainingEnrollmentDao.findEnrollmentsByCourse: поиск записей курса ID=" + courseId);
+        log.debug("TrainingEnrollmentDao.findEnrollmentsByCourse: поиск записей курса ID=" + courseId);
         List<TrainingEnrollment> result = new ArrayList<>();
         for (TrainingEnrollment e : enrollments) {
             if (e.getCourseId() != null && e.getCourseId().equals(courseId)) {
@@ -77,11 +77,11 @@ public abstract class AbstractTrainingEnrollmentDao {
     }
 
     public void updateTrainingEnrollment(TrainingEnrollment enrollment) throws AppException {
-        log.debug("AbstractTrainingEnrollmentDao.updateTrainingEnrollment: обновление записи ID=" + enrollment.getId());
+        log.debug("TrainingEnrollmentDao.updateTrainingEnrollment: обновление записи ID=" + enrollment.getId());
         for (int i = 0; i < enrollments.size(); i++) {
             if (enrollments.get(i).getId() != null && enrollments.get(i).getId().equals(enrollment.getId())) {
                 enrollments.set(i, enrollment);
-                log.info("AbstractTrainingEnrollmentDao.updateTrainingEnrollment: запись обновлена");
+                log.info("TrainingEnrollmentDao.updateTrainingEnrollment: запись обновлена");
                 return;
             }
         }
@@ -89,11 +89,11 @@ public abstract class AbstractTrainingEnrollmentDao {
     }
 
     public void deleteTrainingEnrollment(long id) throws AppException {
-        log.debug("AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: удаление записи ID=" + id);
+        log.debug("TrainingEnrollmentDao.deleteTrainingEnrollment: удаление записи ID=" + id);
         for (int i = 0; i < enrollments.size(); i++) {
             if (enrollments.get(i).getId() != null && enrollments.get(i).getId().equals(id)) {
                 enrollments.remove(i);
-                log.info("AbstractTrainingEnrollmentDao.deleteTrainingEnrollment: запись удалена");
+                log.info("TrainingEnrollmentDao.deleteTrainingEnrollment: запись удалена");
                 return;
             }
         }

@@ -15,11 +15,11 @@ import java.util.List;
 
 public class EquipmentRequestDaoTest {
 
-    private AbstractEquipmentRequestDao requestDao;
+    private EquipmentRequestDao requestDao;
 
     @BeforeEach
     void setUp() {
-        requestDao = new AbstractEquipmentRequestDao() {};
+        requestDao = new EquipmentRequestDao() {};
     }
 
     @Test

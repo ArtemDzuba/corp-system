@@ -10,36 +10,36 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractDocumentDao {
-    private static final Logger log = LogManager.getLogger(AbstractDocumentDao.class);
+public class DocumentDao {
+    private static final Logger log = LogManager.getLogger(DocumentDao.class);
     protected List<Document> documents = new ArrayList<>();
-    private AbstractDocumentApprovalDao approvalDao;
+    private DocumentApprovalDao approvalDao;
 
-    public void setApprovalDao(AbstractDocumentApprovalDao approvalDao) {
+    public void setApprovalDao(DocumentApprovalDao approvalDao) {
         this.approvalDao = approvalDao;
     }
 
-    public AbstractDocumentApprovalDao getApprovalDao() {
+    public DocumentApprovalDao getApprovalDao() {
         return this.approvalDao;
     }
     private long nextId = 1;
 
     public void addDocument(Document doc) throws AppException {
         try {
-            log.debug("AbstractDocumentDao.addDocument: добавление документа " + doc.getTitle());
+            log.debug("DocumentDao.addDocument: добавление документа " + doc.getTitle());
             if (doc.getId() == null) {
                 doc.setId(nextId++);
             }
             documents.add(doc);
-            log.info("AbstractDocumentDao.addDocument: документ добавлен с ID=" + doc.getId());
+            log.info("DocumentDao.addDocument: документ добавлен с ID=" + doc.getId());
         } catch (Exception e) {
-            log.error("AbstractDocumentDao.addDocument: ошибка - " + e.getMessage());
+            log.error("DocumentDao.addDocument: ошибка - " + e.getMessage());
             throw new AppException("Не удалось добавить документ", e);
         }
     }
 
     public Document getDocumentById(long id) throws AppException {
-        log.debug("AbstractDocumentDao.getDocumentById: поиск по ID=" + id);
+        log.debug("DocumentDao.getDocumentById: поиск по ID=" + id);
         for (Document d : documents) {
             if (d.getId() != null && d.getId().equals(id)) {
                 return d;
@@ -49,12 +49,12 @@ public abstract class AbstractDocumentDao {
     }
 
     public List<Document> getAllDocuments() throws AppException {
-        log.debug("AbstractDocumentDao.getAllDocuments: получение всех документов");
+        log.debug("DocumentDao.getAllDocuments: получение всех документов");
         return new ArrayList<>(documents);
     }
 
     public List<Document> findDocumentsByStatus(DocumentStatus status) throws AppException {
-        log.debug("AbstractDocumentDao.findDocumentsByStatus: поиск по статусу " + status);
+        log.debug("DocumentDao.findDocumentsByStatus: поиск по статусу " + status);
         List<Document> result = new ArrayList<>();
         for (Document d : documents) {
             if (d.getStatus() == status) {
@@ -65,7 +65,7 @@ public abstract class AbstractDocumentDao {
     }
 
     public List<Document> findDocumentsByOwner(long ownerId) throws AppException {
-        log.debug("AbstractDocumentDao.findDocumentsByOwner: поиск документов владельца ID=" + ownerId);
+        log.debug("DocumentDao.findDocumentsByOwner: поиск документов владельца ID=" + ownerId);
         List<Document> result = new ArrayList<>();
         for (Document d : documents) {
             if (d.getOwnerId() != null && d.getOwnerId().equals(ownerId)) {
@@ -76,7 +76,7 @@ public abstract class AbstractDocumentDao {
     }
 
     public List<Document> findDocumentsByCreator(long createdById) throws AppException {
-        log.debug("AbstractDocumentDao.findDocumentsByCreator: поиск документов создателя ID=" + createdById);
+        log.debug("DocumentDao.findDocumentsByCreator: поиск документов создателя ID=" + createdById);
         List<Document> result = new ArrayList<>();
         for (Document d : documents) {
             if (d.getCreatedById() != null && d.getCreatedById().equals(createdById)) {
@@ -87,11 +87,11 @@ public abstract class AbstractDocumentDao {
     }
 
     public void updateDocument(Document doc) throws AppException {
-        log.debug("AbstractDocumentDao.updateDocument: обновление документа ID=" + doc.getId());
+        log.debug("DocumentDao.updateDocument: обновление документа ID=" + doc.getId());
         for (int i = 0; i < documents.size(); i++) {
             if (documents.get(i).getId() != null && documents.get(i).getId().equals(doc.getId())) {
                 documents.set(i, doc);
-                log.info("AbstractDocumentDao.updateDocument: документ обновлен");
+                log.info("DocumentDao.updateDocument: документ обновлен");
                 return;
             }
         }
@@ -99,7 +99,7 @@ public abstract class AbstractDocumentDao {
     }
 
     public void deleteDocument(long id) throws AppException {
-        log.debug("AbstractDocumentDao.deleteDocument: удаление документа ID=" + id + " и каскадное удаление этапов согласования");
+        log.debug("DocumentDao.deleteDocument: удаление документа ID=" + id + " и каскадное удаление этапов согласования");
 
         // 1. Находим документ
         Document documentToDelete = null;
@@ -126,24 +126,24 @@ public abstract class AbstractDocumentDao {
             for (long approvalId : approvalsToDelete) {
                 approvalDao.deleteDocumentApproval(approvalId);
             }
-            log.info("AbstractDocumentDao.deleteDocument: удалено " + approvalsToDelete.size() + " этапов согласования");
+            log.info("DocumentDao.deleteDocument: удалено " + approvalsToDelete.size() + " этапов согласования");
         }
 
         documents.remove(documentToDelete);
-        log.info("AbstractDocumentDao.deleteDocument: документ ID=" + id + " успешно удален");
+        log.info("DocumentDao.deleteDocument: документ ID=" + id + " успешно удален");
     }
 
     private DataProvider<Document> dataProvider;
 
     public void setDataProvider(DataProvider<Document> provider) {
         this.dataProvider = provider;
-        log.info("AbstractDocumentDao: установлен провайдер данных");
+        log.info("DocumentDao: установлен провайдер данных");
     }
 
     public void saveToStorage() throws AppException {
         if (dataProvider == null) throw new AppException("Провайдер данных не установлен");
         dataProvider.saveAll(this.documents);
-        log.info("AbstractDocumentDao: документы сохранены в хранилище");
+        log.info("DocumentDao: документы сохранены в хранилище");
     }
 
     public void loadFromStorage() throws AppException {
@@ -159,7 +159,7 @@ public abstract class AbstractDocumentDao {
             }
             this.nextId = maxId + 1;
         }
-        log.info("AbstractDocumentDao: загружено " + loaded.size() + " документов");
+        log.info("DocumentDao: загружено " + loaded.size() + " документов");
     }
 
     public Document loadFromStorageById(long id) throws AppException {

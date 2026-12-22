@@ -8,9 +8,9 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractUserDao {
+public class UserDao {
 
-    private static final Logger log = LogManager.getLogger(AbstractUserDao.class);
+    private static final Logger log = LogManager.getLogger(UserDao.class);
     private DataProvider<User> dataProvider;
 
     protected List<User> users = new ArrayList<>();
@@ -18,20 +18,20 @@ public abstract class AbstractUserDao {
 
     public void addUser(User user) throws AppException {
         try {
-            log.debug("AbstractUserDao.addUser: добавление пользователя login=" + user.getLogin());
+            log.debug("UserDao.addUser: добавление пользователя login=" + user.getLogin());
             if (user.getId() == null) {
                 user.setId(nextId++);
             }
             users.add(user);
-            log.info("AbstractUserDao.addUser: пользователь добавлен с ID=" + user.getId());
+            log.info("UserDao.addUser: пользователь добавлен с ID=" + user.getId());
         } catch (Exception e) {
-            log.error("AbstractUserDao.addUser: ошибка - " + e.getMessage());
+            log.error("UserDao.addUser: ошибка - " + e.getMessage());
             throw new AppException("Не удалось добавить пользователя", e);
         }
     }
 
     public User getUserById(long id) throws AppException {
-        log.debug("AbstractUserDao.getUserById: поиск по ID=" + id);
+        log.debug("UserDao.getUserById: поиск по ID=" + id);
         for (User u : users) {
             if (u.getId() != null && u.getId().equals(id)) {
                 return u;
@@ -41,12 +41,12 @@ public abstract class AbstractUserDao {
     }
 
     public List<User> getAllUsers() throws AppException {
-        log.debug("AbstractUserDao.getAllUsers: получение всех пользователей");
+        log.debug("UserDao.getAllUsers: получение всех пользователей");
         return new ArrayList<>(users);
     }
 
     public User findUserByLogin(String login) throws AppException {
-        log.debug("AbstractUserDao.findUserByLogin: поиск login=" + login);
+        log.debug("UserDao.findUserByLogin: поиск login=" + login);
         for (User u : users) {
             if (u.getLogin() != null && u.getLogin().equals(login)) {
                 return u;
@@ -56,7 +56,7 @@ public abstract class AbstractUserDao {
     }
 
     public List<User> findUserByFullName(String fullName) throws AppException {
-        log.debug("AbstractUserDao.findUserByFullName: поиск по ФИО=" + fullName);
+        log.debug("UserDao.findUserByFullName: поиск по ФИО=" + fullName);
         List<User> result = new ArrayList<>();
         for (User u : users) {
             if (u.getFullName() != null && u.getFullName().contains(fullName)) {
@@ -67,7 +67,7 @@ public abstract class AbstractUserDao {
     }
 
     public List<User> findUsersByDepartment(long departmentId) throws AppException {
-        log.debug("AbstractUserDao.findUsersByDepartment: поиск пользователей отдела ID=" + departmentId);
+        log.debug("UserDao.findUsersByDepartment: поиск пользователей отдела ID=" + departmentId);
         List<User> result = new ArrayList<>();
         for (User u : users) {
             if (u.getDepartmentId() != null && u.getDepartmentId().equals(departmentId)) {
@@ -78,11 +78,11 @@ public abstract class AbstractUserDao {
     }
 
     public void updateUser(User user) throws AppException {
-        log.debug("AbstractUserDao.updateUser: обновление пользователя ID=" + user.getId());
+        log.debug("UserDao.updateUser: обновление пользователя ID=" + user.getId());
         for (int i = 0; i < users.size(); i++) {
             if (users.get(i).getId() != null && users.get(i).getId().equals(user.getId())) {
                 users.set(i, user);
-                log.info("AbstractUserDao.updateUser: пользователь обновлен");
+                log.info("UserDao.updateUser: пользователь обновлен");
                 return;
             }
         }
@@ -90,11 +90,11 @@ public abstract class AbstractUserDao {
     }
 
     public void deleteUser(long id) throws AppException {
-        log.debug("AbstractUserDao.deleteUser: удаление пользователя ID=" + id);
+        log.debug("UserDao.deleteUser: удаление пользователя ID=" + id);
         for (int i = 0; i < users.size(); i++) {
             if (users.get(i).getId() != null && users.get(i).getId().equals(id)) {
                 users.remove(i);
-                log.info("AbstractUserDao.deleteUser: пользователь удален");
+                log.info("UserDao.deleteUser: пользователь удален");
                 return;
             }
         }
@@ -103,7 +103,7 @@ public abstract class AbstractUserDao {
 
     public void setDataProvider(DataProvider<User> provider) {
         this.dataProvider = provider;
-        log.info("AbstractUserDao: установлен провайдер данных " + provider.getClass().getSimpleName());
+        log.info("UserDao: установлен провайдер данных " + provider.getClass().getSimpleName());
     }
 
     public DataProvider<User> getDataProvider() {
@@ -135,7 +135,7 @@ public abstract class AbstractUserDao {
             this.nextId = maxId + 1;
         }
 
-        log.info("AbstractUserDao: загружено из хранилища " + loaded.size() + " пользователей");
+        log.info("UserDao: загружено из хранилища " + loaded.size() + " пользователей");
     }
 
     public User loadFromStorageById(long id) throws AppException {

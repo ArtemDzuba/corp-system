@@ -14,11 +14,11 @@ import java.util.List;
 
 public class DocumentApprovalDaoTest {
 
-    private AbstractDocumentApprovalDao approvalDao;
+    private DocumentApprovalDao approvalDao;
 
     @BeforeEach
     void setUp() {
-        approvalDao = new AbstractDocumentApprovalDao() {};
+        approvalDao = new DocumentApprovalDao() {};
     }
 
     @Test

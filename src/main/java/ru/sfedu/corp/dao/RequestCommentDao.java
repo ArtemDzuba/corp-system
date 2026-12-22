@@ -8,27 +8,27 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractRequestCommentDao {
-    private static final Logger log = LogManager.getLogger(AbstractRequestCommentDao.class);
+public class RequestCommentDao {
+    private static final Logger log = LogManager.getLogger(RequestCommentDao.class);
     protected List<RequestComment> comments = new ArrayList<>();
     private long nextId = 1;
 
     public void addRequestComment(RequestComment comment) throws AppException {
         try {
-            log.debug("AbstractRequestCommentDao.addRequestComment: добавление комментария");
+            log.debug("RequestCommentDao.addRequestComment: добавление комментария");
             if (comment.getId() == null) {
                 comment.setId(nextId++);
             }
             comments.add(comment);
-            log.info("AbstractRequestCommentDao.addRequestComment: комментарий добавлен с ID=" + comment.getId());
+            log.info("RequestCommentDao.addRequestComment: комментарий добавлен с ID=" + comment.getId());
         } catch (Exception e) {
-            log.error("AbstractRequestCommentDao.addRequestComment: ошибка - " + e.getMessage());
+            log.error("RequestCommentDao.addRequestComment: ошибка - " + e.getMessage());
             throw new AppException("Не удалось добавить комментарий", e);
         }
     }
 
     public RequestComment getRequestCommentById(long id) throws AppException {
-        log.debug("AbstractRequestCommentDao.getRequestCommentById: поиск по ID=" + id);
+        log.debug("RequestCommentDao.getRequestCommentById: поиск по ID=" + id);
         for (RequestComment c : comments) {
             if (c.getId() != null && c.getId().equals(id)) {
                 return c;
@@ -38,12 +38,12 @@ public abstract class AbstractRequestCommentDao {
     }
 
     public List<RequestComment> getAllRequestComments() throws AppException {
-        log.debug("AbstractRequestCommentDao.getAllRequestComments: получение всех комментариев");
+        log.debug("RequestCommentDao.getAllRequestComments: получение всех комментариев");
         return new ArrayList<>(comments);
     }
 
     public List<RequestComment> findCommentsByRequest(long requestId) throws AppException {
-        log.debug("AbstractRequestCommentDao.findCommentsByRequest: поиск комментариев заявки ID=" + requestId);
+        log.debug("RequestCommentDao.findCommentsByRequest: поиск комментариев заявки ID=" + requestId);
         List<RequestComment> result = new ArrayList<>();
         for (RequestComment c : comments) {
             if (c.getRequestId() != null && c.getRequestId().equals(requestId)) {
@@ -54,7 +54,7 @@ public abstract class AbstractRequestCommentDao {
     }
 
     public List<RequestComment> findCommentsByAuthor(long authorId) throws AppException {
-        log.debug("AbstractRequestCommentDao.findCommentsByAuthor: поиск комментариев автора ID=" + authorId);
+        log.debug("RequestCommentDao.findCommentsByAuthor: поиск комментариев автора ID=" + authorId);
         List<RequestComment> result = new ArrayList<>();
         for (RequestComment c : comments) {
             if (c.getAuthorId() != null && c.getAuthorId().equals(authorId)) {
@@ -65,11 +65,11 @@ public abstract class AbstractRequestCommentDao {
     }
 
     public void updateRequestComment(RequestComment comment) throws AppException {
-        log.debug("AbstractRequestCommentDao.updateRequestComment: обновление комментария ID=" + comment.getId());
+        log.debug("RequestCommentDao.updateRequestComment: обновление комментария ID=" + comment.getId());
         for (int i = 0; i < comments.size(); i++) {
             if (comments.get(i).getId() != null && comments.get(i).getId().equals(comment.getId())) {
                 comments.set(i, comment);
-                log.info("AbstractRequestCommentDao.updateRequestComment: комментарий обновлен");
+                log.info("RequestCommentDao.updateRequestComment: комментарий обновлен");
                 return;
             }
         }
@@ -77,11 +77,11 @@ public abstract class AbstractRequestCommentDao {
     }
 
     public void deleteRequestComment(long id) throws AppException {
-        log.debug("AbstractRequestCommentDao.deleteRequestComment: удаление комментария ID=" + id);
+        log.debug("RequestCommentDao.deleteRequestComment: удаление комментария ID=" + id);
         for (int i = 0; i < comments.size(); i++) {
             if (comments.get(i).getId() != null && comments.get(i).getId().equals(id)) {
                 comments.remove(i);
-                log.info("AbstractRequestCommentDao.deleteRequestComment: комментарий удален");
+                log.info("RequestCommentDao.deleteRequestComment: комментарий удален");
                 return;
             }
         }

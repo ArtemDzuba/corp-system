@@ -9,27 +9,27 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractEquipmentRequestDao {
-    private static final Logger log = LogManager.getLogger(AbstractEquipmentRequestDao.class);
+public class EquipmentRequestDao {
+    private static final Logger log = LogManager.getLogger(EquipmentRequestDao.class);
     protected List<EquipmentRequest> requests = new ArrayList<>();
     private long nextId = 1;
 
     public void addEquipmentRequest(EquipmentRequest request) throws AppException {
         try {
-            log.debug("AbstractEquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование");
+            log.debug("EquipmentRequestDao.addEquipmentRequest: добавление заявки на оборудование");
             if (request.getId() == null) {
                 request.setId(nextId++);
             }
             requests.add(request);
-            log.info("AbstractEquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=" + request.getId());
+            log.info("EquipmentRequestDao.addEquipmentRequest: заявка добавлена с ID=" + request.getId());
         } catch (Exception e) {
-            log.error("AbstractEquipmentRequestDao.addEquipmentRequest: ошибка - " + e.getMessage());
+            log.error("EquipmentRequestDao.addEquipmentRequest: ошибка - " + e.getMessage());
             throw new AppException("Не удалось добавить заявку на оборудование", e);
         }
     }
 
     public EquipmentRequest getEquipmentRequestById(long id) throws AppException {
-        log.debug("AbstractEquipmentRequestDao.getEquipmentRequestById: поиск по ID=" + id);
+        log.debug("EquipmentRequestDao.getEquipmentRequestById: поиск по ID=" + id);
         for (EquipmentRequest r : requests) {
             if (r.getId() != null && r.getId().equals(id)) {
                 return r;
@@ -39,12 +39,12 @@ public abstract class AbstractEquipmentRequestDao {
     }
 
     public List<EquipmentRequest> getAllEquipmentRequests() throws AppException {
-        log.debug("AbstractEquipmentRequestDao.getAllEquipmentRequests: получение всех заявок");
+        log.debug("EquipmentRequestDao.getAllEquipmentRequests: получение всех заявок");
         return new ArrayList<>(requests);
     }
 
     public List<EquipmentRequest> findEquipmentRequestsByStatus(EquipmentRequestStatus status) throws AppException {
-        log.debug("AbstractEquipmentRequestDao.findEquipmentRequestsByStatus: поиск заявок со статусом " + status);
+        log.debug("EquipmentRequestDao.findEquipmentRequestsByStatus: поиск заявок со статусом " + status);
         List<EquipmentRequest> result = new ArrayList<>();
         for (EquipmentRequest r : requests) {
             if (r.getStatus() == status) {
@@ -55,7 +55,7 @@ public abstract class AbstractEquipmentRequestDao {
     }
 
     public List<EquipmentRequest> findRequestsByEquipment(long equipmentId) throws AppException {
-        log.debug("AbstractEquipmentRequestDao.findRequestsByEquipment: поиск заявок оборудования ID=" + equipmentId);
+        log.debug("EquipmentRequestDao.findRequestsByEquipment: поиск заявок оборудования ID=" + equipmentId);
         List<EquipmentRequest> result = new ArrayList<>();
         for (EquipmentRequest r : requests) {
             if (r.getEquipmentId() != null && r.getEquipmentId().equals(equipmentId)) {
@@ -66,7 +66,7 @@ public abstract class AbstractEquipmentRequestDao {
     }
 
     public List<EquipmentRequest> findRequestsByAuthor(long authorId) throws AppException {
-        log.debug("AbstractEquipmentRequestDao.findRequestsByAuthor: поиск заявок автора ID=" + authorId);
+        log.debug("EquipmentRequestDao.findRequestsByAuthor: поиск заявок автора ID=" + authorId);
         List<EquipmentRequest> result = new ArrayList<>();
         for (EquipmentRequest r : requests) {
             if (r.getAuthorId() != null && r.getAuthorId().equals(authorId)) {
@@ -77,11 +77,11 @@ public abstract class AbstractEquipmentRequestDao {
     }
 
     public void updateEquipmentRequest(EquipmentRequest request) throws AppException {
-        log.debug("AbstractEquipmentRequestDao.updateEquipmentRequest: обновление заявки ID=" + request.getId());
+        log.debug("EquipmentRequestDao.updateEquipmentRequest: обновление заявки ID=" + request.getId());
         for (int i = 0; i < requests.size(); i++) {
             if (requests.get(i).getId() != null && requests.get(i).getId().equals(request.getId())) {
                 requests.set(i, request);
-                log.info("AbstractEquipmentRequestDao.updateEquipmentRequest: заявка обновлена");
+                log.info("EquipmentRequestDao.updateEquipmentRequest: заявка обновлена");
                 return;
             }
         }
@@ -89,11 +89,11 @@ public abstract class AbstractEquipmentRequestDao {
     }
 
     public void deleteEquipmentRequest(long id) throws AppException {
-        log.debug("AbstractEquipmentRequestDao.deleteEquipmentRequest: удаление заявки ID=" + id);
+        log.debug("EquipmentRequestDao.deleteEquipmentRequest: удаление заявки ID=" + id);
         for (int i = 0; i < requests.size(); i++) {
             if (requests.get(i).getId() != null && requests.get(i).getId().equals(id)) {
                 requests.remove(i);
-                log.info("AbstractEquipmentRequestDao.deleteEquipmentRequest: заявка удалена");
+                log.info("EquipmentRequestDao.deleteEquipmentRequest: заявка удалена");
                 return;
             }
         }

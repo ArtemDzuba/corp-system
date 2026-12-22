@@ -13,11 +13,11 @@ import java.util.List;
 
 public class RequestCommentDaoTest {
 
-    private AbstractRequestCommentDao commentDao;
+    private RequestCommentDao commentDao;
 
     @BeforeEach
     void setUp() {
-        commentDao = new AbstractRequestCommentDao() {};
+        commentDao = new RequestCommentDao() {};
     }
 
     @Test

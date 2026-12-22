@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import ru.sfedu.corp.beans.User;
 import ru.sfedu.corp.beans.UserRole;
 import ru.sfedu.corp.beans.UserStatus;
-import ru.sfedu.corp.dao.AbstractUserDao;
+import ru.sfedu.corp.dao.UserDao;
 import ru.sfedu.corp.dao.HistoryRepository;
 import ru.sfedu.corp.exception.AppException;
 
@@ -18,12 +18,12 @@ import java.time.LocalDateTime;
 public class UserServiceTest {
 
     private UserService userService;
-    private AbstractUserDao userDao;
+    private UserDao userDao;
     private HistoryRepository historyRepo;
 
     @BeforeEach
     void setUp() throws AppException {
-        userDao = new AbstractUserDao() {};
+        userDao = new UserDao() {};
         historyRepo = new HistoryRepository();
         userService = new UserService(userDao, historyRepo);
     }

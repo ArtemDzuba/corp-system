@@ -12,11 +12,11 @@ import java.util.List;
 
 public class DepartmentDaoTest {
 
-    private AbstractDepartmentDao departmentDao;
+    private DepartmentDao departmentDao;
 
     @BeforeEach
     void setUp() {
-        departmentDao = new AbstractDepartmentDao() {};
+        departmentDao = new DepartmentDao() {};
     }
 
     @Test

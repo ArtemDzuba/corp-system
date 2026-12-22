@@ -8,27 +8,27 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractEquipmentDao {
-    private static final Logger log = LogManager.getLogger(AbstractEquipmentDao.class);
+public class EquipmentDao {
+    private static final Logger log = LogManager.getLogger(EquipmentDao.class);
     protected List<Equipment> equipmentList = new ArrayList<>();
     private long nextId = 1;
 
     public void addEquipment(Equipment eq) throws AppException {
         try {
-            log.debug("AbstractEquipmentDao.addEquipment: добавление оборудования " + eq.getInventoryNumber());
+            log.debug("EquipmentDao.addEquipment: добавление оборудования " + eq.getInventoryNumber());
             if (eq.getId() == null) {
                 eq.setId(nextId++);
             }
             equipmentList.add(eq);
-            log.info("AbstractEquipmentDao.addEquipment: оборудование добавлено с ID=" + eq.getId());
+            log.info("EquipmentDao.addEquipment: оборудование добавлено с ID=" + eq.getId());
         } catch (Exception e) {
-            log.error("AbstractEquipmentDao.addEquipment: ошибка - " + e.getMessage());
+            log.error("EquipmentDao.addEquipment: ошибка - " + e.getMessage());
             throw new AppException("Не удалось добавить оборудование", e);
         }
     }
 
     public Equipment getEquipmentById(long id) throws AppException {
-        log.debug("AbstractEquipmentDao.getEquipmentById: поиск по ID=" + id);
+        log.debug("EquipmentDao.getEquipmentById: поиск по ID=" + id);
         for (Equipment e : equipmentList) {
             if (e.getId() != null && e.getId().equals(id)) {
                 return e;
@@ -38,12 +38,12 @@ public abstract class AbstractEquipmentDao {
     }
 
     public List<Equipment> getAllEquipment() throws AppException {
-        log.debug("AbstractEquipmentDao.getAllEquipment: получение всего оборудования");
+        log.debug("EquipmentDao.getAllEquipment: получение всего оборудования");
         return new ArrayList<>(equipmentList);
     }
 
     public Equipment findEquipmentByInventoryNumber(String number) throws AppException {
-        log.debug("AbstractEquipmentDao.findEquipmentByInventoryNumber: поиск по инв. номеру " + number);
+        log.debug("EquipmentDao.findEquipmentByInventoryNumber: поиск по инв. номеру " + number);
         for (Equipment e : equipmentList) {
             if (e.getInventoryNumber() != null && e.getInventoryNumber().equals(number)) {
                 return e;
@@ -53,7 +53,7 @@ public abstract class AbstractEquipmentDao {
     }
 
     public List<Equipment> findEquipmentByAssignee(long assignedToId) throws AppException {
-        log.debug("AbstractEquipmentDao.findEquipmentByAssignee: поиск оборудования пользователя ID=" + assignedToId);
+        log.debug("EquipmentDao.findEquipmentByAssignee: поиск оборудования пользователя ID=" + assignedToId);
         List<Equipment> result = new ArrayList<>();
         for (Equipment e : equipmentList) {
             if (e.getAssignedToId() != null && e.getAssignedToId().equals(assignedToId)) {
@@ -64,11 +64,11 @@ public abstract class AbstractEquipmentDao {
     }
 
     public void updateEquipment(Equipment eq) throws AppException {
-        log.debug("AbstractEquipmentDao.updateEquipment: обновление оборудования ID=" + eq.getId());
+        log.debug("EquipmentDao.updateEquipment: обновление оборудования ID=" + eq.getId());
         for (int i = 0; i < equipmentList.size(); i++) {
             if (equipmentList.get(i).getId() != null && equipmentList.get(i).getId().equals(eq.getId())) {
                 equipmentList.set(i, eq);
-                log.info("AbstractEquipmentDao.updateEquipment: оборудование обновлено");
+                log.info("EquipmentDao.updateEquipment: оборудование обновлено");
                 return;
             }
         }
@@ -76,11 +76,11 @@ public abstract class AbstractEquipmentDao {
     }
 
     public void deleteEquipment(long id) throws AppException {
-        log.debug("AbstractEquipmentDao.deleteEquipment: удаление оборудования ID=" + id);
+        log.debug("EquipmentDao.deleteEquipment: удаление оборудования ID=" + id);
         for (int i = 0; i < equipmentList.size(); i++) {
             if (equipmentList.get(i).getId() != null && equipmentList.get(i).getId().equals(id)) {
                 equipmentList.remove(i);
-                log.info("AbstractEquipmentDao.deleteEquipment: оборудование удалено");
+                log.info("EquipmentDao.deleteEquipment: оборудование удалено");
                 return;
             }
         }

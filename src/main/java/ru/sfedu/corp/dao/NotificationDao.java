@@ -8,27 +8,27 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractNotificationDao {
-    private static final Logger log = LogManager.getLogger(AbstractNotificationDao.class);
+public class NotificationDao {
+    private static final Logger log = LogManager.getLogger(NotificationDao.class);
     protected List<Notification> notifications = new ArrayList<>();
     private long nextId = 1;
 
     public void addNotification(Notification notification) throws AppException {
         try {
-            log.debug("AbstractNotificationDao.addNotification: добавление уведомления");
+            log.debug("NotificationDao.addNotification: добавление уведомления");
             if (notification.getId() == null) {
                 notification.setId(nextId++);
             }
             notifications.add(notification);
-            log.info("AbstractNotificationDao.addNotification: уведомление добавлено с ID=" + notification.getId());
+            log.info("NotificationDao.addNotification: уведомление добавлено с ID=" + notification.getId());
         } catch (Exception e) {
-            log.error("AbstractNotificationDao.addNotification: ошибка - " + e.getMessage());
+            log.error("NotificationDao.addNotification: ошибка - " + e.getMessage());
             throw new AppException("Не удалось добавить уведомление", e);
         }
     }
 
     public Notification getNotificationById(long id) throws AppException {
-        log.debug("AbstractNotificationDao.getNotificationById: поиск по ID=" + id);
+        log.debug("NotificationDao.getNotificationById: поиск по ID=" + id);
         for (Notification n : notifications) {
             if (n.getId() != null && n.getId().equals(id)) {
                 return n;
@@ -38,12 +38,12 @@ public abstract class AbstractNotificationDao {
     }
 
     public List<Notification> getAllNotifications() throws AppException {
-        log.debug("AbstractNotificationDao.getAllNotifications: получение всех уведомлений");
+        log.debug("NotificationDao.getAllNotifications: получение всех уведомлений");
         return new ArrayList<>(notifications);
     }
 
     public List<Notification> findNotificationsByReadStatus(Boolean read) throws AppException {
-        log.debug("AbstractNotificationDao.findNotificationsByReadStatus: поиск уведомлений read=" + read);
+        log.debug("NotificationDao.findNotificationsByReadStatus: поиск уведомлений read=" + read);
         List<Notification> result = new ArrayList<>();
         for (Notification n : notifications) {
             if (n.getRead() != null && n.getRead().equals(read)) {
@@ -54,7 +54,7 @@ public abstract class AbstractNotificationDao {
     }
 
     public List<Notification> findNotificationsByRecipient(long recipientId) throws AppException {
-        log.debug("AbstractNotificationDao.findNotificationsByRecipient: поиск уведомлений получателя ID=" + recipientId);
+        log.debug("NotificationDao.findNotificationsByRecipient: поиск уведомлений получателя ID=" + recipientId);
         List<Notification> result = new ArrayList<>();
         for (Notification n : notifications) {
             if (n.getRecipientId() != null && n.getRecipientId().equals(recipientId)) {
@@ -65,11 +65,11 @@ public abstract class AbstractNotificationDao {
     }
 
     public void updateNotification(Notification notification) throws AppException {
-        log.debug("AbstractNotificationDao.updateNotification: обновление уведомления ID=" + notification.getId());
+        log.debug("NotificationDao.updateNotification: обновление уведомления ID=" + notification.getId());
         for (int i = 0; i < notifications.size(); i++) {
             if (notifications.get(i).getId() != null && notifications.get(i).getId().equals(notification.getId())) {
                 notifications.set(i, notification);
-                log.info("AbstractNotificationDao.updateNotification: уведомление обновлено");
+                log.info("NotificationDao.updateNotification: уведомление обновлено");
                 return;
             }
         }
@@ -77,11 +77,11 @@ public abstract class AbstractNotificationDao {
     }
 
     public void deleteNotification(long id) throws AppException {
-        log.debug("AbstractNotificationDao.deleteNotification: удаление уведомления ID=" + id);
+        log.debug("NotificationDao.deleteNotification: удаление уведомления ID=" + id);
         for (int i = 0; i < notifications.size(); i++) {
             if (notifications.get(i).getId() != null && notifications.get(i).getId().equals(id)) {
                 notifications.remove(i);
-                log.info("AbstractNotificationDao.deleteNotification: уведомление удалено");
+                log.info("NotificationDao.deleteNotification: уведомление удалено");
                 return;
             }
         }

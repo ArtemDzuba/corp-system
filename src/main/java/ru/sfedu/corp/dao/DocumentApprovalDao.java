@@ -9,8 +9,8 @@ import ru.sfedu.corp.exception.AppException;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class AbstractDocumentApprovalDao {
-    private static final Logger log = LogManager.getLogger(AbstractDocumentApprovalDao.class);
+public class DocumentApprovalDao {
+    private static final Logger log = LogManager.getLogger(DocumentApprovalDao.class);
     protected List<DocumentApproval> approvals = new ArrayList<>();
     private long nextId = 1;
 

@@ -129,6 +129,7 @@ public class CsvDataProvider<T> implements DataProvider<T> {
         try {
             sb.append(getId(entity)).append(SEPARATOR);
         } catch (AppException e) {
+            log.error("CsvDataProvider: не удалось получить ID сущности при записи: " + e.getMessage());
             sb.append("ERROR").append(SEPARATOR);
         }
 
@@ -139,6 +140,8 @@ public class CsvDataProvider<T> implements DataProvider<T> {
                 Object value = getter.invoke(entity);
                 sb.append(value != null ? value.toString() : "");
             } catch (Exception e) {
+                log.warn("CsvDataProvider: ошибка получения значения поля '" + fieldNames[i] +
+                        "' при записи: " + e.getMessage());
                 sb.append("");
             }
             if (i < fieldNames.length - 1) {
@@ -148,6 +151,7 @@ public class CsvDataProvider<T> implements DataProvider<T> {
         return sb.toString();
     }
 
+
     private T parseEntity(String line) throws AppException {
         String[] parts = line.split(SEPARATOR, -1);
         if (parts.length < fieldNames.length + 1) {
@@ -156,24 +160,74 @@ public class CsvDataProvider<T> implements DataProvider<T> {
 
         try {
             T entity = entityClass.getDeclaredConstructor().newInstance();
+
             Long id = parseLong(parts[0]);
             entityClass.getMethod("setId", Long.class).invoke(entity, id);
 
             for (int i = 0; i < fieldNames.length; i++) {
                 String value = parts[i + 1];
-                if (!value.isEmpty()) {
-                    String setterName = "set" + capitalize(fieldNames[i]);
-                    try {
-                        entityClass.getMethod(setterName, String.class).invoke(entity, value);
-                    } catch (NoSuchMethodException e) {
-                    }
+                if (value.isEmpty()) continue;
+
+                String fieldName = fieldNames[i];
+                String setterName = "set" + capitalize(fieldName);
+
+                Method setter = findSetter(setterName);
+                if (setter == null) {
+                    log.warn("CsvDataProvider: сеттер '" + setterName + "' не найден, поле пропущено");
+                    continue;
                 }
+
+                Class<?> paramType = setter.getParameterTypes()[0];
+                Object convertedValue = convertStringToType(value, paramType, fieldName);
+                setter.invoke(entity, convertedValue);
             }
             return entity;
         } catch (AppException e) {
             throw e;
         } catch (Exception e) {
             throw new AppException("Ошибка парсинга строки CSV: " + line + " - " + e.getMessage(), e);
+        }
+    }
+
+    private Method findSetter(String setterName) {
+        for (Method method : entityClass.getMethods()) {
+            if (method.getName().equals(setterName) && method.getParameterCount() == 1) {
+                return method;
+            }
+        }
+        return null;
+    }
+
+    private Object convertStringToType(String value, Class<?> type, String fieldName) throws AppException {
+        try {
+            if (type == String.class) {
+                return value;
+            } else if (type == Long.class || type == long.class) {
+                return Long.parseLong(value);
+            } else if (type == Integer.class || type == int.class) {
+                return Integer.parseInt(value);
+            } else if (type == Boolean.class || type == boolean.class) {
+                return Boolean.parseBoolean(value);
+            } else if (type == Double.class || type == double.class) {
+                return Double.parseDouble(value);
+            } else if (type == Float.class || type == float.class) {
+                return Float.parseFloat(value);
+            } else if (type == java.time.LocalDate.class) {
+                return java.time.LocalDate.parse(value);
+            } else if (type == java.time.LocalDateTime.class) {
+                return java.time.LocalDateTime.parse(value);
+            } else if (type.isEnum()) {
+                @SuppressWarnings({"unchecked", "rawtypes"})
+                Object enumValue = Enum.valueOf((Class<Enum>) type, value);
+                return enumValue;
+            } else {
+                log.warn("CsvDataProvider: неподдерживаемый тип '" + type.getSimpleName() +
+                        "' для поля '" + fieldName + "', значение пропущено");
+                return null;
+            }
+        } catch (Exception e) {
+            throw new AppException("Не удалось конвертировать значение '" + value +
+                    "' в тип " + type.getSimpleName() + " для поля '" + fieldName + "'", e);
         }
     }
 
