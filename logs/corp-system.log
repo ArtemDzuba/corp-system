@@ -854,3 +854,731 @@
 12.22:22.32.54  INFO	ru.sfedu.corp.Client:107 - Успешно загружен пользователь по ID: Иванов Иван Иванович
 12.22:22.32.54  INFO	ru.sfedu.corp.Client:109 - === Корпоративная система успешно выполнила сценарий ===
 12.22:22.32.54  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.22:22.51.06 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.22:22.51.06  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.22:22.51.06  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.22:22.51.06  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.22:22.51.06  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.22:22.51.06  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.22:22.51.06  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.22:22.51.06  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.22:22.51.06  INFO	ru.sfedu.corp.dao.DatabaseConnection:25 - DatabaseConnection: инициализирована с URL: jdbc:postgresql://localhost:5432/corp
+12.22:22.51.06 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.22:22.51.06 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.22:22.51.06 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.22:22.51.06  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.22:22.51.06  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.22:22.51.06  INFO	ru.sfedu.corp.Client:64 - --- 1. Работа с пользователями (In-Memory) ---
+12.22:22.51.06  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.22:22.51.06 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.22:22.51.06  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.22:22.51.06 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.22:22.51.07  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:75 - --- 2. Работа с документами ---
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.22:22.51.07  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:84 - --- 3. Работа с заявками ---
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.22:22.51.07  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:93 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:95 - 4.1. Сохранение Пользователей (CSV/XML)
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:100 - Пользователи сохранены в CSV: data/users.csv
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:105 - Пользователи сохранены в XML: data/users.xml
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:107 - 4.2. Сохранение Документов (CSV/XML)
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:112 - Документы сохранены в CSV: data/documents.csv
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:117 - Документы сохранены в XML: data/documents.xml
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:119 - 4.3. Сохранение Заявок (CSV/XML)
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:124 - Заявки сохранены в CSV: data/requests.csv
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.22:22.51.07 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:129 - Заявки сохранены в XML: data/requests.xml
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:131 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:134 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:136 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.22:22.51.07 ERROR	ru.sfedu.corp.Client:152 - ❌ Ошибка работы с JDBC: Не удалось получить подключение к БД: Подсоединение по адресу localhost:5432 отклонено. Проверьте что хост и порт указаны правильно и что postmaster принимает TCP/IP-подсоединения.
+12.22:22.51.07 ERROR	ru.sfedu.corp.Client:153 - 💡 Подсказка: Убедитесь, что PostgreSQL запущен, создана БД 'corp', и в config.properties указаны верные логин/пароль.
+12.22:22.51.07  INFO	ru.sfedu.corp.Client:156 - === Корпоративная система успешно выполнила сценарий ===
+12.22:22.51.07  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.24:20.13.46 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.24:20.13.46  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.24:20.13.46  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.24:20.13.46  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.24:20.13.46  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.24:20.13.46  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.24:20.13.46  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.24:20.13.46  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.24:20.13.46  INFO	ru.sfedu.corp.dao.DatabaseConnection:25 - DatabaseConnection: инициализирована с URL: jdbc:postgresql://localhost:5432/corp
+12.24:20.13.46 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.24:20.13.46 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.24:20.13.46 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.24:20.13.46  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:64 - --- 1. Работа с пользователями (In-Memory) ---
+12.24:20.13.47  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.13.47  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:75 - --- 2. Работа с документами ---
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.13.47  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:84 - --- 3. Работа с заявками ---
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.13.47  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:93 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:95 - 4.1. Сохранение Пользователей (CSV/XML)
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:100 - Пользователи сохранены в CSV: data/users.csv
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:105 - Пользователи сохранены в XML: data/users.xml
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:107 - 4.2. Сохранение Документов (CSV/XML)
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:112 - Документы сохранены в CSV: data/documents.csv
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:117 - Документы сохранены в XML: data/documents.xml
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:119 - 4.3. Сохранение Заявок (CSV/XML)
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:124 - Заявки сохранены в CSV: data/requests.csv
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.24:20.13.47 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:129 - Заявки сохранены в XML: data/requests.xml
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:131 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:134 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:136 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.24:20.13.47 ERROR	ru.sfedu.corp.Client:152 - ❌ Ошибка работы с JDBC: Не удалось получить подключение к БД: Подсоединение по адресу localhost:5432 отклонено. Проверьте что хост и порт указаны правильно и что postmaster принимает TCP/IP-подсоединения.
+12.24:20.13.47 ERROR	ru.sfedu.corp.Client:153 - 💡 Подсказка: Убедитесь, что PostgreSQL запущен, создана БД 'corp', и в config.properties указаны верные логин/пароль.
+12.24:20.13.47  INFO	ru.sfedu.corp.Client:156 - === Корпоративная система успешно выполнила сценарий ===
+12.24:20.13.47  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.24:20.24.26 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.24:20.24.26  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.24:20.24.26  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.24:20.24.26  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.24:20.24.26  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.24:20.24.26  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.24:20.24.26  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.24:20.24.26  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.24:20.24.26  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.24:20.24.26  WARN	ru.sfedu.corp.dao.DatabaseInitializer:81 - DatabaseInitializer: не удалось подключиться к БД: Не удалось получить подключение к БД: No suitable driver found for jdbc:h2:file:./data/corp_db
+12.24:20.24.26  INFO	ru.sfedu.corp.dao.DatabaseInitializer:30 - DatabaseInitializer: инициализация схемы БД из schema.sql
+12.24:20.24.26 ERROR	ru.sfedu.corp.Client:57 - ⚠️ Ошибка инициализации БД: Ошибка чтения schema.sql: Не удалось получить подключение к БД: No suitable driver found for jdbc:h2:file:./data/corp_db
+12.24:20.24.26 ERROR	ru.sfedu.corp.Client:58 - 💡 Продолжаем работу. JDBC может не работать, но CSV/XML провайдеры будут функционировать.
+12.24:20.24.26 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.24:20.24.26 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.24:20.24.27 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.24:20.24.27  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:73 - --- 1. Работа с пользователями (In-Memory) ---
+12.24:20.24.27  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.24.27  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:84 - --- 2. Работа с документами ---
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.24.27  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:93 - --- 3. Работа с заявками ---
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.24.27  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:102 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:104 - 4.1. Сохранение Пользователей (CSV/XML)
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:109 - Пользователи сохранены в CSV: data/users.csv
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:114 - Пользователи сохранены в XML: data/users.xml
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:116 - 4.2. Сохранение Документов (CSV/XML)
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:121 - Документы сохранены в CSV: data/documents.csv
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:126 - Документы сохранены в XML: data/documents.xml
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:128 - 4.3. Сохранение Заявок (CSV/XML)
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:133 - Заявки сохранены в CSV: data/requests.csv
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.24:20.24.27 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:138 - Заявки сохранены в XML: data/requests.xml
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:140 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:143 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:145 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.24:20.24.27 ERROR	ru.sfedu.corp.Client:161 - ❌ Ошибка работы с JDBC: Не удалось получить подключение к БД: No suitable driver found for jdbc:h2:file:./data/corp_db
+12.24:20.24.27 ERROR	ru.sfedu.corp.Client:162 - 💡 Подсказка: Убедитесь, что PostgreSQL запущен, создана БД 'corp', и в config.properties указаны верные логин/пароль.
+12.24:20.24.27  INFO	ru.sfedu.corp.Client:165 - === Корпоративная система успешно выполнила сценарий ===
+12.24:20.24.27  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.24:20.25.29 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.24:20.25.29  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.24:20.25.29  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.24:20.25.29  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.24:20.25.29  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.24:20.25.29  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.24:20.25.29  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.24:20.25.29  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.24:20.25.29  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.24:20.25.29  INFO	ru.sfedu.corp.dao.DatabaseInitializer:30 - DatabaseInitializer: инициализация схемы БД из schema.sql
+12.24:20.25.29  INFO	ru.sfedu.corp.dao.DatabaseInitializer:64 - DatabaseInitializer: схема БД успешно инициализирована
+12.24:20.25.29 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.24:20.25.29 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.24:20.25.29 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.24:20.25.29  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.24:20.25.29  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.24:20.25.29  INFO	ru.sfedu.corp.Client:73 - --- 1. Работа с пользователями (In-Memory) ---
+12.24:20.25.29  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.24:20.25.29 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.24:20.25.29  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.24:20.25.29 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.25.30  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:84 - --- 2. Работа с документами ---
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.25.30  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:93 - --- 3. Работа с заявками ---
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.25.30  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:102 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:104 - 4.1. Сохранение Пользователей (CSV/XML)
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:109 - Пользователи сохранены в CSV: data/users.csv
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:114 - Пользователи сохранены в XML: data/users.xml
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:116 - 4.2. Сохранение Документов (CSV/XML)
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:121 - Документы сохранены в CSV: data/documents.csv
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:126 - Документы сохранены в XML: data/documents.xml
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:128 - 4.3. Сохранение Заявок (CSV/XML)
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:133 - Заявки сохранены в CSV: data/requests.csv
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.24:20.25.30 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:138 - Заявки сохранены в XML: data/requests.xml
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:140 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:143 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:145 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:46 - UserDaoJdbc: Пользователь jdbc_test_user сохранен с ID=1
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:155 - ✅ Успешно сохранен в БД через JDBC. Присвоен ID: 1
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:158 - ✅ Успешно найден в БД через JDBC. Имя: Тестовый Пользователь JDBC
+12.24:20.25.30  INFO	ru.sfedu.corp.Client:165 - === Корпоративная система успешно выполнила сценарий ===
+12.24:20.25.30  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.24:20.44.37 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.DatabaseInitializer:26 - DatabaseInitializer: схема БД уже существует, инициализация пропущена
+12.24:20.44.37 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.24:20.44.37 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.24:20.44.37 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.24:20.44.37  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:73 - --- 1. Работа с пользователями (In-Memory) ---
+12.24:20.44.37  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.44.37  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:84 - --- 2. Работа с документами ---
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.44.37  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:93 - --- 3. Работа с заявками ---
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.44.37  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:102 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:104 - 4.1. Сохранение Пользователей (CSV/XML)
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:109 - Пользователи сохранены в CSV: data/users.csv
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:114 - Пользователи сохранены в XML: data/users.xml
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:116 - 4.2. Сохранение Документов (CSV/XML)
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:121 - Документы сохранены в CSV: data/documents.csv
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:126 - Документы сохранены в XML: data/documents.xml
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:128 - 4.3. Сохранение Заявок (CSV/XML)
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:133 - Заявки сохранены в CSV: data/requests.csv
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.24:20.44.37 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:138 - Заявки сохранены в XML: data/requests.xml
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:140 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.24:20.44.37  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:143 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.24:20.44.37  INFO	ru.sfedu.corp.Client:145 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.24:20.44.38 ERROR	ru.sfedu.corp.Client:161 - ❌ Ошибка работы с JDBC: Ошибка сохранения пользователя в БД: Нарушение уникального индекса или первичного ключа: "PUBLIC.CONSTRAINT_INDEX_F ON PUBLIC.USER_ENTITY(LOGIN NULLS FIRST) VALUES ( /* 1 */ 'jdbc_test_user' )"
+Unique index or primary key violation: "PUBLIC.CONSTRAINT_INDEX_F ON PUBLIC.USER_ENTITY(LOGIN NULLS FIRST) VALUES ( /* 1 */ 'jdbc_test_user' )"; SQL statement:
+INSERT INTO user_entity (login, password_hash, full_name, email, phone, birth_date, position, role, status, department_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [23505-224]
+12.24:20.44.38 ERROR	ru.sfedu.corp.Client:162 - 💡 Подсказка: Убедитесь, что PostgreSQL запущен, создана БД 'corp', и в config.properties указаны верные логин/пароль.
+12.24:20.44.38  INFO	ru.sfedu.corp.Client:165 - === Корпоративная система успешно выполнила сценарий ===
+12.24:20.44.38  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.24:20.48.37 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.24:20.48.37  WARN	ru.sfedu.corp.dao.DatabaseInitializer:81 - DatabaseInitializer: не удалось подключиться к БД: Не удалось получить подключение к БД: База данных уже используется: "/Users/artemdzuba/Documents/АИС/corp-system/data/corp_db.mv.db". Возможные решения: закрыть все другие соединения; использовать режим сервера
+Database may be already in use: "/Users/artemdzuba/Documents/АИС/corp-system/data/corp_db.mv.db". Possible solutions: close all other connection(s); use the server mode [90020-224]
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.DatabaseInitializer:30 - DatabaseInitializer: инициализация схемы БД из schema.sql
+12.24:20.48.37 ERROR	ru.sfedu.corp.Client:57 - ⚠️ Ошибка инициализации БД: Ошибка чтения schema.sql: Не удалось получить подключение к БД: База данных уже используется: "/Users/artemdzuba/Documents/АИС/corp-system/data/corp_db.mv.db". Возможные решения: закрыть все другие соединения; использовать режим сервера
+Database may be already in use: "/Users/artemdzuba/Documents/АИС/corp-system/data/corp_db.mv.db". Possible solutions: close all other connection(s); use the server mode [90020-224]
+12.24:20.48.37 ERROR	ru.sfedu.corp.Client:58 - 💡 Продолжаем работу. JDBC может не работать, но CSV/XML провайдеры будут функционировать.
+12.24:20.48.37 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.24:20.48.37 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.24:20.48.37 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.24:20.48.37  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:73 - --- 1. Работа с пользователями (In-Memory) ---
+12.24:20.48.37  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.24:20.48.37 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.24:20.48.37 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.48.37  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:84 - --- 2. Работа с документами ---
+12.24:20.48.37 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.24:20.48.37 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.48.37  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:93 - --- 3. Работа с заявками ---
+12.24:20.48.37 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.24:20.48.37 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.48.37  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:102 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:104 - 4.1. Сохранение Пользователей (CSV/XML)
+12.24:20.48.37 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.24:20.48.37  INFO	ru.sfedu.corp.Client:109 - Пользователи сохранены в CSV: data/users.csv
+12.24:20.48.37 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.24:20.48.37  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.48.37 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:114 - Пользователи сохранены в XML: data/users.xml
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:116 - 4.2. Сохранение Документов (CSV/XML)
+12.24:20.48.38 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:121 - Документы сохранены в CSV: data/documents.csv
+12.24:20.48.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.48.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:126 - Документы сохранены в XML: data/documents.xml
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:128 - 4.3. Сохранение Заявок (CSV/XML)
+12.24:20.48.38 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:133 - Заявки сохранены в CSV: data/requests.csv
+12.24:20.48.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.24:20.48.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:138 - Заявки сохранены в XML: data/requests.xml
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:140 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:143 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:145 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.24:20.48.38 ERROR	ru.sfedu.corp.Client:161 - ❌ Ошибка работы с JDBC: Не удалось получить подключение к БД: База данных уже используется: "/Users/artemdzuba/Documents/АИС/corp-system/data/corp_db.mv.db". Возможные решения: закрыть все другие соединения; использовать режим сервера
+Database may be already in use: "/Users/artemdzuba/Documents/АИС/corp-system/data/corp_db.mv.db". Possible solutions: close all other connection(s); use the server mode [90020-224]
+12.24:20.48.38 ERROR	ru.sfedu.corp.Client:162 - 💡 Подсказка: Убедитесь, что PostgreSQL запущен, создана БД 'corp', и в config.properties указаны верные логин/пароль.
+12.24:20.48.38  INFO	ru.sfedu.corp.Client:165 - === Корпоративная система успешно выполнила сценарий ===
+12.24:20.48.38  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.24:20.49.14 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.24:20.49.14  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.24:20.49.14  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.24:20.49.14  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.24:20.49.14  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.24:20.49.14  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.24:20.49.14  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.24:20.49.14  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.24:20.49.14  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.DatabaseInitializer:26 - DatabaseInitializer: схема БД уже существует, инициализация пропущена
+12.24:20.49.15 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.24:20.49.15 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.24:20.49.15 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.24:20.49.15  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:73 - --- 1. Работа с пользователями (In-Memory) ---
+12.24:20.49.15  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.49.15  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:84 - --- 2. Работа с документами ---
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.49.15  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:93 - --- 3. Работа с заявками ---
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.49.15  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:102 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:104 - 4.1. Сохранение Пользователей (CSV/XML)
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:109 - Пользователи сохранены в CSV: data/users.csv
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:114 - Пользователи сохранены в XML: data/users.xml
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:116 - 4.2. Сохранение Документов (CSV/XML)
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:121 - Документы сохранены в CSV: data/documents.csv
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:126 - Документы сохранены в XML: data/documents.xml
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:128 - 4.3. Сохранение Заявок (CSV/XML)
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:133 - Заявки сохранены в CSV: data/requests.csv
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.24:20.49.15 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:138 - Заявки сохранены в XML: data/requests.xml
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:140 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:143 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:145 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.24:20.49.15 ERROR	ru.sfedu.corp.Client:161 - ❌ Ошибка работы с JDBC: Ошибка сохранения пользователя в БД: Нарушение уникального индекса или первичного ключа: "PUBLIC.CONSTRAINT_INDEX_F ON PUBLIC.USER_ENTITY(LOGIN NULLS FIRST) VALUES ( /* 1 */ 'jdbc_test_user' )"
+Unique index or primary key violation: "PUBLIC.CONSTRAINT_INDEX_F ON PUBLIC.USER_ENTITY(LOGIN NULLS FIRST) VALUES ( /* 1 */ 'jdbc_test_user' )"; SQL statement:
+INSERT INTO user_entity (login, password_hash, full_name, email, phone, birth_date, position, role, status, department_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [23505-224]
+12.24:20.49.15 ERROR	ru.sfedu.corp.Client:162 - 💡 Подсказка: Убедитесь, что PostgreSQL запущен, создана БД 'corp', и в config.properties указаны верные логин/пароль.
+12.24:20.49.15  INFO	ru.sfedu.corp.Client:165 - === Корпоративная система успешно выполнила сценарий ===
+12.24:20.49.15  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.24:20.49.27 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.24:20.49.27  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.24:20.49.27  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.24:20.49.27  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.24:20.49.27  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.24:20.49.27  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.24:20.49.27  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.24:20.49.27  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.24:20.49.27  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.DatabaseInitializer:26 - DatabaseInitializer: схема БД уже существует, инициализация пропущена
+12.24:20.49.28 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.24:20.49.28 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.24:20.49.28 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.24:20.49.28  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:73 - --- 1. Работа с пользователями (In-Memory) ---
+12.24:20.49.28  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.49.28  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:84 - --- 2. Работа с документами ---
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.49.28  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:93 - --- 3. Работа с заявками ---
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.49.28  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:102 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:104 - 4.1. Сохранение Пользователей (CSV/XML)
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:109 - Пользователи сохранены в CSV: data/users.csv
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:114 - Пользователи сохранены в XML: data/users.xml
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:116 - 4.2. Сохранение Документов (CSV/XML)
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:121 - Документы сохранены в CSV: data/documents.csv
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:126 - Документы сохранены в XML: data/documents.xml
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:128 - 4.3. Сохранение Заявок (CSV/XML)
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:133 - Заявки сохранены в CSV: data/requests.csv
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.24:20.49.28 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:138 - Заявки сохранены в XML: data/requests.xml
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:140 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:143 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:145 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.24:20.49.28 ERROR	ru.sfedu.corp.Client:161 - ❌ Ошибка работы с JDBC: Ошибка сохранения пользователя в БД: Нарушение уникального индекса или первичного ключа: "PUBLIC.CONSTRAINT_INDEX_F ON PUBLIC.USER_ENTITY(LOGIN NULLS FIRST) VALUES ( /* 1 */ 'jdbc_test_user' )"
+Unique index or primary key violation: "PUBLIC.CONSTRAINT_INDEX_F ON PUBLIC.USER_ENTITY(LOGIN NULLS FIRST) VALUES ( /* 1 */ 'jdbc_test_user' )"; SQL statement:
+INSERT INTO user_entity (login, password_hash, full_name, email, phone, birth_date, position, role, status, department_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [23505-224]
+12.24:20.49.28 ERROR	ru.sfedu.corp.Client:162 - 💡 Подсказка: Убедитесь, что PostgreSQL запущен, создана БД 'corp', и в config.properties указаны верные логин/пароль.
+12.24:20.49.28  INFO	ru.sfedu.corp.Client:165 - === Корпоративная система успешно выполнила сценарий ===
+12.24:20.49.28  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.24:20.51.32 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.DatabaseInitializer:26 - DatabaseInitializer: схема БД уже существует, инициализация пропущена
+12.24:20.51.32 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.24:20.51.32 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.24:20.51.32 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.24:20.51.32  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:73 - --- 1. Работа с пользователями (In-Memory) ---
+12.24:20.51.32  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.51.32  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:84 - --- 2. Работа с документами ---
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.51.32  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:93 - --- 3. Работа с заявками ---
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.51.32  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:102 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:104 - 4.1. Сохранение Пользователей (CSV/XML)
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:109 - Пользователи сохранены в CSV: data/users.csv
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:114 - Пользователи сохранены в XML: data/users.xml
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:116 - 4.2. Сохранение Документов (CSV/XML)
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:121 - Документы сохранены в CSV: data/documents.csv
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:126 - Документы сохранены в XML: data/documents.xml
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:128 - 4.3. Сохранение Заявок (CSV/XML)
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:133 - Заявки сохранены в CSV: data/requests.csv
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.24:20.51.32 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:138 - Заявки сохранены в XML: data/requests.xml
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:140 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:143 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:145 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.24:20.51.32 ERROR	ru.sfedu.corp.Client:161 - ❌ Ошибка работы с JDBC: Ошибка сохранения пользователя в БД: Нарушение уникального индекса или первичного ключа: "PUBLIC.CONSTRAINT_INDEX_F ON PUBLIC.USER_ENTITY(LOGIN NULLS FIRST) VALUES ( /* 1 */ 'jdbc_test_user' )"
+Unique index or primary key violation: "PUBLIC.CONSTRAINT_INDEX_F ON PUBLIC.USER_ENTITY(LOGIN NULLS FIRST) VALUES ( /* 1 */ 'jdbc_test_user' )"; SQL statement:
+INSERT INTO user_entity (login, password_hash, full_name, email, phone, birth_date, position, role, status, department_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [23505-224]
+12.24:20.51.32 ERROR	ru.sfedu.corp.Client:162 - 💡 Подсказка: Убедитесь, что PostgreSQL запущен, создана БД 'corp', и в config.properties указаны верные логин/пароль.
+12.24:20.51.32  INFO	ru.sfedu.corp.Client:165 - === Корпоративная система успешно выполнила сценарий ===
+12.24:20.51.32  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
+12.24:20.52.43 DEBUG	ru.sfedu.corp.Client:20 - Client: запуск приложения...
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:24 - Launching the application...
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:25 - Operating System: Mac OS X 27.2.1
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:26 - JRE: 25.0.2
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:27 - User Working Directory: /Users/artemdzuba/Documents/АИС/corp-system
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:46 - === Запуск корпоративной системы ===
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:35 - Конфигурация успешно загружена из config.properties
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:50 - --- 0. Инициализация подключения к реляционной БД (JDBC) ---
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.DatabaseInitializer:26 - DatabaseInitializer: схема БД уже существует, инициализация пропущена
+12.24:20.52.43 DEBUG	ru.sfedu.corp.EnvConfig:54 - EnvConfig: загружен config.properties, параметров = 6
+12.24:20.52.43 DEBUG	ru.sfedu.corp.EnvConfig:88 - EnvConfig: загружен config.xml
+12.24:20.52.43 DEBUG	ru.sfedu.corp.EnvConfig:71 - EnvConfig: загружен config.yml
+12.24:20.52.43  INFO	ru.sfedu.corp.EnvConfig:40 - EnvConfig: конфигурация загружена из всех источников, параметров = 8
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.HistoryRepository:28 - HistoryRepository: подключение к MongoDB успешно
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:73 - --- 1. Работа с пользователями (In-Memory) ---
+12.24:20.52.43  INFO	ru.sfedu.corp.service.UserService:26 - UserService: Начинаем регистрацию пользователя Иванов Иван Иванович
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=ivanov_ii
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=1
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса User
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.52.43  INFO	ru.sfedu.corp.service.UserService:50 - UserService: Пользователь зарегистрирован и записан в историю
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:84 - --- 2. Работа с документами ---
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа Приказ о премировании
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=1
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Document
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.52.43  INFO	ru.sfedu.corp.service.DocumentService:33 - DocumentService: Документ создан и записан в историю
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:93 - --- 3. Работа с заявками ---
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=1
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.HistoryRepository:37 - HistoryRepository: сохранение истории для класса Request
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.HistoryRepository:48 - HistoryRepository: запись успешно сохранена в MongoDB
+12.24:20.52.43  INFO	ru.sfedu.corp.service.RequestService:33 - RequestService: Заявка подана и записана в историю
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:102 - --- 4. Демонстрация сохранения в постоянное хранилище (CSV/XML) ---
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:104 - 4.1. Сохранение Пользователей (CSV/XML)
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CsvDataProvider
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:109 - Пользователи сохранены в CSV: data/users.csv
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/users.xml
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:114 - Пользователи сохранены в XML: data/users.xml
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:116 - 4.2. Сохранение Документов (CSV/XML)
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:121 - Документы сохранены в CSV: data/documents.csv
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.DocumentDao:140 - DocumentDao: установлен провайдер данных
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/documents.xml
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.DocumentDao:146 - DocumentDao: документы сохранены в хранилище
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:126 - Документы сохранены в XML: data/documents.xml
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:128 - 4.3. Сохранение Заявок (CSV/XML)
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CsvDataProvider
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:133 - Заявки сохранены в CSV: data/requests.csv
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных XmlDataProvider
+12.24:20.52.43 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 1 сущностей в data/requests.xml
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:138 - Заявки сохранены в XML: data/requests.xml
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:140 - 4.4. Демонстрация CRUD для одной сущности (User) из XML
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных XmlDataProvider
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:143 - Успешно загружен пользователь по ID: Иванов Иван Иванович
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:145 - --- 5. Демонстрация полноценной работы с реляционной БД (JDBC) ---
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:46 - UserDaoJdbc: Пользователь jdbc_test_user1798134763402 сохранен с ID=6
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:155 - ✅ Успешно сохранен в БД через JDBC. Присвоен ID: 6
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:158 - ✅ Успешно найден в БД через JDBC. Имя: Тестовый Пользователь JDBC
+12.24:20.52.43  INFO	ru.sfedu.corp.Client:165 - === Корпоративная система успешно выполнила сценарий ===
+12.24:20.52.43  INFO	ru.sfedu.corp.dao.HistoryRepository:60 - HistoryRepository: подключение к MongoDB закрыто
