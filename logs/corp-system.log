@@ -810,3 +810,261 @@ Database may be already in use: "/Users/artemdzuba/Documents/АИС/corp-system/
 12.26:10.12.56 DEBUG	ru.sfedu.corp.dao.RequestDao:32 - RequestDao.getRequestById: поиск по ID=1
 12.26:10.12.56 DEBUG	ru.sfedu.corp.dao.RequestDao:69 - RequestDao.updateRequest: обновление запроса ID=999
 12.26:10.12.56 DEBUG	ru.sfedu.corp.dao.RequestDao:32 - RequestDao.getRequestById: поиск по ID=999
+12.26:10.43.40  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.DatabaseInitializer:26 - DatabaseInitializer: схема БД уже существует, инициализация пропущена
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Department
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Department
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CompositeDataProvider
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.DocumentDao:139 - DocumentDao: установлен провайдер данных
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CompositeDataProvider
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Equipment
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Equipment
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Notification
+12.26:10.43.41 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Notification
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:87 - UserDaoJdbc: Загружено 5 пользователей из БД
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.UserDao:138 - UserDao: загружено из хранилища 5 пользователей
+12.26:10.43.41  INFO	ru.sfedu.corp.dao.DocumentDao:161 - DocumentDao: загружено 5 документов
+12.26:10.43.42  INFO	ru.sfedu.corp.dao.RequestDao:124 - RequestDao: загружено 6 заявок из хранилища
+12.26:10.43.42  INFO	ru.sfedu.corp.cli.CliApplication:60 - CLI: все данные загружены из хранилищ
+12.26:10.44.08 DEBUG	ru.sfedu.corp.dao.DepartmentDao:41 - DepartmentDao.getAllDepartments: получение всех отделов
+12.26:10.44.08 DEBUG	ru.sfedu.corp.dao.UserDao:44 - UserDao.getAllUsers: получение всех пользователей
+12.26:10.44.08 DEBUG	ru.sfedu.corp.dao.DocumentDao:52 - DocumentDao.getAllDocuments: получение всех документов
+12.26:10.44.08 DEBUG	ru.sfedu.corp.dao.RequestDao:42 - RequestDao.getAllRequests: получение всех запросов
+12.26:10.44.08 DEBUG	ru.sfedu.corp.dao.EquipmentDao:41 - EquipmentDao.getAllEquipment: получение всего оборудования
+12.26:10.44.08 DEBUG	ru.sfedu.corp.dao.NotificationDao:41 - NotificationDao.getAllNotifications: получение всех уведомлений
+12.26:10.44.49 DEBUG	ru.sfedu.corp.dao.DepartmentDao:41 - DepartmentDao.getAllDepartments: получение всех отделов
+12.26:10.45.16 DEBUG	ru.sfedu.corp.dao.DepartmentDao:31 - DepartmentDao.getDepartmentById: поиск по ID=1
+12.26:10.45.31 DEBUG	ru.sfedu.corp.dao.DepartmentDao:18 - DepartmentDao.addDepartment: добавление отдела otdel
+12.26:10.45.31  INFO	ru.sfedu.corp.dao.DepartmentDao:23 - DepartmentDao.addDepartment: отдел добавлен с ID=5
+12.26:10.45.31  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 5 записей в department
+12.26:10.45.31 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в JDBC: table department
+12.26:10.45.31 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/departments.csv
+12.26:10.45.31 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 5 сущностей в data/departments.xml
+12.26:10.45.31 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/departments.xml
+12.26:10.45.31  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 5 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.45.40 DEBUG	ru.sfedu.corp.dao.DepartmentDao:41 - DepartmentDao.getAllDepartments: получение всех отделов
+12.26:10.45.51 DEBUG	ru.sfedu.corp.dao.DepartmentDao:68 - DepartmentDao.deleteDepartment: удаление отдела ID=6
+12.26:10.45.51  INFO	ru.sfedu.corp.dao.DepartmentDao:72 - DepartmentDao.deleteDepartment: отдел удален
+12.26:10.45.51  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 4 записей в department
+12.26:10.45.51 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 4 сущностей сохранен в JDBC: table department
+12.26:10.45.51 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 4 сущностей сохранен в data/departments.csv
+12.26:10.45.51 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 4 сущностей в data/departments.xml
+12.26:10.45.51 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 4 сущностей сохранен в data/departments.xml
+12.26:10.45.51  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 4 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.45.55 DEBUG	ru.sfedu.corp.dao.DepartmentDao:41 - DepartmentDao.getAllDepartments: получение всех отделов
+12.26:10.46.48 DEBUG	ru.sfedu.corp.dao.UserDao:44 - UserDao.getAllUsers: получение всех пользователей
+12.26:10.46.51 DEBUG	ru.sfedu.corp.dao.UserDao:34 - UserDao.getUserById: поиск по ID=1
+12.26:10.47.25 DEBUG	ru.sfedu.corp.dao.UserDao:21 - UserDao.addUser: добавление пользователя login=asasd
+12.26:10.47.25  INFO	ru.sfedu.corp.dao.UserDao:26 - UserDao.addUser: пользователь добавлен с ID=6
+12.26:10.47.25  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=1 обновлен
+12.26:10.47.25  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=2 обновлен
+12.26:10.47.25  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=3 обновлен
+12.26:10.47.25  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=4 обновлен
+12.26:10.47.25  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=5 обновлен
+12.26:10.47.25  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:46 - UserDaoJdbc: Пользователь asasd сохранен с ID=8
+12.26:10.47.25  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 6 записей в user_entity
+12.26:10.47.26 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в JDBC: table user_entity
+12.26:10.47.26 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/users.csv
+12.26:10.47.26 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 6 сущностей в data/users.xml
+12.26:10.47.26 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/users.xml
+12.26:10.47.26  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 6 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.47.29 DEBUG	ru.sfedu.corp.dao.UserDao:44 - UserDao.getAllUsers: получение всех пользователей
+12.26:10.47.54 DEBUG	ru.sfedu.corp.dao.UserDao:93 - UserDao.deleteUser: удаление пользователя ID=8
+12.26:10.47.54  INFO	ru.sfedu.corp.dao.UserDao:97 - UserDao.deleteUser: пользователь удален
+12.26:10.47.54  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=1 обновлен
+12.26:10.47.54  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=2 обновлен
+12.26:10.47.54  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=3 обновлен
+12.26:10.47.54  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=4 обновлен
+12.26:10.47.54  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:118 - UserDaoJdbc: Пользователь ID=5 обновлен
+12.26:10.47.54  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 5 записей в user_entity
+12.26:10.47.54 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в JDBC: table user_entity
+12.26:10.47.54 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/users.csv
+12.26:10.47.54 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 5 сущностей в data/users.xml
+12.26:10.47.54 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/users.xml
+12.26:10.47.54  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 5 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.47.57 DEBUG	ru.sfedu.corp.dao.UserDao:44 - UserDao.getAllUsers: получение всех пользователей
+12.26:10.48.05 DEBUG	ru.sfedu.corp.dao.DocumentDao:52 - DocumentDao.getAllDocuments: получение всех документов
+12.26:10.48.15 DEBUG	ru.sfedu.corp.dao.DocumentDao:42 - DocumentDao.getDocumentById: поиск по ID=4
+12.26:10.48.45 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа asdasd
+12.26:10.48.45  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=6
+12.26:10.48.45  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 6 записей в document
+12.26:10.48.45 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в JDBC: table document
+12.26:10.48.45 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/documents.csv
+12.26:10.48.45 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 6 сущностей в data/documents.xml
+12.26:10.48.45 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/documents.xml
+12.26:10.48.45  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 6 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.48.45  INFO	ru.sfedu.corp.dao.DocumentDao:145 - DocumentDao: документы сохранены в хранилище
+12.26:10.48.48 DEBUG	ru.sfedu.corp.dao.DocumentDao:52 - DocumentDao.getAllDocuments: получение всех документов
+12.26:10.48.57 DEBUG	ru.sfedu.corp.dao.DocumentDao:42 - DocumentDao.getDocumentById: поиск по ID=7
+12.26:10.49.07 DEBUG	ru.sfedu.corp.dao.DocumentDao:102 - DocumentDao.deleteDocument: удаление документа ID=7 и каскадное удаление этапов согласования
+12.26:10.49.07  INFO	ru.sfedu.corp.dao.DocumentDao:132 - DocumentDao.deleteDocument: документ ID=7 успешно удален
+12.26:10.49.07  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 5 записей в document
+12.26:10.49.07 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в JDBC: table document
+12.26:10.49.07 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/documents.csv
+12.26:10.49.07 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 5 сущностей в data/documents.xml
+12.26:10.49.07 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/documents.xml
+12.26:10.49.07  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 5 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.49.07  INFO	ru.sfedu.corp.dao.DocumentDao:145 - DocumentDao: документы сохранены в хранилище
+12.26:10.49.09 DEBUG	ru.sfedu.corp.dao.DocumentDao:52 - DocumentDao.getAllDocuments: получение всех документов
+12.26:10.49.25 DEBUG	ru.sfedu.corp.dao.DocumentDao:102 - DocumentDao.deleteDocument: удаление документа ID=6 и каскадное удаление этапов согласования
+12.26:10.49.25 ERROR	ru.sfedu.corp.cli.CliApplication:147 - Ошибка выполнения команды: Документ с ID=6 не найден для удаления
+12.26:10.49.40 DEBUG	ru.sfedu.corp.dao.DocumentDao:29 - DocumentDao.addDocument: добавление документа sss
+12.26:10.49.40  INFO	ru.sfedu.corp.dao.DocumentDao:34 - DocumentDao.addDocument: документ добавлен с ID=7
+12.26:10.49.40  WARN	ru.sfedu.corp.dao.CompositeDataProvider:59 - CompositeDataProvider: ошибка сохранения списка в JDBC: table document: Ошибка сохранения документа: Нарушение ссылочной целостности: "CONSTRAINT_62: PUBLIC.DOCUMENT FOREIGN KEY(OWNER_ID) REFERENCES PUBLIC.USER_ENTITY(ID) (CAST(9 AS BIGINT))"
+Referential integrity constraint violation: "CONSTRAINT_62: PUBLIC.DOCUMENT FOREIGN KEY(OWNER_ID) REFERENCES PUBLIC.USER_ENTITY(ID) (CAST(9 AS BIGINT))"; SQL statement:
+INSERT INTO document (title, type, status, template, archived, file_url, owner_id, created_by_id, comment, signature, signed_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) [23506-224]
+12.26:10.49.40 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/documents.csv
+12.26:10.49.40 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 6 сущностей в data/documents.xml
+12.26:10.49.40 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/documents.xml
+12.26:10.49.40  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 6 сущностей успешно сохранен в 2 из 3 хранилищ
+12.26:10.49.40  INFO	ru.sfedu.corp.dao.DocumentDao:145 - DocumentDao: документы сохранены в хранилище
+12.26:10.49.43 DEBUG	ru.sfedu.corp.dao.DocumentDao:52 - DocumentDao.getAllDocuments: получение всех документов
+12.26:10.49.50 DEBUG	ru.sfedu.corp.dao.DocumentDao:42 - DocumentDao.getDocumentById: поиск по ID=7
+12.26:10.49.59 DEBUG	ru.sfedu.corp.dao.DocumentDao:102 - DocumentDao.deleteDocument: удаление документа ID=7 и каскадное удаление этапов согласования
+12.26:10.49.59  INFO	ru.sfedu.corp.dao.DocumentDao:132 - DocumentDao.deleteDocument: документ ID=7 успешно удален
+12.26:10.49.59  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 5 записей в document
+12.26:10.49.59 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в JDBC: table document
+12.26:10.49.59 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/documents.csv
+12.26:10.49.59 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 5 сущностей в data/documents.xml
+12.26:10.49.59 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/documents.xml
+12.26:10.49.59  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 5 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.49.59  INFO	ru.sfedu.corp.dao.DocumentDao:145 - DocumentDao: документы сохранены в хранилище
+12.26:10.50.03 DEBUG	ru.sfedu.corp.dao.DocumentDao:52 - DocumentDao.getAllDocuments: получение всех документов
+12.26:10.50.11 DEBUG	ru.sfedu.corp.dao.RequestDao:42 - RequestDao.getAllRequests: получение всех запросов
+12.26:10.50.16 DEBUG	ru.sfedu.corp.dao.RequestDao:32 - RequestDao.getRequestById: поиск по ID=1
+12.26:10.50.48 DEBUG	ru.sfedu.corp.dao.RequestDao:19 - RequestDao.addRequest: создание запроса типа VACATION
+12.26:10.50.48  INFO	ru.sfedu.corp.dao.RequestDao:24 - RequestDao.addRequest: запрос создан с ID=7
+12.26:10.50.48  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 7 записей в request
+12.26:10.50.48 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 7 сущностей сохранен в JDBC: table request
+12.26:10.50.48 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 7 сущностей сохранен в data/requests.csv
+12.26:10.50.48 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 7 сущностей в data/requests.xml
+12.26:10.50.48 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 7 сущностей сохранен в data/requests.xml
+12.26:10.50.48  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 7 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.50.48  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.26:10.50.51 DEBUG	ru.sfedu.corp.dao.RequestDao:42 - RequestDao.getAllRequests: получение всех запросов
+12.26:10.51.01 DEBUG	ru.sfedu.corp.dao.RequestDao:81 - RequestDao.deleteRequest: удаление запроса ID=8
+12.26:10.51.01  INFO	ru.sfedu.corp.dao.RequestDao:85 - RequestDao.deleteRequest: запрос удален
+12.26:10.51.01  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 6 записей в request
+12.26:10.51.01 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в JDBC: table request
+12.26:10.51.01 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/requests.csv
+12.26:10.51.01 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 6 сущностей в data/requests.xml
+12.26:10.51.01 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/requests.xml
+12.26:10.51.01  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 6 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.51.01  INFO	ru.sfedu.corp.dao.RequestDao:104 - RequestDao: все заявки сохранены в хранилище
+12.26:10.51.03 DEBUG	ru.sfedu.corp.dao.RequestDao:42 - RequestDao.getAllRequests: получение всех запросов
+12.26:10.51.12 DEBUG	ru.sfedu.corp.dao.EquipmentDao:41 - EquipmentDao.getAllEquipment: получение всего оборудования
+12.26:10.51.16 DEBUG	ru.sfedu.corp.dao.EquipmentDao:31 - EquipmentDao.getEquipmentById: поиск по ID=4
+12.26:10.51.51 DEBUG	ru.sfedu.corp.dao.EquipmentDao:18 - EquipmentDao.addEquipment: добавление оборудования INV-UPD-1798268202093
+12.26:10.51.51  INFO	ru.sfedu.corp.dao.EquipmentDao:23 - EquipmentDao.addEquipment: оборудование добавлено с ID=6
+12.26:10.51.51  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 6 записей в equipment
+12.26:10.51.51 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в JDBC: table equipment
+12.26:10.51.51 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/equipment.csv
+12.26:10.51.51 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 6 сущностей в data/equipment.xml
+12.26:10.51.51 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/equipment.xml
+12.26:10.51.51  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 6 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.51.56 DEBUG	ru.sfedu.corp.dao.EquipmentDao:41 - EquipmentDao.getAllEquipment: получение всего оборудования
+12.26:10.51.59 DEBUG	ru.sfedu.corp.dao.EquipmentDao:79 - EquipmentDao.deleteEquipment: удаление оборудования ID=7
+12.26:10.51.59  INFO	ru.sfedu.corp.dao.EquipmentDao:83 - EquipmentDao.deleteEquipment: оборудование удалено
+12.26:10.51.59  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 5 записей в equipment
+12.26:10.51.59 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в JDBC: table equipment
+12.26:10.51.59 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/equipment.csv
+12.26:10.51.59 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 5 сущностей в data/equipment.xml
+12.26:10.51.59 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 5 сущностей сохранен в data/equipment.xml
+12.26:10.51.59  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 5 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.52.02 DEBUG	ru.sfedu.corp.dao.EquipmentDao:41 - EquipmentDao.getAllEquipment: получение всего оборудования
+12.26:10.52.16 DEBUG	ru.sfedu.corp.dao.NotificationDao:41 - NotificationDao.getAllNotifications: получение всех уведомлений
+12.26:10.52.38 DEBUG	ru.sfedu.corp.dao.NotificationDao:18 - NotificationDao.addNotification: добавление уведомления
+12.26:10.52.38  INFO	ru.sfedu.corp.dao.NotificationDao:23 - NotificationDao.addNotification: уведомление добавлено с ID=6
+12.26:10.52.38  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 6 записей в notification
+12.26:10.52.38 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в JDBC: table notification
+12.26:10.52.38 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/notifications.csv
+12.26:10.52.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 6 сущностей в data/notifications.xml
+12.26:10.52.38 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 6 сущностей сохранен в data/notifications.xml
+12.26:10.52.38  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 6 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.52.41 DEBUG	ru.sfedu.corp.dao.NotificationDao:41 - NotificationDao.getAllNotifications: получение всех уведомлений
+12.26:10.53.03 DEBUG	ru.sfedu.corp.dao.NotificationDao:18 - NotificationDao.addNotification: добавление уведомления
+12.26:10.53.03  INFO	ru.sfedu.corp.dao.NotificationDao:23 - NotificationDao.addNotification: уведомление добавлено с ID=7
+12.26:10.53.03  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 7 записей в notification
+12.26:10.53.03 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 7 сущностей сохранен в JDBC: table notification
+12.26:10.53.03 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 7 сущностей сохранен в data/notifications.csv
+12.26:10.53.03 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 7 сущностей в data/notifications.xml
+12.26:10.53.03 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 7 сущностей сохранен в data/notifications.xml
+12.26:10.53.03  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 7 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.53.07 DEBUG	ru.sfedu.corp.dao.NotificationDao:41 - NotificationDao.getAllNotifications: получение всех уведомлений
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.DatabaseInitializer:26 - DatabaseInitializer: схема БД уже существует, инициализация пропущена
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Department
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Department
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CompositeDataProvider
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.DocumentDao:139 - DocumentDao: установлен провайдер данных
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CompositeDataProvider
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Equipment
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Equipment
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Notification
+12.26:10.54.42 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Notification
+12.26:10.54.42  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.54.43  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:87 - UserDaoJdbc: Загружено 5 пользователей из БД
+12.26:10.54.43  INFO	ru.sfedu.corp.dao.UserDao:138 - UserDao: загружено из хранилища 5 пользователей
+12.26:10.54.43  INFO	ru.sfedu.corp.dao.DocumentDao:161 - DocumentDao: загружено 5 документов
+12.26:10.54.43  INFO	ru.sfedu.corp.dao.RequestDao:124 - RequestDao: загружено 6 заявок из хранилища
+12.26:10.54.44  INFO	ru.sfedu.corp.cli.CliApplication:60 - CLI: все данные загружены из хранилищ
+12.26:10.54.55 DEBUG	ru.sfedu.corp.dao.NotificationDao:18 - NotificationDao.addNotification: добавление уведомления
+12.26:10.54.55  INFO	ru.sfedu.corp.dao.NotificationDao:23 - NotificationDao.addNotification: уведомление добавлено с ID=8
+12.26:10.54.55  INFO	ru.sfedu.corp.dao.JdbcDataProvider:89 - JdbcDataProvider: синхронизировано 7 записей в notification
+12.26:10.54.55 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 7 сущностей сохранен в JDBC: table notification
+12.26:10.54.55 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 7 сущностей сохранен в data/notifications.csv
+12.26:10.54.55 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:99 - XmlDataProvider: сохранено 7 сущностей в data/notifications.xml
+12.26:10.54.55 DEBUG	ru.sfedu.corp.dao.CompositeDataProvider:57 - CompositeDataProvider: список из 7 сущностей сохранен в data/notifications.xml
+12.26:10.54.55  INFO	ru.sfedu.corp.dao.CompositeDataProvider:68 - CompositeDataProvider: список из 7 сущностей успешно сохранен в 3 из 3 хранилищ
+12.26:10.54.59 DEBUG	ru.sfedu.corp.dao.NotificationDao:41 - NotificationDao.getAllNotifications: получение всех уведомлений
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.DatabaseConnection:24 - DatabaseConnection: инициализирована с URL: jdbc:h2:file:./data/corp_db
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.DatabaseInitializer:26 - DatabaseInitializer: схема БД уже существует, инициализация пропущена
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Department
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Department
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для User
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для User
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.UserDao:106 - UserDao: установлен провайдер данных CompositeDataProvider
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Document
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Document
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.DocumentDao:139 - DocumentDao: установлен провайдер данных
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Request
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Request
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.RequestDao:96 - RequestDao: установлен провайдер данных CompositeDataProvider
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Equipment
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Equipment
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.CsvDataProvider:27 - CsvDataProvider: инициализация для Notification
+12.26:10.57.38 DEBUG	ru.sfedu.corp.dao.XmlDataProvider:37 - XmlDataProvider: инициализация для Notification
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.CompositeDataProvider:23 - CompositeDataProvider: создано хранилище с 3 провайдерами
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.AbstractJdbcDao:87 - UserDaoJdbc: Загружено 5 пользователей из БД
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.UserDao:138 - UserDao: загружено из хранилища 5 пользователей
+12.26:10.57.38  INFO	ru.sfedu.corp.dao.DocumentDao:161 - DocumentDao: загружено 5 документов
+12.26:10.57.39  INFO	ru.sfedu.corp.dao.RequestDao:124 - RequestDao: загружено 6 заявок из хранилища
+12.26:10.57.39  INFO	ru.sfedu.corp.cli.CliApplication:61 - CLI: все данные загружены из хранилищ

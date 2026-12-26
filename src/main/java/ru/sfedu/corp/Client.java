@@ -3,6 +3,7 @@ package ru.sfedu.corp;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import ru.sfedu.corp.beans.*;
+import ru.sfedu.corp.cli.CliApplication;
 import ru.sfedu.corp.dao.*;
 import ru.sfedu.corp.exception.AppException;
 import ru.sfedu.corp.service.DocumentService;
@@ -405,8 +406,20 @@ public class Client {
     }
 
     public static void main(String[] args) {
-        Client client = new Client();
-        client.logBasicSystemInfo();
-        client.runApplication();
+        try {
+            // Если передан аргумент "cli" — запускаем интерактивный режим
+            if (args.length > 0 && "cli".equalsIgnoreCase(args[0])) {
+                CliApplication cli = new CliApplication();
+                cli.run();
+            } else {
+                // Иначе — старый режим создания демо-данных
+                Client client = new Client();
+                client.logBasicSystemInfo();
+                client.runApplication();
+            }
+        } catch (Exception e) {
+            System.err.println("❌ Критическая ошибка: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
