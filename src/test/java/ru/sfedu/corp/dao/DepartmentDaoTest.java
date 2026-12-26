@@ -47,7 +47,6 @@ public class DepartmentDaoTest {
         assertEquals(3, allDepts.size());
     }
 
-    // === READ ===
 
     @Test
     @DisplayName("Позитивный тест: получение отдела по ID")

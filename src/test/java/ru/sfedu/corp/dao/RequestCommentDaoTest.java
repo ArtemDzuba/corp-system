@@ -118,7 +118,7 @@ public class RequestCommentDaoTest {
         RequestComment c3 = new RequestComment();
         c3.setText("Комментарий к другой заявке");
         c3.setCreatedAt(LocalDateTime.now());
-        c3.setRequestId(2L); // Другая заявка
+        c3.setRequestId(2L);
         c3.setAuthorId(1L);
         commentDao.addRequestComment(c3);
 
@@ -149,7 +149,7 @@ public class RequestCommentDaoTest {
         c3.setText("Комментарий от другого автора");
         c3.setCreatedAt(LocalDateTime.now());
         c3.setRequestId(1L);
-        c3.setAuthorId(2L); // Другой автор
+        c3.setAuthorId(2L);
         commentDao.addRequestComment(c3);
 
         List<RequestComment> authorComments = commentDao.findCommentsByAuthor(authorId);
@@ -198,7 +198,7 @@ public class RequestCommentDaoTest {
     @DisplayName("Негативный тест: поиск комментариев несуществующей заявки")
     void testFindCommentsByRequestNotFound() throws AppException {
         List<RequestComment> comments = commentDao.findCommentsByRequest(999);
-        assertEquals(0, comments.size()); // Пустой список, не исключение
+        assertEquals(0, comments.size());
     }
 
     @Test

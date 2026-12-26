@@ -137,7 +137,7 @@ public class RequestDaoTest {
         req3.setType(RequestType.BUSINESS_TRIP);
         req3.setStatus(RequestStatus.DRAFT);
         req3.setTitle("Командировка");
-        req3.setAuthorId(2L); // Другой автор
+        req3.setAuthorId(2L);
         requestDao.addRequest(req3);
 
         List<Request> authorRequests = requestDao.findRequestsByAuthor(authorId);
@@ -186,7 +186,7 @@ public class RequestDaoTest {
     @DisplayName("Негативный тест: поиск запросов несуществующего автора")
     void testFindRequestsByAuthorNotFound() throws AppException {
         List<Request> requests = requestDao.findRequestsByAuthor(999);
-        assertEquals(0, requests.size()); // Пустой список, не исключение
+        assertEquals(0, requests.size());
     }
 
     @Test

@@ -86,7 +86,7 @@ public class CsvDataProvider<T> implements DataProvider<T> {
             Path path = Paths.get(filePath);
             Files.createDirectories(path.getParent() != null ? path.getParent() : Paths.get("."));
 
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath))) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(filePath, false))) {
                 writer.write("id" + SEPARATOR + String.join(SEPARATOR, fieldNames));
                 writer.newLine();
                 for (T entity : entities) {
@@ -107,7 +107,7 @@ public class CsvDataProvider<T> implements DataProvider<T> {
         }
         List<T> list = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String header = reader.readLine(); // пропускаем заголовок
+            String header = reader.readLine();
             String line;
             while ((line = reader.readLine()) != null) {
                 if (line.trim().isEmpty()) continue;
@@ -172,10 +172,6 @@ public class CsvDataProvider<T> implements DataProvider<T> {
                 String setterName = "set" + capitalize(fieldName);
 
                 Method setter = findSetter(setterName);
-                if (setter == null) {
-                    log.warn("CsvDataProvider: сеттер '" + setterName + "' не найден, поле пропущено");
-                    continue;
-                }
 
                 Class<?> paramType = setter.getParameterTypes()[0];
                 Object convertedValue = convertStringToType(value, paramType, fieldName);
@@ -189,13 +185,14 @@ public class CsvDataProvider<T> implements DataProvider<T> {
         }
     }
 
-    private Method findSetter(String setterName) {
+    private Method findSetter(String setterName) throws AppException {
         for (Method method : entityClass.getMethods()) {
             if (method.getName().equals(setterName) && method.getParameterCount() == 1) {
                 return method;
             }
         }
-        return null;
+        throw new AppException("Критическая ошибка конфигурации: в классе " + entityClass.getSimpleName() +
+                " не найден метод-сеттер '" + setterName + "'. Проверьте имена полей в CSV и Java-классе.");
     }
 
     private Object convertStringToType(String value, Class<?> type, String fieldName) throws AppException {
@@ -221,9 +218,8 @@ public class CsvDataProvider<T> implements DataProvider<T> {
                 Object enumValue = Enum.valueOf((Class<Enum>) type, value);
                 return enumValue;
             } else {
-                log.warn("CsvDataProvider: неподдерживаемый тип '" + type.getSimpleName() +
-                        "' для поля '" + fieldName + "', значение пропущено");
-                return null;
+                throw new AppException("Неподдерживаемый тип данных '" + type.getSimpleName() +
+                        "' для поля '" + fieldName + "'. Добавьте обработку этого типа в CsvDataProvider.");
             }
         } catch (Exception e) {
             throw new AppException("Не удалось конвертировать значение '" + value +

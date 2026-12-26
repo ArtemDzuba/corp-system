@@ -101,7 +101,6 @@ public class DocumentDao {
     public void deleteDocument(long id) throws AppException {
         log.debug("DocumentDao.deleteDocument: удаление документа ID=" + id + " и каскадное удаление этапов согласования");
 
-        // 1. Находим документ
         Document documentToDelete = null;
         for (Document d : documents) {
             if (d.getId() != null && d.getId().equals(id)) {

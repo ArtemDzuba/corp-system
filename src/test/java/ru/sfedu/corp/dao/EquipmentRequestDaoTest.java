@@ -174,7 +174,7 @@ public class EquipmentRequestDaoTest {
         r3.setDescription("Заявка на другое оборудование");
         r3.setStatus(EquipmentRequestStatus.NEW);
         r3.setCreatedAt(LocalDateTime.now());
-        r3.setEquipmentId(2L); // Другое оборудование
+        r3.setEquipmentId(2L);
         r3.setAuthorId(1L);
         requestDao.addEquipmentRequest(r3);
 
@@ -211,7 +211,7 @@ public class EquipmentRequestDaoTest {
         r3.setStatus(EquipmentRequestStatus.NEW);
         r3.setCreatedAt(LocalDateTime.now());
         r3.setEquipmentId(1L);
-        r3.setAuthorId(2L); // Другой автор
+        r3.setAuthorId(2L);
         requestDao.addEquipmentRequest(r3);
 
         List<EquipmentRequest> authorRequests = requestDao.findRequestsByAuthor(authorId);
@@ -266,7 +266,7 @@ public class EquipmentRequestDaoTest {
     @DisplayName("Негативный тест: поиск заявок несуществующего оборудования")
     void testFindRequestsByEquipmentNotFound() throws AppException {
         List<EquipmentRequest> requests = requestDao.findRequestsByEquipment(999);
-        assertEquals(0, requests.size()); // Пустой список, не исключение
+        assertEquals(0, requests.size());
     }
 
     @Test

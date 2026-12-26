@@ -148,7 +148,7 @@ public class DocumentApprovalDaoTest {
         DocumentApproval a3 = new DocumentApproval();
         a3.setOrderIndex(1L);
         a3.setStatus(ApprovalStatus.PENDING);
-        a3.setDocumentId(2L); // Другой документ
+        a3.setDocumentId(2L);
         a3.setApproverId(1L);
         approvalDao.addDocumentApproval(a3);
 
@@ -179,7 +179,7 @@ public class DocumentApprovalDaoTest {
         a3.setOrderIndex(1L);
         a3.setStatus(ApprovalStatus.PENDING);
         a3.setDocumentId(1L);
-        a3.setApproverId(2L); // Другой согласующий
+        a3.setApproverId(2L);
         approvalDao.addDocumentApproval(a3);
 
         List<DocumentApproval> approverApprovals = approvalDao.findApprovalsByApprover(approverId);
@@ -231,7 +231,7 @@ public class DocumentApprovalDaoTest {
     @DisplayName("Негативный тест: поиск этапов несуществующего документа")
     void testFindApprovalsByDocumentNotFound() throws AppException {
         List<DocumentApproval> approvals = approvalDao.findApprovalsByDocument(999);
-        assertEquals(0, approvals.size()); // Пустой список, не исключение
+        assertEquals(0, approvals.size());
     }
 
     @Test

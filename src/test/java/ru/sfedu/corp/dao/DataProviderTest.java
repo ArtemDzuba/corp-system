@@ -157,7 +157,6 @@ public class DataProviderTest {
     @Test
     @DisplayName("Позитивный тест: XML - сохранение с проверкой содержимого файла")
     void testXmlSave() throws AppException {
-        // 1. Сохраняем сущность
         XmlDataProvider<User> writer = new XmlDataProvider<>(TEST_XML_PATH, User.class);
 
         User user = new User();

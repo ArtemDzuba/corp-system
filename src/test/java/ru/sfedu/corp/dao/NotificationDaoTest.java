@@ -175,7 +175,7 @@ public class NotificationDaoTest {
         n3.setMessage("Сообщение 3");
         n3.setRead(false);
         n3.setCreatedAt(LocalDateTime.now());
-        n3.setRecipientId(2L); // Другой получатель
+        n3.setRecipientId(2L);
         notificationDao.addNotification(n3);
 
         List<Notification> recipientNotifications = notificationDao.findNotificationsByRecipient(recipientId);
@@ -231,7 +231,7 @@ public class NotificationDaoTest {
     @DisplayName("Негативный тест: поиск уведомлений несуществующего получателя")
     void testFindNotificationsByRecipientNotFound() throws AppException {
         List<Notification> notifications = notificationDao.findNotificationsByRecipient(999);
-        assertEquals(0, notifications.size()); // Пустой список, не исключение
+        assertEquals(0, notifications.size());
     }
 
     @Test

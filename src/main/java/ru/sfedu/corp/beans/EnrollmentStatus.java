@@ -5,5 +5,5 @@ public enum EnrollmentStatus {
     IN_PROGRESS,
     PASSED,
     RETRY,
-    CANCELLED
+    COMPLETED, CANCELLED
 }

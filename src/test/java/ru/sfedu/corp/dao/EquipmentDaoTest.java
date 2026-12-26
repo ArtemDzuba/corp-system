@@ -126,7 +126,7 @@ public class EquipmentDaoTest {
         eq3.setInventoryNumber("INV-102");
         eq3.setName("Клавиатура");
         eq3.setStatus(EquipmentStatus.ASSIGNED);
-        eq3.setAssignedToId(2L); // Другой пользователь
+        eq3.setAssignedToId(2L);
         equipmentDao.addEquipment(eq3);
 
         List<Equipment> userEquipment = equipmentDao.findEquipmentByAssignee(assignedToId);
@@ -185,7 +185,7 @@ public class EquipmentDaoTest {
     @DisplayName("Негативный тест: поиск оборудования несуществующего пользователя")
     void testFindEquipmentByAssigneeNotFound() throws AppException {
         List<Equipment> equipment = equipmentDao.findEquipmentByAssignee(999);
-        assertEquals(0, equipment.size()); // Пустой список, не исключение
+        assertEquals(0, equipment.size());
     }
 
     @Test

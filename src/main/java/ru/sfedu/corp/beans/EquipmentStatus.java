@@ -7,5 +7,5 @@ public enum EquipmentStatus {
     CONFIRMED,
     IN_REPAIR,
     REPLACEMENT_REQUESTED,
-    WRITTEN_OFF
+    AVAILABLE, WRITTEN_OFF
 }

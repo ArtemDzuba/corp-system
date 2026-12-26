@@ -19,7 +19,7 @@ public class UserDaoTest {
 
     @BeforeEach
     void setUp() {
-        userDao = new UserDao() {};
+        userDao = new UserDao();
     }
 
     @Test

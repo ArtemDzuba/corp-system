@@ -17,7 +17,6 @@ import java.util.Properties;
 public class EnvConfig {
     private static final Logger log = LogManager.getLogger(EnvConfig.class);
 
-    // Единое хранилище всех параметров из всех форматов
     private static final Map<String, String> config = new HashMap<>();
     private static boolean loaded = false;
 

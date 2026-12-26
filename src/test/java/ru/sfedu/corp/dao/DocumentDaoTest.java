@@ -71,7 +71,7 @@ public class DocumentDaoTest {
         Document doc3 = new Document();
         doc3.setTitle("Документ 3");
         doc3.setStatus(DocumentStatus.DRAFT);
-        doc3.setOwnerId(2L); // Другой владелец
+        doc3.setOwnerId(2L);
         documentDao.addDocument(doc3);
 
         List<Document> ownerDocs = documentDao.findDocumentsByOwner(ownerId);
@@ -92,7 +92,7 @@ public class DocumentDaoTest {
         Document doc2 = new Document();
         doc2.setTitle("Документ 2");
         doc2.setStatus(DocumentStatus.APPROVED);
-        doc2.setCreatedById(2L); // Другой создатель
+        doc2.setCreatedById(2L);
         documentDao.addDocument(doc2);
 
         List<Document> creatorDocs = documentDao.findDocumentsByCreator(createdById);
@@ -104,7 +104,7 @@ public class DocumentDaoTest {
     @DisplayName("Негативный тест: поиск документов несуществующего владельца")
     void testFindDocumentsByOwnerNotFound() throws AppException {
         List<Document> docs = documentDao.findDocumentsByOwner(999);
-        assertEquals(0, docs.size()); // Пустой список, не исключение
+        assertEquals(0, docs.size());
     }
 
     @Test
@@ -126,7 +126,7 @@ public class DocumentDaoTest {
         a1.setDocumentId(doc.getId());
         a1.setApproverId(1L);
         a1.setStatus(ApprovalStatus.PENDING);
-        documentDao.getApprovalDao().addDocumentApproval(a1); // Используем общий approvalDao
+        documentDao.getApprovalDao().addDocumentApproval(a1);
 
         DocumentApproval a2 = new DocumentApproval();
         a2.setDocumentId(doc.getId());
